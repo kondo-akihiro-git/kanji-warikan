@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kanji-warikan.pages.dev/sitemap.xml
