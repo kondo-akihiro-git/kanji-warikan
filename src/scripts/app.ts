@@ -263,7 +263,10 @@ if (saveBtn) {
   fetch('/api/me', { credentials: 'same-origin' })
     .then((r) => (r.ok ? r.json() : null))
     .then((me: { hasSettings?: boolean; settings?: Defaults } | null) => {
-      if (!me) return;
+      if (!me) {
+        $('save-signup').hidden = false;
+        return;
+      }
       saveBtn.hidden = false;
       if (me.settings?.warnFrom !== undefined) state.warnFrom = me.settings.warnFrom;
       if (me.hasSettings && me.settings && !expense.value && !last) applyDefaults(me.settings);
@@ -271,6 +274,7 @@ if (saveBtn) {
     .catch(() => undefined);
   saveBtn.addEventListener('click', () => {
     $('save-msg').textContent = last ? '' : '先に「計算する」を押してください';
+    $('save-done').textContent = '';
     $<HTMLInputElement>('save-date').value = today();
     $<HTMLInputElement>('save-name').value = `${today()} の飲み会`;
     sd.showModal();
@@ -283,7 +287,9 @@ if (saveBtn) {
       method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: $<HTMLInputElement>('save-name').value, date: $<HTMLInputElement>('save-date').value, input: last }),
     });
-    if (r.ok) sd.close();
-    else $('save-msg').textContent = r.status === 401 ? 'ログインが切れました。マイページで再ログインしてください' : '保存できませんでした。名前・日付(YYYY-MM-DD)を確認してください';
+    if (r.ok) {
+      sd.close();
+      $('save-done').textContent = '記録しました。マイページの「記録した飲み会」で確認できます。';
+    } else $('save-msg').textContent = r.status === 401 ? 'ログインが切れました。マイページでもう一度ログインしてください' : '記録できませんでした。名前と日付(例 2026-12-08)を確認してください';
   });
 }

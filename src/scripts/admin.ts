@@ -38,7 +38,7 @@ async function loadOverview() {
     stat('登録者数(累計)', `${o.users.n}人`), stat(`ログイン利用者(${o.days}日)`, `${o.users.active}人`),
     stat(`計算実行(${o.days}日)`, `${by('calc')}回`), stat('計算実行(累計)', `${o.calcAll}回`),
     stat(`計算した端末数(${o.days}日)`, `${o.calcUsers30}台`), stat('保存された飲み会(累計)', `${o.events.n}件`),
-    stat('保存データの取り分合計', yen(o.events.profit)), stat(`クリック(${o.days}日)`, `${by('click')}回`),
+    stat('上乗せ合計(集金済み)', yen(o.events.profit)), stat(`クリック(${o.days}日)`, `${by('click')}回`),
   );
   const days = [...new Set(o.daily.map((x) => x.d))].sort().slice(-14);
   const val = (d: string, t: string) => o.daily.find((x) => x.d === d && x.type === t)?.n ?? 0;
@@ -60,7 +60,7 @@ interface UserRow { id: string; email: string; createdAt: number; lastLogin: num
 async function loadUsers() {
   const r = await api<{ users: UserRow[] }>('GET', '/api/admin/users');
   if (!r.ok) return;
-  table($('users-table'), ['メール', '登録日', '最終ログイン', 'ログイン回数', '保存数', '取り分合計', ''],
+  table($('users-table'), ['メール', '登録日', '最終ログイン', 'ログイン回数', '保存数', '上乗せ合計(集金済み)', ''],
     r.body.users.map((u) => {
       const b = h('button', 'linkbtn', '詳細') as HTMLButtonElement;
       b.type = 'button';

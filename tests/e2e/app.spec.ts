@@ -170,3 +170,11 @@ test('パスワードの表示/非表示', async ({ page }) => {
   await page.locator('.pw button').first().click();
   await expect(pw).toHaveAttribute('type', 'text');
 });
+
+test('トップの最初にアプリの説明があり、前回の入力・履歴は結果の下', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1.lead')).toBeVisible();
+  expect(await top(page, 'hist-open')).toBeGreaterThan(await top(page, 'res'));
+  const disc = await page.locator('#disc > .chip').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(disc).size).toBe(1); // 割引の選択肢は1行
+});

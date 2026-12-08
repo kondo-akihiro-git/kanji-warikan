@@ -11,7 +11,7 @@ export const onRequestGet: Handler = async (c) => {
   const user = await db.prepare('SELECT id, email, created_at AS createdAt, last_login AS lastLogin, login_count AS loginCount FROM users WHERE id = ?').bind(id).first();
   if (!user) return fail(404, 'not_found');
   const [events, logs] = await Promise.all([
-    db.prepare(`SELECT id, name, event_date AS date, expense, people, organizers, discount, unit, guest_price AS guestPrice, organizer_price AS organizerPrice,
+    db.prepare(`SELECT id, name, event_date AS date, expense, people, organizers, discount, unit, paid, guest_price AS guestPrice, organizer_price AS organizerPrice,
                        base_price AS basePrice, collected, profit FROM events WHERE user_id = ? ORDER BY event_date DESC LIMIT 500`).bind(id).all(),
     db.prepare('SELECT at, type, path, lang, meta FROM logs WHERE user_id = ? ORDER BY id DESC LIMIT 50').bind(id).all(),
   ]);

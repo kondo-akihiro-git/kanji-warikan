@@ -113,7 +113,7 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await page.fill('#r-pw', 'fourth-password-4');
   await page.fill('#r-pw2', 'fourth-password-4');
   await page.click('#r-form button[type=submit]');
-  await expect(page.locator('#r-msg')).toContainText('無効');
+  await expect(page.locator('#r-msg')).toContainText('期限が切れています');
   await page.goto('/account/');
   await page.fill('#a-email', user);
   await page.fill('#a-pw', 'third-password-3');

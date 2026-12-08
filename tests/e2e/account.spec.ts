@@ -26,12 +26,21 @@ test('登録→計算→保存→分析表示→ログアウト→ログイン�
   await page.click('#save-go');
   await expect(page.locator('#save-dlg')).not.toBeVisible();
 
+  await expect(page.locator('#save-done')).toContainText('記録しました');
   await page.goto('/account/');
-  await expect(page.locator('#stats')).toContainText('¥3,300');
   await expect(page.locator('#ev-list')).toContainText('忘年会<b>x</b>'); // HTMLとして解釈されない
   await expect(page.locator('#ev-list b b')).toHaveCount(0);
+  // 未チェックの記録は集計しない
+  await expect(page.locator('#stats')).toContainText('0件 / 全1件');
+  await page.locator('.paidbox input').check();
+  await expect(page.locator('#ev-list .ev.paid')).toHaveCount(1);
+  await page.click('[data-p=analysis]');
+  await expect(page.locator('#stats')).toContainText('¥3,300');
   await expect(page.locator('#an-month')).toContainText('¥3,300');
   await expect(page.locator('#an-rate')).toContainText('11.0%');
+  // 再読込してもチェックが残る
+  await page.reload();
+  await expect(page.locator('.paidbox input')).toBeChecked();
 
   await page.click('#d-logout');
   await expect(page.locator('#auth')).toBeVisible();
@@ -50,7 +59,14 @@ test('登録→計算→保存→分析表示→ログアウト→ログイン�
   await expect(page.locator('#auth')).toBeVisible();
 });
 
-test('未ログインでは保存ボタンが出ない', async ({ page }) => {
+test('未ログインでは記録ボタンの代わりに無料登録の案内が出る', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#save-open')).toBeHidden();
+  await expect(page.locator('#save-signup')).toBeVisible();
+});
+
+test('PATCHは他人の記録を変更できない・不正値は400', async ({ page }) => {
+  await page.goto('/');
+  const r1 = await page.request.patch('/api/events/0123456789abcdef01234567', { data: { paid: true }, headers: { Origin: new URL(page.url()).origin } });
+  expect(r1.status()).toBe(401);
 });

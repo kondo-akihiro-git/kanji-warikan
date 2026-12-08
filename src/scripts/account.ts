@@ -51,13 +51,29 @@ function renderList() {
     const del = h('button', 'linkbtn', '削除') as HTMLButtonElement;
     del.type = 'button';
     del.addEventListener('click', async () => {
-      if (!confirm(`「${e.name}」を削除しますか?`)) return;
+      if (!confirm(`「${e.name}」の記録を削除しますか?`)) return;
       await api('DELETE', `/api/events/${e.id}`);
       await load();
     });
-    ul.append(h('li', 'ev', h('div', '', h('b', '', e.name), h('small', '', ` ${e.date}`),
-      h('div', 'ev-s', `費用${yen(e.expense)}・${e.people}人(幹事${e.organizers}人) → 一般${yen(e.guestPrice)}・幹事${yen(e.organizerPrice)}・取り分${yen(e.profit)}`)), del));
+    const cb = h('input', '') as HTMLInputElement;
+    cb.type = 'checkbox';
+    cb.checked = e.paid === 1;
+    cb.addEventListener('change', async () => {
+      cb.disabled = true;
+      const r = await api('PATCH', `/api/events/${e.id}`, { paid: cb.checked });
+      cb.disabled = false;
+      if (!r.ok) cb.checked = !cb.checked;
+      else e.paid = cb.checked ? 1 : 0;
+      li.classList.toggle('paid', cb.checked);
+      renderAnalysis(evs, els());
+    });
+    const paid = h('label', 'paidbox', cb, '集金した');
+    const li = h('li', e.paid === 1 ? 'ev paid' : 'ev', h('div', 'ev-m', h('b', '', e.name), h('small', '', ` ${e.date}`),
+      h('div', 'ev-s', `費用${yen(e.expense)}・${e.people}人(幹事${e.organizers}人)`),
+      h('div', 'ev-s', `参加者${yen(e.guestPrice)}・幹事${yen(e.organizerPrice)}・上乗せ${yen(e.profit)}`)), h('div', 'ev-a', paid, del));
+    ul.append(li);
   }
+  $('ev-empty').hidden = evs.length > 0;
 }
 async function load() {
   const r = await api<{ events?: Ev[] }>('GET', '/api/events');
@@ -86,7 +102,7 @@ $('settings-form').addEventListener('submit', async (e) => {
     people: digits(sf('s-people').value), organizers: digits(sf('s-org').value), discount: digits(sf('s-disc').value),
     profitMode: sf('s-mode').value, profit: digits(sf('s-profit').value), unit: Number(sf('s-unit').value), warnFrom: Number(sf('s-warn').value),
   });
-  $('s-msg').textContent = r.ok ? '保存しました。計算ページを開くと反映されます。' : '入力を確認してください(総人数は2以上、幹事は総人数未満、割引率は0〜100)。';
+  $('s-msg').textContent = r.ok ? '保存しました。計算ページを開くと反映されます。' : '入力を確認してください(総人数は2人以上、幹事の人数は総人数より少なく、割引は0〜100)。';
 });
 $('s-reset').addEventListener('click', async () => {
   await api('DELETE', '/api/settings');
@@ -130,7 +146,7 @@ $('d-logout').addEventListener('click', async () => {
   await start();
 });
 $('d-delete').addEventListener('click', async () => {
-  if (!confirm('アカウントと保存データをすべて削除します。元に戻せません。よろしいですか?')) return;
+  if (!confirm('アカウントと記録した飲み会をすべて削除します。元に戻せません。よろしいですか?')) return;
   await api('DELETE', '/api/me');
   await start();
 });

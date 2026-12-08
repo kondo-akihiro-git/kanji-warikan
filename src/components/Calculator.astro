@@ -23,7 +23,6 @@ const cfg = {
 const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d100]] as const;
 ---
 <div id="calc" class={demo ? 'calc demo' : 'calc'} {...(demo ? { inert: true } : {})}>
-<div class="topbar"><button type="button" id="last-open" class="chip"><b>{t.last}</b><small id="last-sum"></small></button><button type="button" id="hist-open" class="chip">{t.history}<span id="hist-n"></span></button></div>
 <form id="f" class="card" novalidate autocomplete="off">
   <div class="row r-top">
     <div class="pr" style="flex:1.7"><label for="expense">{t.expense}</label>
@@ -53,7 +52,7 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
   </fieldset>
   <fieldset class="grp pr" id="g-disc">
     <legend>{t.discount}</legend>
-    <div class="opts c3" id="disc">
+    <div class="opts c6" id="disc">
       {discChips.map(([v, label]) => <button type="button" class="chip" data-v={v} aria-pressed={(demo ? v === d.discount : v === 0) ? 'true' : 'false'}>{label}</button>)}
       <div class="pct"><input class="ctl" id="dpct" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder={t.dPh} aria-label={t.dAria} value={demo ? String(d.discount) : ''} /><span aria-hidden="true">%</span></div>
     </div>{demo && <i class="pin" aria-hidden="true">4</i>}
@@ -66,7 +65,7 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
     <div><span class="who">{t.guest}</span><span class="n" id="r-guest">{res ? f(res.guestPrice) : '…'}</span></div>
     <div><span class="who">{t.organizer}</span><span class="n org" id="r-org">{res ? f(res.organizerPrice) : '…'}</span></div>
   </div>
-  <div class="warns" id="warns"><div class="wl"><span class="w" id="w-price">{w && w.level > 0 ? t.w[w.level - 1]!.replace('{r}', w.ratio) : ''}</span><span class="w" id="w-profit"></span></div><div class="act">{lang === 'ja' && <button type="button" id="save-open" class="linkbtn" hidden>保存</button>}</div></div>
+  <div class="warns" id="warns"><div class="wl"><span class="w" id="w-price">{w && w.level > 0 ? t.w[w.level - 1]!.replace('{r}', w.ratio) : ''}</span><span class="w" id="w-profit"></span></div></div>
   <dl class="sum">
     <dt>{t.base}</dt><dd id="r-base">{res ? f(res.basePrice) : '…'}</dd>
     <dt>{t.collected}</dt><dd id="r-col">{res ? f(res.collected) : '…'}</dd>
@@ -75,6 +74,17 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
     <dt>{t.profitEach}</dt><dd><span id="r-pp">{res ? f(res.actualProfitPerOrganizer) : '…'}</span> <small id="r-ppt">{res ? t.target.replace('{v}', f(res.targetProfitPerOrganizer)) : ''}</small></dd>
   </dl>{demo && <i class="pin" aria-hidden="true">6</i>}
 </section>
+{!demo && (
+<div class="after">
+  {lang === 'ja' && (
+  <div class="savebox" id="savebox">
+    <button type="button" id="save-open" class="btn2" hidden>この結果をマイページに記録</button>
+    <a id="save-signup" class="btn2" href="/account/" hidden>無料登録して、計算結果を記録する</a>
+    <p class="note ok" id="save-done" role="status"></p>
+    <p class="note">記録した飲み会は、マイページで一覧にして、実際に集金したものだけを集計できます。</p>
+  </div>)}
+  <div class="topbar"><button type="button" id="last-open" class="chip"><b>{t.last}</b><small id="last-sum"></small></button><button type="button" id="hist-open" class="chip">{t.history}<span id="hist-n"></span></button></div>
+</div>)}
 <dialog id="hist-dlg" aria-labelledby="hist-t">
   <h2 id="hist-t">{t.histTitle}</h2>
   <ul id="hist-list"></ul>
@@ -83,12 +93,12 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
 </dialog>
 {lang === 'ja' && !demo && (
 <dialog id="save-dlg" aria-labelledby="save-t">
-  <h2 id="save-t">マイページに保存</h2>
+  <h2 id="save-t">この結果をマイページに記録</h2>
   <form id="save-form" method="dialog">
-    <label for="save-name">名前</label><input id="save-name" type="text" maxlength="60" />
-    <label for="save-date" style="margin-top:6px">開催日</label><input id="save-date" type="text" inputmode="numeric" placeholder="2026-12-08" maxlength="10" />
+    <label for="save-name">飲み会の名前</label><input id="save-name" type="text" maxlength="60" />
+    <label for="save-date" style="margin-top:6px">開催日</label><input id="save-date" type="text" inputmode="numeric" placeholder="例 2026-12-08" maxlength="10" />
     <p class="msg" id="save-msg" role="alert"></p>
-    <div class="dlg-act"><button type="button" id="save-cancel" class="linkbtn">キャンセル</button><button type="submit" class="chip" id="save-go">保存する</button></div>
+    <div class="dlg-act"><button type="button" id="save-cancel" class="linkbtn">キャンセル</button><button type="submit" class="chip" id="save-go">記録する</button></div>
   </form>
 </dialog>)}
 <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />

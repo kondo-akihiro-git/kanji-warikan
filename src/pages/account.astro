@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import { UNITS } from '../features/calculator/calc';
 ---
-<Base title="マイページ(ログイン・保存・分析)｜幹事ワリカン" description="幹事ワリカンのアカウント。計算結果の保存と、飲み会ごとの取り分集計・分析、デフォルト設定ができます。" path="/account/" wide onlyJa>
+<Base title="マイページ(記録・集計)｜幹事ワリカン" description="幹事ワリカンのマイページ。計算結果を記録して、実際に集金した飲み会だけを集計できます。" path="/account/" wide onlyJa>
 <article class="doc acct">
   <h1>マイページ</h1>
   <section id="auth" hidden>
+    <p class="sub-lead">無料で登録すると、計算結果を記録して、実際に集金した飲み会を集計できます。</p>
     <div class="seg" role="tablist" aria-label="ログインと新規登録">
       <button type="button" class="chip" role="tab" data-mode="login" aria-pressed="true">ログイン</button>
       <button type="button" class="chip" role="tab" data-mode="register" aria-pressed="false">新規登録(無料)</button>
@@ -17,7 +18,7 @@ import { UNITS } from '../features/calculator/calc';
       <input id="a-pw" type="password" autocomplete="current-password" maxlength="128" />
       <p class="msg" id="a-err" role="alert"></p>
       <button class="btn" type="submit"><span id="a-go">ログイン</span></button>
-      <p class="note">保存した計算結果はサーバー(Cloudflare)に保存されます。詳細は<a href="/privacy/">プライバシーポリシー</a>。</p>
+      <p class="note">記録した計算結果は、サーバー(Cloudflare)に保存されます。くわしくは<a href="/privacy/">プライバシーポリシー</a>をご覧ください。</p>
     </form>
     <div class="card" id="forgot-wrap" hidden>
       <p class="note" style="margin:0"><button type="button" id="forgot-link" class="linkbtn">パスワードをお忘れの方</button></p>
@@ -34,22 +35,24 @@ import { UNITS } from '../features/calculator/calc';
   <section id="dash" hidden>
     <p class="who-line"><span id="d-email"></span> <span><a id="admin-link" href="/admin/" hidden>管理画面</a> <button type="button" id="d-logout" class="linkbtn">ログアウト</button></span></p>
     <nav class="tabs" role="tablist" aria-label="マイページのメニュー">
-      <button type="button" class="chip" data-p="analysis" aria-pressed="true">分析</button>
-      <button type="button" class="chip" data-p="saved" aria-pressed="false">保存した飲み会</button>
+      <button type="button" class="chip" data-p="saved" aria-pressed="true">記録した飲み会</button>
+      <button type="button" class="chip" data-p="analysis" aria-pressed="false">集計</button>
       <button type="button" class="chip" data-p="settings" aria-pressed="false">初期設定</button>
       <button type="button" class="chip" data-p="account" aria-pressed="false">アカウント</button>
     </nav>
-    <div id="p-analysis" class="panel">
+    <div id="p-saved" class="panel">
+      <p class="note">計算ページの「この結果をマイページに記録」で追加できます。何度計算し直して記録してもかまいません。<b>実際にその金額で集金したもの</b>に「集金した」のチェックを入れると、「集計」に反映されます。記録は作成から5年たつと自動で削除されます。</p>
+      <ul id="ev-list" class="evl"></ul>
+      <p class="note" id="ev-empty" hidden>まだ記録がありません。<a href="/">計算ページ</a>で計算して記録してください。</p>
+    </div>
+    <div id="p-analysis" class="panel" hidden>
+      <p class="note">「集金した」にチェックを入れた記録だけを集計しています。</p>
       <div class="stats" id="stats"></div>
       <div class="cards">
-        <section class="sec"><h2>月別の取り分</h2><div id="an-month" class="an"></div></section>
-        <section class="sec"><h2>取り分の割合ランキング</h2><div id="an-rate" class="an"></div></section>
+        <section class="sec"><h2>月ごとの上乗せ額</h2><div id="an-month" class="an"></div></section>
+        <section class="sec"><h2>上乗せ率の高い順</h2><div id="an-rate" class="an"></div></section>
         <section class="sec"><h2>会費の高さチェック</h2><div id="an-price" class="an"></div></section>
       </div>
-    </div>
-    <div id="p-saved" class="panel" hidden>
-      <ul id="ev-list" class="evl"></ul>
-      <p class="note"><a href="/">計算ページで計算して「マイページに保存」を押すと、ここに追加されます</a></p>
     </div>
     <div id="p-settings" class="panel" hidden>
     <form id="settings-form" class="sec" novalidate>
@@ -60,8 +63,8 @@ import { UNITS } from '../features/calculator/calc';
         <div><label for="s-org">幹事人数</label><input id="s-org" type="text" inputmode="numeric" maxlength="2" /></div>
         <div><label for="s-disc">幹事の割引(パーセント入力)</label><input id="s-disc" type="text" inputmode="numeric" maxlength="3" /></div>
         <div><label for="s-unit">金額のきざみ</label><div class="sel"><select id="s-unit">{UNITS.map((u) => <option value={u}>¥{u.toLocaleString('en-US')}</option>)}</select></div></div>
-        <div><label for="s-mode">取り分の指定</label><div class="sel"><select id="s-mode"><option value="perOrganizer">幹事1人あたり</option><option value="total">幹事全員の合計</option></select></div></div>
-        <div><label for="s-profit">取り分の目標(円)</label><input id="s-profit" type="text" inputmode="numeric" maxlength="10" /></div>
+        <div><label for="s-mode">上乗せの指定</label><div class="sel"><select id="s-mode"><option value="perOrganizer">幹事1人あたり</option><option value="total">幹事全員の合計</option></select></div></div>
+        <div><label for="s-profit">上乗せ額(円)</label><input id="s-profit" type="text" inputmode="numeric" maxlength="10" /></div>
         <div class="wide2"><label for="s-warn">会費が高めのときの注意(基本料金の何倍から)</label><div class="sel"><select id="s-warn"><option value="12">1.2倍から(標準)</option><option value="11">1.1倍から</option><option value="13">1.3倍から</option><option value="15">1.5倍から</option><option value="17">1.7倍から</option><option value="20">2.0倍から</option><option value="0">表示しない</option></select></div></div>
       </div>
       <p class="msg" id="s-msg" role="status" style="color:var(--pri-d)"></p>
@@ -78,7 +81,7 @@ import { UNITS } from '../features/calculator/calc';
       <button class="chip" type="submit">パスワードを変更</button>
     </form>
     <details class="danger"><summary>アカウントを削除</summary>
-      <p>アカウントと保存したデータをすべて削除します。元に戻せません。</p>
+      <p>アカウントと記録した飲み会をすべて削除します。元に戻せません。</p>
       <button type="button" id="d-delete" class="chip">アカウントを削除する</button></details>
     </div>
   </section>

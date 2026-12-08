@@ -21,8 +21,8 @@ export async function api<T = Record<string, unknown>>(method: string, path: str
 export const ERR: Record<string, string> = {
   invalid_email: 'メールアドレスの形式が正しくありません', invalid_password: 'パスワードは8文字以上128文字以内です',
   email_taken: 'このメールアドレスは登録済みです', bad_credentials: 'メールアドレスまたはパスワードが違います',
-  too_many: '試行回数が多すぎます。しばらくしてからお試しください', invalid: '入力を確認してください', forbidden: '通信エラーです',
-  invalid_token: 'リンクが無効か、期限切れです。もう一度再設定をお申し込みください', mail_disabled: '現在メール送信は利用できません',
+  too_many: '回数が多すぎます。しばらく待ってから、もう一度お試しください', invalid: '入力を確認してください', forbidden: '通信がうまくいきませんでした。ページを開き直してください',
+  invalid_token: 'このリンクは使えないか、期限が切れています。もう一度「パスワードをお忘れの方」から申し込んでください', mail_disabled: '現在メール送信は利用できません',
 };
 export const fmtDate = (sec: number | null | undefined) => {
   if (!sec) return '—';
