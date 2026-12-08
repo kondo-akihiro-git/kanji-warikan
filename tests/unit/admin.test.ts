@@ -60,13 +60,15 @@ describe('screens', () => {
 
 describe('メール設定', () => {
   const base = { DB: {} as never };
-  it('APIキーがあれば Brevo で有効。送信元は MAIL_FROM → 管理者メールの1件目', () => {
+  it('APIキーと送信元(MAIL_FROM)がそろえば Brevo で有効。管理者メールを送信元に使わない', () => {
     expect(mailEnabled(base)).toBe(false);
     expect(mailEnabled({ ...base, BREVO_API_KEY: 'k' })).toBe(false); // 送信元なし
     const env = { ...base, BREVO_API_KEY: 'k', ADMIN_EMAILS: ' a@x.jp ,b@y.jp' };
-    expect(mailEnabled(env)).toBe(true);
-    expect(mailFrom(env)).toBe('a@x.jp');
-    expect(mailFrom({ ...env, MAIL_FROM: 'from@z.jp' })).toBe('from@z.jp');
-    expect(mailEnabled({ ...env, MAIL_PROVIDER: 'other' })).toBe(false);
+    expect(mailEnabled(env)).toBe(false);
+    expect(mailFrom(env)).toBe('');
+    const ok = { ...env, MAIL_FROM: ' from@z.jp ' };
+    expect(mailEnabled(ok)).toBe(true);
+    expect(mailFrom(ok)).toBe('from@z.jp');
+    expect(mailEnabled({ ...ok, MAIL_PROVIDER: 'other' })).toBe(false);
   });
 });

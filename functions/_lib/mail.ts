@@ -1,8 +1,8 @@
 import type { Env } from './types';
 import { logEvent } from './log';
 
-/** 送信元: MAIL_FROM、なければ管理者メールの1件目(Brevoで登録・確認したアドレスにする) */
-export const mailFrom = (env: Env) => (env.MAIL_FROM || (env.ADMIN_EMAILS ?? '').split(',')[0] || '').trim();
+/** 送信元: MAIL_FROM(サービス専用のアドレス。Brevoで送信元として確認済みのもの)。個人のアドレスを勝手に使わないよう、未設定なら送らない */
+export const mailFrom = (env: Env) => (env.MAIL_FROM ?? '').trim();
 /** BREVO_API_KEY があれば Brevo で送る(MAIL_PROVIDER は省略可)。console は開発・テスト専用 */
 export const mailEnabled = (env: Env) =>
   env.MAIL_PROVIDER === 'console' || ((env.MAIL_PROVIDER ?? 'brevo') === 'brevo' && !!env.BREVO_API_KEY && /@/.test(mailFrom(env)));

@@ -137,7 +137,7 @@ async function loadMail() {
   const m = r.body;
   $('mail-st').textContent = m.enabled
     ? `送信できます(送信元: ${m.from}${m.provider === 'console' ? '・開発用' : ''})。届くか確かめるには、下のボタンを押してください。`
-    : m.hasKey ? `送信元のメールアドレスが未設定です(MAIL_FROM)。` : '未設定です。Cloudflare に BREVO_API_KEY を登録すると、登録完了メールとパスワード再設定が使えるようになります(docs/MANUAL_ACTIONS.md)。';
+    : m.hasKey ? `送信元のメールアドレスが未設定です。Cloudflare にシークレット MAIL_FROM(サービス専用のアドレス)を登録してください。` : '未設定です。Cloudflare に BREVO_API_KEY を登録すると、登録完了メールとパスワード再設定が使えるようになります(docs/MANUAL_ACTIONS.md)。';
   $('mail-test').hidden = !m.enabled;
 }
 $('mail-test').addEventListener('click', async () => {
