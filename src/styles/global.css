@@ -304,3 +304,13 @@ b,strong,h1,h2,h3{font-weight:600}
 .bub-nav button[hidden]{display:none}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:.85rem;z-index:50;box-shadow:0 6px 20px #0003;max-width:90vw}
 .report{white-space:pre-wrap;font-size:.82rem;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+.column .fig{margin:10px 0;border:1px solid #cfe3df;border-radius:var(--r);background:#fff;padding:8px}
+.column .fig svg{display:block;width:100%;height:auto}
+.column .fig figcaption{font-size:.78rem;color:var(--sub);margin-top:4px}
+.column .sec p+p{margin-top:8px}
+.column .sec.tip{background:#fff8e6;border-color:#d97706}
+.column .sec.tip h2{background:#b45309}
+.column .src,.column .more{margin:14px 0;font-size:.82rem}
+.column .src h2,.column .more h2{font-size:.95rem;margin:0 0 4px}
+.column .src li,.column .more li{margin:3px 0;overflow-wrap:anywhere}
+.column .src p{color:var(--sub);margin:6px 0 0}
