@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="マイページ(ログイン・保存・分析)｜幹事ワリカン" description="幹事ワリカンのアカウント。計算結果の保存と、飲み会ごとの利益集計・分析ができます。" path="/account/" wide onlyJa>
+<article class="doc acct">
+  <h1>マイページ</h1>
+  <section id="auth" hidden>
+    <div class="seg" role="tablist" aria-label="ログインと新規登録">
+      <button type="button" class="chip" role="tab" data-mode="login" aria-pressed="true">ログイン</button>
+      <button type="button" class="chip" role="tab" data-mode="register" aria-pressed="false">新規登録(無料)</button>
+    </div>
+    <form id="auth-form" class="card" novalidate>
+      <label for="a-email">メールアドレス</label>
+      <input id="a-email" type="text" inputmode="email" autocomplete="username" maxlength="254" />
+      <label for="a-pw" style="margin-top:8px">パスワード(8文字以上)</label>
+      <input id="a-pw" type="password" autocomplete="current-password" maxlength="128" />
+      <p class="msg" id="a-err" role="alert"></p>
+      <button class="btn" type="submit"><span id="a-go">ログイン</span></button>
+      <p class="note">メールアドレスの確認メールは送りません。パスワードを忘れた場合の再設定はできません(再登録してください)。保存した計算結果はサーバー(Cloudflare)に保存されます。詳細は<a href="/privacy/">プライバシーポリシー</a>。</p>
+    </form>
+  </section>
+  <section id="dash" hidden>
+    <p class="who-line"><span id="d-email"></span> <button type="button" id="d-logout" class="linkbtn">ログアウト</button></p>
+    <div class="stats" id="stats"></div>
+    <h2>① 月別の利益の推移</h2><div id="an-month" class="an"></div>
+    <h2>② 飲み会ごとの利益率ランキング</h2><div id="an-rate" class="an"></div>
+    <h2>③ 会費の高さチェック</h2><div id="an-price" class="an"></div>
+    <h2>保存した飲み会</h2><ul id="ev-list" class="evl"></ul>
+    <p class="note"><a href="/">計算ページで計算 → 「保存」で追加できます</a></p>
+    <details class="danger"><summary>アカウントを削除</summary>
+      <p>アカウントと保存したデータをすべて削除します。元に戻せません。</p>
+      <button type="button" id="d-delete" class="chip">アカウントを削除する</button></details>
+  </section>
+  <noscript><p>この機能にはJavaScriptが必要です。</p></noscript>
+</article>
+<script>import '../scripts/account.ts';</script>
+</Base>

@@ -47,7 +47,7 @@ const calcHref = localePath(lang, '/guide/calculation/');
 <body class={fit ? 'fit' : ''}>
 <header class="site"><div class="wrap">
   <a class="brand" href={localePath(lang, '/')}>{t.brand}</a>
-  <nav><a href={guideHref}>{t.nav.guide}</a><a href={calcHref}>{t.nav.calc}</a>
+  <nav>{lang === 'ja' && <a href="/account/">マイページ</a>}<a href={guideHref}>{t.nav.guide}</a><a href={calcHref}>{t.nav.calc}</a>
     {!onlyJa && <details class="lang"><summary aria-label="Language">{lang.toUpperCase()}</summary>
       <div>{LANGS.map((l) => <a href={localePath(l, path)} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a>)}</div></details>}
   </nav>

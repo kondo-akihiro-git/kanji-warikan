@@ -167,6 +167,8 @@ dlg.addEventListener('click', (e) => {
   if (e.target === dlg) dlg.close();
 });
 
+let last: (CalcInput & { unit: number }) | null = null;
+
 $('f').addEventListener('submit', (e) => {
   e.preventDefault();
   if (go.disabled) return;
@@ -177,6 +179,7 @@ $('f').addEventListener('submit', (e) => {
     const r = calculate(input);
     if (r.ok) {
       err.textContent = '';
+      last = input;
       show(input, r);
       addHistory({ input, guestPrice: r.guestPrice, organizerPrice: r.organizerPrice, collected: r.collected, at: new Date().toISOString() });
       renderHistory();
@@ -191,3 +194,33 @@ $('f').addEventListener('submit', (e) => {
 unitSel.value = String(cfg.defaultUnit);
 syncPeople();
 renderHistory();
+
+// ---- ログイン中のみ: マイページへ保存(日本語版のみ) ----
+const saveBtn = document.getElementById('save-open') as HTMLButtonElement | null;
+if (saveBtn) {
+  const sd = $<HTMLDialogElement>('save-dlg');
+  const today = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  fetch('/api/me', { credentials: 'same-origin' })
+    .then((r) => { if (r.ok) saveBtn.hidden = false; })
+    .catch(() => undefined);
+  saveBtn.addEventListener('click', () => {
+    $('save-msg').textContent = last ? '' : '先に「計算する」を押してください';
+    $<HTMLInputElement>('save-date').value = today();
+    $<HTMLInputElement>('save-name').value = `${today()} の飲み会`;
+    sd.showModal();
+  });
+  $('save-cancel').addEventListener('click', () => sd.close());
+  $('save-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!last) return;
+    const r = await fetch('/api/events', {
+      method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: $<HTMLInputElement>('save-name').value, date: $<HTMLInputElement>('save-date').value, input: last }),
+    });
+    if (r.ok) sd.close();
+    else $('save-msg').textContent = r.status === 401 ? 'ログインが切れました。マイページで再ログインしてください' : '保存できませんでした。名前・日付(YYYY-MM-DD)を確認してください';
+  });
+}

@@ -1,0 +1,54 @@
+import { expect, test } from '@playwright/test';
+
+test('登録→計算→保存→分析表示→ログアウト→ログイン→アカウント削除', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', '状態を持つため1プロジェクトのみ');
+  const email = `e2e${Date.now()}@example.com`;
+  await page.goto('/account/');
+  await expect(page.locator('#auth')).toBeVisible();
+  await page.click('[data-mode="register"]');
+  await page.fill('#a-email', email);
+  await page.fill('#a-pw', 'password1234');
+  await page.click('#auth-form button[type=submit]');
+  await expect(page.locator('#dash')).toBeVisible();
+  await expect(page.locator('#d-email')).toHaveText(email);
+
+  await page.goto('/');
+  await expect(page.locator('#save-open')).toBeVisible();
+  await page.fill('#expense', '30000');
+  await page.click('#mode [data-v="total"]');
+  await page.fill('#profit', '3000');
+  await page.click('#disc [data-v="100"]');
+  await page.click('#go');
+  await expect(page.locator('#r-guest')).toHaveText('¥3,700');
+  await page.click('#save-open');
+  await page.fill('#save-name', '忘年会<b>x</b>');
+  await page.click('#save-go');
+  await expect(page.locator('#save-dlg')).not.toBeVisible();
+
+  await page.goto('/account/');
+  await expect(page.locator('#stats')).toContainText('¥3,300');
+  await expect(page.locator('#ev-list')).toContainText('忘年会<b>x</b>'); // HTMLとして解釈されない
+  await expect(page.locator('#ev-list b b')).toHaveCount(0);
+  await expect(page.locator('#an-month')).toContainText('¥3,300');
+  await expect(page.locator('#an-rate')).toContainText('11.0%');
+
+  await page.click('#d-logout');
+  await expect(page.locator('#auth')).toBeVisible();
+  await page.fill('#a-email', email);
+  await page.fill('#a-pw', 'wrong-password');
+  await page.click('#auth-form button[type=submit]');
+  await expect(page.locator('#a-err')).toContainText('違います');
+  await page.fill('#a-pw', 'password1234');
+  await page.click('#auth-form button[type=submit]');
+  await expect(page.locator('#dash')).toBeVisible();
+
+  page.on('dialog', (d) => d.accept());
+  await page.click('.danger summary');
+  await page.click('#d-delete');
+  await expect(page.locator('#auth')).toBeVisible();
+});
+
+test('未ログインでは保存ボタンが出ない', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#save-open')).toBeHidden();
+});

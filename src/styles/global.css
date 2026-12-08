@@ -126,3 +126,25 @@ article table{border-collapse:collapse;width:100%;font-size:.9rem}
 article th,article td{border:1px solid var(--line);padding:4px 8px;text-align:right}
 
 .seg-profit{flex:none;min-width:72px}
+/* アカウント */
+.acct label{margin-top:2px}
+.acct .card input{margin-bottom:2px}
+.who-line{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}
+.stat span{font-size:.72rem;color:var(--sub);font-weight:700}
+.stat b{font-size:1.15rem;color:var(--pri-d)}
+.an{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.an-row{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;gap:8px;align-items:center;font-size:.8rem;margin:4px 0}
+.an-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-o{background:#eef3f2;border-radius:6px;height:14px}
+.bar-i{height:100%;border-radius:6px}
+.evl{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.ev{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.88rem}
+.ev-s{font-size:.76rem;color:var(--sub)}
+.danger{margin:20px 0;font-size:.85rem}
+.danger .chip{width:auto;padding:0 16px;color:var(--err);border-color:var(--err)}
+@media (min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.act{display:flex;gap:8px;flex:none}
+.act [hidden]{display:none}
+dialog input[type=text]{margin-top:2px}

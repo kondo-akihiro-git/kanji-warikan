@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { HTML_LANG, LANGS, localePath } from '../i18n';
 
 const localized = ['/', '/guide/', '/guide/calculation/'];
-const jaOnly = ['/guide/tips/', '/about/', '/privacy/', '/terms/', '/contact/'];
+const jaOnly = ['/guide/tips/', '/account/', '/about/', '/privacy/', '/terms/', '/contact/'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site ?? new URL('https://kanji-warikan.pages.dev')).toString().replace(/\/$/, '');
