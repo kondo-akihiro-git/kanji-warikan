@@ -1,7 +1,7 @@
 import { calculate, LIMITS, type CalcInput, type CalcResult, type ErrItem, type ProfitMode } from '../features/calculator/calc';
 import { priceWarning, profitWarning } from '../features/calculator/warnings';
 import { addHistory, clearHistory, loadHistory, type Saved } from '../features/calculator/storage';
-import { CUR, CUR_KEY, getCur, LANG_CUR, money, type Cur } from '../features/calculator/currency';
+import { CUR, CUR_KEY, getCur, isCur, LANG_CUR, money, type Cur } from '../features/calculator/currency';
 
 interface Cfg {
   lang: string; cur: string; defaultUnit: number; err: Record<string, string>; w: string[]; w3x: string; target: string;
@@ -252,14 +252,19 @@ document.addEventListener('click', (e) => {
 });
 
 // ---- ログイン中のデフォルト設定を初期値に反映 ----
-interface Defaults { people: number; organizers: number; discount: number; profitMode: ProfitMode; profit: number; unit: number; warnFrom?: number; expense?: number }
+interface Defaults { people: number; organizers: number; discount: number; profitMode: ProfitMode; profit: number; unit: number; warnFrom?: number; expense?: number; currency?: string }
 function applyDefaults(d: Defaults) {
   state.warnFrom = d.warnFrom ?? 12;
+  const dc: Cur = isCur(d.currency) ? d.currency : 'JPY';
+  // この端末でヘッダーから通貨を選んでいなければ、初期設定の通貨を使う
+  let chosen = false;
+  try { chosen = isCur(localStorage.getItem(CUR_KEY)); } catch { /* 無視 */ }
+  if (!chosen && dc !== cur) window.dispatchEvent(new CustomEvent<Cur>('kw-cur', { detail: dc }));
   Object.assign(state, { people: d.people, org: d.organizers, discount: d.discount, mode: d.profitMode });
   syncPeople();
   syncDiscount('restore');
   press($('mode'), state.mode);
-  if (cur !== 'JPY') return; // 金額の初期設定は円で保存しているので、円のときだけ使う
+  if (cur !== dc) return; // 金額の初期設定は、その通貨のときだけ使う
   if (d.expense) { expense.value = String(d.expense); fmtInput(expense); }
   profit.value = d.profit ? d.profit.toLocaleString('en-US') : '';
   unitSel.value = String(d.unit);

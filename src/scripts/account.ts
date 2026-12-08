@@ -1,8 +1,8 @@
 import { $, ERR, api, h } from './common';
 import { curOf, renderAnalysis, type Ev } from './analysis';
-import { money } from '../features/calculator/currency';
+import { CUR, isCur, money, sym, type Cur } from '../features/calculator/currency';
 
-interface Settings { people: number; organizers: number; discount: number; profitMode: 'perOrganizer' | 'total'; profit: number; unit: number; warnFrom: number; expense: number }
+interface Settings { people: number; organizers: number; discount: number; profitMode: 'perOrganizer' | 'total'; profit: number; unit: number; warnFrom: number; expense: number; currency?: string }
 interface Me { email: string; admin: boolean; settings: Settings; hasSettings: boolean }
 
 // ---- 認証 ----
@@ -89,27 +89,40 @@ async function load() {
 // ---- デフォルト設定 ----
 const sf = (id: string) => $<HTMLInputElement | HTMLSelectElement>(id);
 const digits = (s: string) => Number(s.replace(/[^0-9]/g, '') || '0');
+// 通貨に合わせて、きざみの選択肢と金額の記号を作り直す
+function setSettingsCur(c: Cur, unit?: number) {
+  sf('s-cur').value = c;
+  const u = sf('s-unit') as HTMLSelectElement;
+  u.textContent = '';
+  for (const v of CUR[c].units) u.append(new Option(money(c, v), String(v)));
+  u.value = String(unit !== undefined && CUR[c].units.includes(unit) ? unit : CUR[c].unit);
+  document.querySelectorAll('.s-sym').forEach((e) => (e.textContent = sym(c)));
+}
+sf('s-cur').addEventListener('change', () => {
+  const c = sf('s-cur').value;
+  if (isCur(c)) setSettingsCur(c);
+});
 function fillSettings(s: Settings) {
+  setSettingsCur(isCur(s.currency) ? s.currency : 'JPY', s.unit);
   sf('s-expense').value = s.expense ? String(s.expense) : '';
   sf('s-people').value = String(s.people);
   sf('s-org').value = String(s.organizers);
   sf('s-disc').value = String(s.discount);
   sf('s-mode').value = s.profitMode;
   sf('s-profit').value = String(s.profit);
-  sf('s-unit').value = String(s.unit);
   sf('s-warn').value = String(s.warnFrom ?? 12);
 }
 $('settings-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const r = await api('PUT', '/api/settings', {
     expense: digits(sf('s-expense').value) || 0, people: digits(sf('s-people').value), organizers: digits(sf('s-org').value), discount: digits(sf('s-disc').value),
-    profitMode: sf('s-mode').value, profit: digits(sf('s-profit').value), unit: Number(sf('s-unit').value), warnFrom: Number(sf('s-warn').value),
+    currency: sf('s-cur').value, profitMode: sf('s-mode').value, profit: digits(sf('s-profit').value), unit: Number(sf('s-unit').value), warnFrom: Number(sf('s-warn').value),
   });
   $('s-msg').textContent = r.ok ? '保存しました。計算ページを開くと反映されます。' : '入力を確認してください(総人数は2人以上、幹事の人数は総人数より少なく、割引は0〜100)。';
 });
 $('s-reset').addEventListener('click', async () => {
   await api('DELETE', '/api/settings');
-  fillSettings({ people: 10, organizers: 1, discount: 0, profitMode: 'perOrganizer', profit: 0, unit: 100, warnFrom: 12, expense: 0 });
+  fillSettings({ currency: 'JPY', people: 10, organizers: 1, discount: 0, profitMode: 'perOrganizer', profit: 0, unit: 100, warnFrom: 12, expense: 0 });
   $('s-msg').textContent = '初期設定に戻しました。';
 });
 

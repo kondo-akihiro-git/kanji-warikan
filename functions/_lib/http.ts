@@ -11,7 +11,12 @@ export const fail = (status: number, error: string) => json({ error }, status);
 /** CSRF対策: 変更系は同一オリジンのみ許可(Originヘッダ必須) */
 export function sameOrigin(req: Request): boolean {
   const o = req.headers.get('Origin');
-  return !!o && new URL(o).host === new URL(req.url).host;
+  if (!o) return false;
+  try {
+    return new URL(o).host === new URL(req.url).host;
+  } catch {
+    return false; // 「Origin: null」など URL でない値は拒否(例外で500にしない)
+  }
 }
 
 export async function body(req: Request): Promise<unknown> {

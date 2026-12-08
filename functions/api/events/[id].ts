@@ -21,7 +21,8 @@ export const onRequestDelete: Handler = async (c) => {
   if (!u) return fail(401, 'unauthorized');
   const id = String(c.params.id);
   if (!/^[0-9a-f]{24}$/.test(id)) return fail(400, 'invalid');
-  await c.env.DB.prepare('DELETE FROM events WHERE id = ? AND user_id = ?').bind(id, u.id).run();
+  const r = await c.env.DB.prepare('DELETE FROM events WHERE id = ? AND user_id = ?').bind(id, u.id).run();
+  if (!r.meta?.changes) return fail(404, 'not_found'); // 他人の記録・存在しない記録
   await logEvent(c.env, { type: 'event_delete', userId: u.id });
   return json({ ok: true });
 };

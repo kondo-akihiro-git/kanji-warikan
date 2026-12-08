@@ -96,13 +96,48 @@ const sel = $<HTMLSelectElement>('log-type');
 for (const [k, v] of Object.entries(TYPES)) if (k !== 'mail') sel.append(new Option(v, k));
 sel.addEventListener('change', () => void loadLogs());
 
+// ---- アクセス(APIのステータス・国・エラー) ----
+interface Acc {
+  cls: Array<{ span: string; cls: number; n: number }>; countries: Array<{ country: string; n: number }>;
+  paths: Array<{ method: string; path: string; n: number; bad: number; ms: number }>;
+  errors: Array<{ at: number; method: string; path: string; status: number; country: string | null; err: string | null }>;
+  recent: Array<{ at: number; method: string; path: string; status: number; ms: number; country: string | null }>;
+}
+async function loadAccess() {
+  const r = await api<Acc>('GET', '/api/admin/requests');
+  if (!r.ok) return;
+  const a = r.body;
+  const n = (span: string | null, test: (c: number) => boolean) => a.cls.filter((x) => (span ? x.span === span : true) && test(x.cls)).reduce((s, x) => s + x.n, 0);
+  const all24 = n('24h', () => true), ok24 = n('24h', (c) => c < 4), e24 = n('24h', (c) => c >= 5), u24 = n('24h', (c) => c === 4);
+  const s = $('ac-stats');
+  s.textContent = '';
+  s.append(
+    stat('アクセス(24時間)', `${all24}回`), stat('正常(200番台など)', all24 ? `${Math.round((ok24 / all24) * 100)}%` : '…'),
+    stat('入力ミス・未ログイン(400番台)', `${u24}回`), stat('サイト側のエラー(500番台)', `${e24}回`),
+    stat('アクセス(7日)', `${n(null, () => true)}回`), stat('エラー(7日・500番台)', `${n(null, (c) => c >= 5)}回`),
+  );
+  const er = $('ac-errors');
+  er.textContent = '';
+  if (!a.errors.length) er.append(h('p', 'note ok', 'エラーはありません。'));
+  else table(er.appendChild(h('table', 'tbl')) as HTMLElement, ['日時', 'API', '状態', '国', '内容'],
+    a.errors.map((x) => [fmtDate(x.at), `${x.method} ${x.path}`, String(x.status), x.country ?? '不明', x.err ?? '']));
+  const co = $('ac-countries');
+  co.textContent = '';
+  const cm = Math.max(1, ...a.countries.map((x) => x.n));
+  if (!a.countries.length) co.append(h('p', 'note', 'まだデータがありません。'));
+  for (const x of a.countries) co.append(h('div', 'an-row', h('span', 'an-l', x.country), bar((x.n / cm) * 100, 'var(--c-guest)'), h('span', 'an-v', `${x.n}回`)));
+  table($('ac-paths'), ['API', '回数', 'うち失敗', '平均(ミリ秒)'], a.paths.map((x) => [`${x.method} ${x.path}`, String(x.n), String(x.bad), String(x.ms)]));
+  table($('ac-recent'), ['日時', 'API', '状態', '時間', '国'], a.recent.map((x) => [fmtDate(x.at), `${x.method} ${x.path}`, String(x.status), `${x.ms}ms`, x.country ?? '不明']));
+}
+
 // ---- タブ ----
 document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) =>
   b.addEventListener('click', () => {
     document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    for (const t of ['overview', 'users', 'logs']) $(`tab-${t}`).hidden = t !== b.dataset.tab;
+    for (const t of ['overview', 'users', 'logs', 'access']) $(`tab-${t}`).hidden = t !== b.dataset.tab;
     if (b.dataset.tab === 'users') void loadUsers();
     if (b.dataset.tab === 'logs') void loadLogs();
+    if (b.dataset.tab === 'access') void loadAccess();
     if (b.dataset.tab === 'overview') void loadOverview();
   }),
 );

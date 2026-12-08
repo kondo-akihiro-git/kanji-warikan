@@ -18,6 +18,7 @@ import Base from '../../layouts/Base.astro';
       <button type="button" class="chip" data-tab="overview" aria-pressed="true">概要</button>
       <button type="button" class="chip" data-tab="users" aria-pressed="false">利用者</button>
       <button type="button" class="chip" data-tab="logs" aria-pressed="false">ログ</button>
+      <button type="button" class="chip" data-tab="access" aria-pressed="false">アクセス</button>
       <a class="chip tablink" href="/admin/screens/">画面管理</a>
     </nav>
     <div id="tab-overview">
@@ -41,6 +42,14 @@ import Base from '../../layouts/Base.astro';
     <div id="tab-logs" hidden>
       <div class="sel" style="max-width:240px;margin:6px 0"><select id="log-type" aria-label="ログの種類"><option value="">すべて</option></select></div>
       <div class="an" style="overflow:auto"><table id="logs-table" class="tbl"></table></div>
+    </div>
+    <div id="tab-access" hidden>
+      <p class="note">APIへのアクセス(計算の記録・ログイン・保存など)の状態です。200番台は正常、400番台は入力ミスや未ログイン、500番台はサイト側のエラーです。ページを見ただけの人数や国は、Cloudflare の Web Analytics で確認できます。IPアドレスなど個人を特定する情報は記録していません(30日で削除)。</p>
+      <div class="stats" id="ac-stats"></div>
+      <h2>サイト側のエラー(500番台・直近7日)</h2><div id="ac-errors" class="an" style="overflow:auto"></div>
+      <h2>国・地域別(直近7日)</h2><div id="ac-countries" class="an"></div>
+      <h2>よく使われたAPI(直近7日)</h2><div class="an" style="overflow:auto"><table id="ac-paths" class="tbl"></table></div>
+      <h2>最近のアクセス(50件)</h2><div class="an" style="overflow:auto"><table id="ac-recent" class="tbl"></table></div>
     </div>
     <p class="who-line"><span id="ad-who"></span><button type="button" id="ad-logout" class="linkbtn">ログアウト</button></p>
   </section>

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CUR } from '../features/calculator/currency';
+import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
 ---
 <Base title="マイページ(記録・集計)｜幹事ワリカン" description="幹事ワリカンのマイページ。計算結果を記録して、実際に集金した飲み会だけを集計できます。" path="/account/" wide onlyJa>
 <article class="doc acct">
@@ -60,15 +60,16 @@ import { CUR } from '../features/calculator/currency';
     <div id="p-settings" class="panel" hidden>
     <form id="settings-form" class="sec" novalidate>
       <h2>計算ページの初期設定</h2>
-      <p class="note" style="margin-top:0">計算ページを開いたときの最初の値です。ログイン中だけ使われます。費用の合計・金額のきざみ・総人数・幹事の人数・利益・幹事1人の割引を決められます。</p>
+      <p class="note" style="margin-top:0">計算ページを開いたときの最初の値です。ログイン中だけ使われます。通貨・費用の合計・金額のきざみ・総人数・幹事の人数・利益・幹事1人の割引を決められます。</p>
       <div class="fgrid">
-        <div><label for="s-expense">費用の合計(円)</label><input id="s-expense" type="text" inputmode="numeric" maxlength="10" placeholder="未設定" /></div>
+        <div><label for="s-cur">通貨</label><div class="sel"><select id="s-cur">{CURRENCIES.map((c) => <option value={c}>{sym(c)} {c}</option>)}</select></div></div>
+        <div><label for="s-expense">費用の合計(<span class="s-sym">¥</span>)</label><input id="s-expense" type="text" inputmode="numeric" maxlength="10" placeholder="未設定" /></div>
         <div><label for="s-people">総人数</label><input id="s-people" type="text" inputmode="numeric" maxlength="3" /></div>
         <div><label for="s-org">幹事人数</label><input id="s-org" type="text" inputmode="numeric" maxlength="2" /></div>
         <div><label for="s-disc">幹事1人の割引(0〜100)</label><input id="s-disc" type="text" inputmode="numeric" maxlength="3" /></div>
         <div><label for="s-unit">金額のきざみ</label><div class="sel"><select id="s-unit">{CUR.JPY.units.map((u) => <option value={u}>¥{u.toLocaleString('en-US')}</option>)}</select></div></div>
         <div><label for="s-mode">利益の指定</label><div class="sel"><select id="s-mode"><option value="perOrganizer">幹事1人あたり</option><option value="total">幹事全員の合計</option></select></div></div>
-        <div><label for="s-profit">利益(円)</label><input id="s-profit" type="text" inputmode="numeric" maxlength="10" /></div>
+        <div><label for="s-profit">利益(<span class="s-sym">¥</span>)</label><input id="s-profit" type="text" inputmode="numeric" maxlength="10" /></div>
         <div class="wide2"><label for="s-warn">金額が高いときの注意(基本料金の何倍から)</label><div class="sel"><select id="s-warn"><option value="12">1.2倍から(標準)</option><option value="11">1.1倍から</option><option value="13">1.3倍から</option><option value="15">1.5倍から</option><option value="17">1.7倍から</option><option value="20">2.0倍から</option><option value="0">表示しない</option></select></div></div>
       </div>
       <p class="msg" id="s-msg" role="status" style="color:var(--pri-d)"></p>
