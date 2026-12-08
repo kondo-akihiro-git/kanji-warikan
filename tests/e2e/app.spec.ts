@@ -260,3 +260,12 @@ test('利益の自由入力が反映中のときは色で分かる', async ({ pa
   await expect(page.locator('#profit')).not.toHaveClass(/on/);
   await expect(page.locator('#pchips [data-v="500"]')).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('解説記事: 一覧から記事を開け、FAQの構造化データとサイトマップに載る', async ({ page, request }) => {
+  await page.goto('/column/');
+  await page.getByRole('link', { name: '記事を読む' }).first().click();
+  await expect(page.locator('h1')).toContainText('傾斜割り勘');
+  expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain('FAQPage');
+  const sm = await (await request.get('/sitemap.xml')).text();
+  expect(sm).toContain('/column/keisha-warikan/');
+});

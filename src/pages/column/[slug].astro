@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ARTICLES } from '../../features/column/articles';
+export function getStaticPaths() {
+  return ARTICLES.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+---
+<Base title={`${a.title}｜幹事ワリカン`} description={a.description} path={`/column/${a.slug}/`} wide onlyJa jsonLd={jsonLd}>
+<article class="doc">
+<h1>{a.title}</h1>
+<p class="sub-lead">{a.lead}</p>
+<div class="cards">
+{a.sections.map((s) => <section class="sec"><h2>{s.h}</h2><p>{s.p}</p></section>)}
+<section class="sec"><h2>よくある質問</h2>{a.faq.map((f) => <p><strong>{f.q}</strong><br />{f.a}</p>)}</section>
+</div>
+<p class="links"><a class="cta" href="/">計算ツールを使う</a> <a href="/column/">ほかの記事</a> <a href="/guide/tips/">飲み会代の決め方</a></p>
+</article>
+</Base>
