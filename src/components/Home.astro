@@ -8,7 +8,7 @@ const t = DICTS[lang];
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.brand, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: lang, offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, description: t.description }];
 ---
 <Base title={t.title} description={t.description} path="/" lang={lang} jsonLd={ld} fit>
-<h1 class="lead">{t.lead}</h1>
+<h1 class="lead" set:html={t.lead.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />
 <Calculator lang={lang} />
 <script>import '../scripts/app.ts';</script>
 </Base>

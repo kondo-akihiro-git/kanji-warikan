@@ -24,9 +24,9 @@ h2{font-size:1.1rem;margin:26px 0 8px}
 .pr{position:relative}
 .row{display:flex;gap:10px;align-items:flex-end}
 .row>*{flex:1;min-width:0}
-.r-top{margin-bottom:4px}
-.row.pr{margin-bottom:4px}
-label,.lbl{display:block;font-size:.74rem;font-weight:700;color:var(--sub);margin-bottom:2px;line-height:1.3}
+.r-top{margin-bottom:10px}
+.row.pr{margin-bottom:10px}
+label,.lbl{display:block;font-size:.74rem;font-weight:700;color:var(--sub);margin-bottom:4px;line-height:1.3}
 input[type=text],input[type=password],.sel select,.stepper{height:var(--h)}
 input[type=text],input[type=password]{width:100%;font:inherit;font-size:1.1rem;padding:0 10px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink)}
 :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
@@ -38,7 +38,7 @@ input[type=text],input[type=password]{width:100%;font:inherit;font-size:1.1rem;p
 .stepper input{border:0;border-radius:0;min-width:0;width:100%;text-align:center;font:inherit;font-size:1.15rem;font-weight:700;background:transparent;padding:0}
 .stepper output{flex:1;text-align:center;font-size:1.15rem;font-weight:700}
 /* 親子グループ */
-.grp{margin:0 0 6px;padding:4px 8px 8px;border:2px solid var(--pri);border-radius:var(--r);background:#f2f8f7;min-width:0}
+.grp{margin:0 0 12px;padding:8px 8px 10px;border:2px solid var(--pri);border-radius:var(--r);background:#f2f8f7;min-width:0}
 .grp legend{padding:1px 12px;font-size:.82rem;font-weight:800;color:#fff;background:var(--pri);border-radius:999px;margin-left:2px}
 .sub{margin-left:8px;border-left:3px solid var(--pri);padding-left:14px;display:grid;gap:8px}
 .sub>*{position:relative}
@@ -239,3 +239,8 @@ header.site nav a,.brand{white-space:nowrap}
 .sec ol.flow .num{background:var(--pri);color:#fff;width:24px;height:24px;font-size:.8rem}
 .sec ol.flow li span{font-size:.88rem;line-height:1.5}
 @media (min-width:820px){.sec ol.flow{grid-template-columns:repeat(2,1fr)}}
+
+h1.lead strong{color:var(--pri-d);background:linear-gradient(transparent 60%,#fde68a 60%)}
+#f.card{padding:12px 10px}
+.sub{gap:10px}
+.opts{gap:8px}
