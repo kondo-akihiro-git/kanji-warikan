@@ -33,9 +33,9 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
   <div class="row pr">
     <div><span class="lbl" id="l-people">{t.people}</span>
       <div class="stepper" role="group" aria-labelledby="l-people"><button type="button" data-step="people" data-d="-1" aria-label={t.peopleDec}>−</button><input id="people" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-labelledby="l-people" value={demo ? d.people : 10} /><button type="button" data-step="people" data-d="1" aria-label={t.peopleInc}>＋</button></div></div>
-    <div><span class="lbl" id="l-org">{t.org}</span>
-      <div class="stepper" role="group" aria-labelledby="l-org"><button type="button" data-step="org" data-d="-1" aria-label={t.orgDec}>−</button><input id="org" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-labelledby="l-org" value={demo ? d.organizers : 1} /><button type="button" data-step="org" data-d="1" aria-label={t.orgInc}>＋</button></div></div>
-    {demo && <i class="pin" aria-hidden="true">2</i>}
+    <div class="pr"><span class="lbl" id="l-org">{t.org}</span>
+      <div class="stepper" role="group" aria-labelledby="l-org"><button type="button" data-step="org" data-d="-1" aria-label={t.orgDec}>−</button><input id="org" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-labelledby="l-org" value={demo ? d.organizers : 1} /><button type="button" data-step="org" data-d="1" aria-label={t.orgInc}>＋</button></div>{demo && <i class="pin" aria-hidden="true">2</i>}</div>
+    
   </div>
   <fieldset class="grp pr" id="g-profit">
     <legend>{t.profit}</legend>
@@ -46,7 +46,7 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
       </div>
       <div class="opts c5" id="pchips">
         {t.profitChips.map((p) => <button type="button" class="chip" data-v={p} aria-pressed={!demo && p === 0 ? 'true' : 'false'}>{num(p)}</button>)}
-        <input class="ctl" id="profit" type="text" inputmode="numeric" pattern="[0-9]*" placeholder={t.profitPh} aria-label={t.profitAria} value={demo ? num(d.profit) : ''} />
+        <input class={demo && !t.profitChips.includes(d.profit) ? 'ctl on' : 'ctl'} id="profit" type="text" inputmode="numeric" pattern="[0-9]*" placeholder={t.profitPh} aria-label={t.profitAria} value={demo ? num(d.profit) : ''} />
       </div>
     </div>{demo && <i class="pin" aria-hidden="true">3</i>}
   </fieldset>
@@ -72,7 +72,7 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
     <dt>{t.cost}</dt><dd id="r-exp">{res ? f(d.expense) : '…'}</dd>
     <dt>{t.profitAll}</dt><dd><span id="r-ap">{res ? f(res.actualProfit) : '…'}</span> <small id="r-apt">{res ? t.target.replace('{v}', f(res.targetProfitTotal)) : ''}</small></dd>
     <dt>{t.profitEach}</dt><dd><span id="r-pp">{res ? f(res.actualProfitPerOrganizer) : '…'}</span> <small id="r-ppt">{res ? t.target.replace('{v}', f(res.targetProfitPerOrganizer)) : ''}</small></dd>
-  </dl>{demo && <i class="pin" aria-hidden="true">6</i>}
+  </dl>{lang === 'ja' && !demo && <div class="copyrow"><button type="button" id="copy-msg" class="copybtn" hidden>連絡用の文章をコピー(LINEなどに貼れます)</button><span id="copy-done" role="status"></span></div>}{demo && <i class="pin" aria-hidden="true">6</i>}
 </section>
 {!demo && (
 <div class="after">

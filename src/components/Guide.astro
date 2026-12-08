@@ -10,10 +10,11 @@ const g = DICTS[lang].guidePage;
 <article class="doc">
   <h1>{g.h1}</h1>
   <p class="sub-lead">{g.lead}</p>
-  <div class="guide-grid">
-    <div class="demo-wrap"><Calculator lang={lang} demo /></div>
-    <ol class="legend">{g.pins.map((p, i) => <li><i class="pin sm" aria-hidden="true">{i + 1}</i><span>{p}</span></li>)}</ol>
+  <div class="guide" id="guide" data-pins={JSON.stringify(g.pins)}>
+    <div class="demo-wrap" id="demo-wrap"><Calculator lang={lang} demo /></div>
   </div>
+  <noscript><ol class="legend">{g.pins.map((p) => <li><span>{p}</span></li>)}</ol></noscript>
   <p><a class="cta" href={localePath(lang, '/')}>{g.tryIt}</a></p>
 </article>
+<script>import '../scripts/guide.ts';</script>
 </Base>

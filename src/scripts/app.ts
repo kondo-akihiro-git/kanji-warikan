@@ -27,8 +27,15 @@ const fmtInput = (el: HTMLInputElement) => {
 };
 const raw = (el: HTMLInputElement) => digits(el.value);
 
+// 入力欄の値が使われている(ボタンのどれにも当てはまらない値)ときは、入力欄を色付きにして「反映中」と分かるようにする
+function markOn() {
+  const chips = (g: string) => [...document.querySelectorAll<HTMLElement>(`${g} .chip`)].map((b) => b.dataset.v);
+  profit.classList.toggle('on', raw(profit) !== '' && !chips('#pchips').includes(String(num(raw(profit)))));
+  dpct.classList.toggle('on', dpct.value !== '' && !chips('#disc').includes(String(num(dpct.value))));
+}
 function press(group: HTMLElement, v: string | null) {
   group.querySelectorAll<HTMLElement>('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  markOn();
 }
 function syncPeople() {
   $<HTMLInputElement>('people').value = String(state.people);
@@ -38,6 +45,7 @@ function syncDiscount(from: 'chip' | 'input' | 'restore') {
   const hit = [0, 30, 50, 70, 100].includes(state.discount) ? String(state.discount) : null;
   press($('disc'), hit);
   if (from !== 'input') dpct.value = state.discount === 0 ? '' : String(state.discount);
+  markOn();
 }
 
 document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
@@ -102,7 +110,31 @@ function read(): CalcInput & { unit: number } {
 const msg = (e: ErrItem | undefined) =>
   e ? (cfg.err[e.code] ?? cfg.err.calc ?? '').replace('{n}', e.n === undefined ? '' : e.n.toLocaleString('en-US')) : '';
 
+// 参加者への連絡用の文章(日本語版のみ)。コピーして、LINEなどに貼り付けてもらう想定
+let notice = '';
+const copyBtn = document.getElementById('copy-msg') as HTMLButtonElement | null;
+copyBtn?.addEventListener('click', async () => {
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(notice);
+    ok = true;
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = notice;
+    document.body.append(ta);
+    ta.select();
+    ok = document.execCommand('copy');
+    ta.remove();
+  }
+  $('copy-done').textContent = ok ? 'コピーしました' : 'コピーできませんでした';
+});
+
 function show(input: CalcInput, r: CalcResult) {
+  if (copyBtn) {
+    notice = ['【飲み会代のお知らせ】', `参加者: 1人 ${yen(r.guestPrice)}`, `幹事: 1人 ${yen(r.organizerPrice)}`, `(総人数${input.people}人・幹事${input.organizers}人)`, 'よろしくお願いします。'].join('\n');
+    copyBtn.hidden = false;
+    $('copy-done').textContent = '';
+  }
   $('r-guest').textContent = yen(r.guestPrice);
   $('r-org').textContent = yen(r.organizerPrice);
   $('r-base').textContent = yen(r.basePrice);

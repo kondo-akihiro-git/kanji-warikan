@@ -178,3 +178,46 @@ test('トップの最初にアプリの説明があり、前回の入力・履�
   const disc = await page.locator('#disc > .chip').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(new Set(disc).size).toBe(1); // 割引の選択肢は1行
 });
+
+test('連絡用の文章をコピーできる', async ({ page, context }, info) => {
+  test.skip(info.project.name !== 'desktop', 'クリップボード権限は1プロジェクトのみ');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  await expect(page.locator('#copy-msg')).toBeHidden();
+  await page.fill('#expense', '30000');
+  await page.click('#go');
+  await expect(page.locator('#copy-msg')).toBeVisible();
+  await page.click('#copy-msg');
+  await expect(page.locator('#copy-done')).toHaveText('コピーしました');
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toContain('【飲み会代のお知らせ】');
+  expect(text).toContain('参加者: 1人 ¥3,000');
+});
+
+test('使い方: 番号の吹き出しが対象の横に出て、切り替えられる', async ({ page }) => {
+  await page.goto('/guide/');
+  await expect(page.locator('.bubble .bub-c')).toHaveText('1 / 6');
+  await page.click('.bub-nav [data-d="1"]');
+  await expect(page.locator('.bubble .bub-c')).toHaveText('2 / 6');
+  // 2番は「幹事の人数」の枠に付いている
+  await expect(page.locator('#l-org').locator('..').locator('.pin')).toHaveText('2');
+  await expect(page.locator('#l-org').locator('..')).toHaveClass(/hl/);
+  // 吹き出しは画面内(デモ枠の中)に収まる
+  const [b, w] = await page.evaluate(() => {
+    const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+    const x = r('.bubble'), y = r('#demo-wrap');
+    return [[x.left, x.right], [y.left, y.right]];
+  });
+  expect(b[0]).toBeGreaterThanOrEqual(w[0]! - 1);
+  expect(b[1]).toBeLessThanOrEqual(w[1]! + 1);
+});
+
+test('利益の自由入力が反映中のときは色で分かる', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#profit', '3000');
+  await expect(page.locator('#profit')).toHaveClass(/on/);
+  await expect(page.locator('#pchips .chip[aria-pressed="true"]')).toHaveCount(0);
+  await page.click('#pchips [data-v="500"]');
+  await expect(page.locator('#profit')).not.toHaveClass(/on/);
+  await expect(page.locator('#pchips [data-v="500"]')).toHaveAttribute('aria-pressed', 'true');
+});
