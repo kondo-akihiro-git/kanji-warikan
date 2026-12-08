@@ -1,14 +1,17 @@
 import { calculate, LIMITS, type CalcInput, type CalcResult, type ErrItem, type ProfitMode } from '../features/calculator/calc';
 import { priceWarning, profitWarning } from '../features/calculator/warnings';
 import { addHistory, clearHistory, loadHistory, type Saved } from '../features/calculator/storage';
+import { CUR, CUR_KEY, getCur, LANG_CUR, money, type Cur } from '../features/calculator/currency';
 
 interface Cfg {
   lang: string; cur: string; defaultUnit: number; err: Record<string, string>; w: string[]; w3x: string; target: string;
-  histLine: string; histEmpty: string; lastLine: string;
+  histLine: string; histEmpty: string; lastLine: string; expensePh: string;
 }
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const cfg: Cfg = JSON.parse($('cfg').textContent || '{}');
-const yen = (n: number) => cfg.cur + n.toLocaleString('en-US');
+// 通貨: ヘッダーで選んだもの(未選択なら言語の通貨)。計算は1つの通貨だけで行う
+let cur: Cur = LANG_CUR[cfg.lang] ?? 'JPY';
+const yen = (n: number, c: Cur = cur) => money(c, n, cfg.lang);
 const state = { warnFrom: 12, people: 10, org: 1, discount: 0, mode: 'perOrganizer' as ProfitMode };
 
 const expense = $<HTMLInputElement>('expense');
@@ -151,6 +154,12 @@ function show(input: CalcInput, r: CalcResult) {
 
 function restore(s: Saved) {
   const i = s.input;
+  const sc = s.cur ?? LANG_CUR[cfg.lang] ?? 'JPY';
+  if (sc !== cur) {
+    // 記録した時の通貨に切り替える(ヘッダーの表示も合わせる)
+    try { localStorage.setItem(CUR_KEY, sc); } catch { /* 無視 */ }
+    window.dispatchEvent(new CustomEvent<Cur>('kw-cur', { detail: sc }));
+  }
   expense.value = String(i.expense);
   fmtInput(expense);
   profit.value = String(i.profit);
@@ -170,7 +179,7 @@ function renderHistory() {
   $('hist-n').textContent = list.length ? ` (${list.length})` : '';
   lastBtn.disabled = list.length === 0;
   const l0 = list[0];
-  $('last-sum').textContent = l0 ? cfg.lastLine.replace('{e}', yen(l0.input.expense)).replace('{p}', String(l0.input.people)).replace('{o}', String(l0.input.organizers)) : '';
+  $('last-sum').textContent = l0 ? cfg.lastLine.replace('{e}', yen(l0.input.expense, l0.cur ?? LANG_CUR[cfg.lang])).replace('{p}', String(l0.input.people)).replace('{o}', String(l0.input.organizers)) : '';
   const ul = $('hist-list');
   ul.textContent = '';
   $('hist-empty').hidden = list.length > 0;
@@ -182,10 +191,10 @@ function renderHistory() {
     const d = new Date(s.at);
     const date = isNaN(d.getTime()) ? '' : d.toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'short', timeStyle: 'short' });
     const line = cfg.histLine
-      .replace('{e}', yen(s.input.expense))
+      .replace('{e}', yen(s.input.expense, s.cur ?? LANG_CUR[cfg.lang]))
       .replace('{p}', String(s.input.people))
       .replace('{o}', String(s.input.organizers))
-      .replace('{g}', yen(s.guestPrice));
+      .replace('{g}', yen(s.guestPrice, s.cur ?? LANG_CUR[cfg.lang]));
     const small = document.createElement('small');
     small.textContent = date;
     b.append(small, document.createElement('br'), document.createTextNode(line));
@@ -247,6 +256,10 @@ interface Defaults { people: number; organizers: number; discount: number; profi
 function applyDefaults(d: Defaults) {
   state.warnFrom = d.warnFrom ?? 12;
   Object.assign(state, { people: d.people, org: d.organizers, discount: d.discount, mode: d.profitMode });
+  syncPeople();
+  syncDiscount('restore');
+  press($('mode'), state.mode);
+  if (cur !== 'JPY') return; // 金額の初期設定は円で保存しているので、円のときだけ使う
   if (d.expense) { expense.value = String(d.expense); fmtInput(expense); }
   profit.value = d.profit ? d.profit.toLocaleString('en-US') : '';
   unitSel.value = String(d.unit);
@@ -257,6 +270,7 @@ function applyDefaults(d: Defaults) {
 }
 
 let last: (CalcInput & { unit: number }) | null = null;
+let lastCur: Cur = cur;
 
 $('f').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -269,9 +283,10 @@ $('f').addEventListener('submit', (e) => {
     if (r.ok) {
       err.textContent = '';
       last = input;
+      lastCur = cur;
       track('calc');
       show(input, r);
-      addHistory({ input, guestPrice: r.guestPrice, organizerPrice: r.organizerPrice, collected: r.collected, at: new Date().toISOString() });
+      addHistory({ input, cur, guestPrice: r.guestPrice, organizerPrice: r.organizerPrice, collected: r.collected, at: new Date().toISOString() });
       renderHistory();
     } else {
       err.textContent = msg(r.errors[0]);
@@ -281,7 +296,42 @@ $('f').addEventListener('submit', (e) => {
   }, 350);
 });
 
-unitSel.value = String(cfg.defaultUnit);
+// 通貨を切り替える: きざみ・利益のボタン・例の金額を、その通貨に合わせて作り直す
+function setCur(c: Cur, keepInputs = false) {
+  const changed = c !== cur;
+  cur = c;
+  const info = CUR[c];
+  const keep = unitSel.value;
+  unitSel.textContent = '';
+  for (const u of info.units) unitSel.append(new Option(yen(u), String(u)));
+  unitSel.value = info.units.map(String).includes(keep) && !changed ? keep : String(info.unit);
+  const pc = $('pchips');
+  pc.querySelectorAll('button.chip').forEach((b) => b.remove());
+  for (const v of info.chips.slice().reverse()) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset.v = String(v);
+    b.textContent = v.toLocaleString('en-US');
+    pc.prepend(b);
+  }
+  expense.placeholder = cfg.expensePh.replace(/[\d,]+/, info.ex.toLocaleString('en-US'));
+  if (changed && !keepInputs) {
+    // 通貨が変わったら、前の通貨の金額は使わない
+    expense.value = '';
+    profit.value = '';
+    last = null;
+    err.textContent = '';
+    for (const id of ['r-guest', 'r-org', 'r-base', 'r-col', 'r-exp', 'r-ap', 'r-pp']) $(id).textContent = '…';
+    for (const id of ['r-apt', 'r-ppt', 'w-price', 'w-profit']) $(id).textContent = '';
+    if (copyBtn) copyBtn.hidden = true;
+  }
+  press(pc, profit.value === '' ? '0' : String(num(raw(profit))));
+}
+window.addEventListener('kw-cur', (e) => setCur((e as CustomEvent<Cur>).detail));
+window.addEventListener('storage', (e) => { if (e.key === CUR_KEY) setCur(getCur(cfg.lang)); });
+
+setCur(getCur(cfg.lang));
 syncPeople();
 renderHistory();
 
@@ -319,7 +369,7 @@ if (saveBtn) {
     if (!calculate(input).ok) return;
     const n = new Date();
     try {
-      localStorage.setItem('kw_pending', JSON.stringify({ input, name: `${n.getFullYear()}年${n.getMonth() + 1}月${n.getDate()}日 飲み会`, date: today(), at: Date.now() }));
+      localStorage.setItem('kw_pending', JSON.stringify({ input, currency: cur, name: `${n.getFullYear()}年${n.getMonth() + 1}月${n.getDate()}日 飲み会`, date: today(), at: Date.now() }));
     } catch { /* 保存できなくても遷移は続ける */ }
   });
   $('save-cancel').addEventListener('click', () => sd.close());
@@ -328,7 +378,7 @@ if (saveBtn) {
     if (!last) return;
     const r = await fetch('/api/events', {
       method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: $<HTMLInputElement>('save-name').value, date: $<HTMLInputElement>('save-date').value, input: last }),
+      body: JSON.stringify({ name: $<HTMLInputElement>('save-name').value, date: $<HTMLInputElement>('save-date').value, input: last, currency: lastCur }),
     });
     if (r.ok) {
       sd.close();

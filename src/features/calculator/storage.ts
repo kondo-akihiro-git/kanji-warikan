@@ -1,4 +1,5 @@
 import { LIMITS, UNITS, type CalcInput } from './calc';
+import { isCur, type Cur } from './currency';
 
 export const HISTORY_KEY = 'kanji-warikan:history:v2';
 export const LEGACY_KEY = 'kanji-warikan:last:v1';
@@ -6,6 +7,8 @@ export const MAX_HISTORY = 20;
 
 export interface Saved {
   input: CalcInput & { unit: number };
+  /** 通貨(旧データは未設定=その言語の通貨) */
+  cur?: Cur;
   guestPrice: number;
   organizerPrice: number;
   collected: number;
@@ -38,6 +41,7 @@ export function parseEntry(o: unknown): Saved | null {
   )
     return null;
   return {
+    ...(isCur(e.cur) ? { cur: e.cur } : {}),
     input: {
       expense: i.expense,
       people: i.people,
@@ -87,7 +91,7 @@ export function loadHistory(store: Partial<Store> | undefined = safeStore()): Sa
 export function addHistory(s: Saved, store: Partial<Store> | undefined = safeStore()): boolean {
   try {
     const cur = loadHistory(store);
-    const same = (a: Saved, b: Saved) => JSON.stringify(a.input) === JSON.stringify(b.input);
+    const same = (a: Saved, b: Saved) => a.cur === b.cur && JSON.stringify(a.input) === JSON.stringify(b.input);
     const next = [s, ...cur.filter((x, i) => !(i === 0 && same(x, s)))].slice(0, MAX_HISTORY);
     store?.setItem?.(HISTORY_KEY, JSON.stringify(next));
     return !!store?.setItem;

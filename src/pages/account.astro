@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { UNITS } from '../features/calculator/calc';
+import { CUR } from '../features/calculator/currency';
 ---
 <Base title="マイページ(記録・集計)｜幹事ワリカン" description="幹事ワリカンのマイページ。計算結果を記録して、実際に集金した飲み会だけを集計できます。" path="/account/" wide onlyJa>
 <article class="doc acct">
@@ -49,6 +49,7 @@ import { UNITS } from '../features/calculator/calc';
     </div>
     <div id="p-analysis" class="panel" hidden>
       <p class="note">「集金した」にチェックを入れた記録だけを集計しています。</p>
+      <div class="seg an-cur" id="an-cur" hidden></div>
       <div class="stats" id="stats"></div>
       <div class="cards">
         <section class="sec"><h2>月ごとの利益</h2><div id="an-month" class="an"></div></section>
@@ -65,7 +66,7 @@ import { UNITS } from '../features/calculator/calc';
         <div><label for="s-people">総人数</label><input id="s-people" type="text" inputmode="numeric" maxlength="3" /></div>
         <div><label for="s-org">幹事人数</label><input id="s-org" type="text" inputmode="numeric" maxlength="2" /></div>
         <div><label for="s-disc">幹事1人の割引(0〜100)</label><input id="s-disc" type="text" inputmode="numeric" maxlength="3" /></div>
-        <div><label for="s-unit">金額のきざみ</label><div class="sel"><select id="s-unit">{UNITS.map((u) => <option value={u}>¥{u.toLocaleString('en-US')}</option>)}</select></div></div>
+        <div><label for="s-unit">金額のきざみ</label><div class="sel"><select id="s-unit">{CUR.JPY.units.map((u) => <option value={u}>¥{u.toLocaleString('en-US')}</option>)}</select></div></div>
         <div><label for="s-mode">利益の指定</label><div class="sel"><select id="s-mode"><option value="perOrganizer">幹事1人あたり</option><option value="total">幹事全員の合計</option></select></div></div>
         <div><label for="s-profit">利益(円)</label><input id="s-profit" type="text" inputmode="numeric" maxlength="10" /></div>
         <div class="wide2"><label for="s-warn">金額が高いときの注意(基本料金の何倍から)</label><div class="sel"><select id="s-warn"><option value="12">1.2倍から(標準)</option><option value="11">1.1倍から</option><option value="13">1.3倍から</option><option value="15">1.5倍から</option><option value="17">1.7倍から</option><option value="20">2.0倍から</option><option value="0">表示しない</option></select></div></div>

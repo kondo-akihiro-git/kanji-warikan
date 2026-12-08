@@ -11,7 +11,7 @@ export const LIMITS = {
 } as const;
 
 /** 丸め単位（この単位で一般参加者の支払額を切り上げ、幹事は切り捨て） */
-export const UNITS = [1, 5, 10, 50, 100, 500, 1000] as const;
+export const UNITS = [1, 5, 10, 50, 100, 500, 1000, 5000, 10000] as const;
 export type ProfitMode = 'perOrganizer' | 'total';
 
 export interface CalcInput {

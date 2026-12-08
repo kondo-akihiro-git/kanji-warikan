@@ -17,6 +17,19 @@ header.site nav{display:flex;align-items:center;gap:12px;font-size:.82rem}
 .lang>div{position:absolute;right:0;top:28px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px;z-index:5;min-width:120px;box-shadow:0 6px 20px #0002}
 .lang>div a{display:block;color:var(--ink);padding:6px 10px;border-radius:6px}
 .lang>div a[aria-current]{background:#e6f2f0;font-weight:600}
+.lang>div{min-width:200px}
+.lang>div>p{margin:6px 10px 2px;font-size:.7rem;color:var(--sub)}
+.calc.demo [data-gstep]{cursor:pointer}
+.calc.demo [data-gstep] *{pointer-events:none}
+.seg.an-cur{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.seg.an-cur[hidden]{display:none}
+.seg.an-cur .chip{flex:none;width:auto;padding:0 12px}
+.an-cur .note{flex-basis:100%;margin:2px 0 0}
+.lang .curs{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.lang .curs button{all:unset;cursor:pointer;color:var(--ink);padding:6px 10px;border-radius:6px;font-size:.8rem;white-space:nowrap}
+.lang .curs button:hover,.lang>div a:hover{background:#f1f5f4}
+.lang .curs button[aria-pressed=true]{background:#e6f2f0;font-weight:600}
+.lang .curs button:focus-visible{outline:2px solid var(--pri)}
 h1{font-size:1.2rem;margin:14px 0 6px;line-height:1.35}
 h1.lead{font-size:.84rem;font-weight:600;color:var(--ink);margin:8px 0 4px;padding:6px 10px;background:#e6f2f0;border-radius:10px;line-height:1.45}
 h2{font-size:1.1rem;margin:26px 0 8px}

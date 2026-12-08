@@ -11,7 +11,7 @@ export const onRequestGet: Handler = async (c) => {
   if (!u) return fail(401, 'unauthorized');
   const r = await c.env.DB.prepare(
     `SELECT id, name, event_date AS date, expense, people, organizers, discount, unit,
-            guest_price AS guestPrice, organizer_price AS organizerPrice, base_price AS basePrice, collected, profit, paid
+            guest_price AS guestPrice, organizer_price AS organizerPrice, base_price AS basePrice, collected, profit, paid, currency
      FROM events WHERE user_id = ? ORDER BY event_date DESC, created_at DESC LIMIT ?`,
   ).bind(u.id, MAX_EVENTS).all();
   return json({ events: r.results ?? [] });
@@ -28,10 +28,10 @@ export const onRequestPost: Handler = async (c) => {
   const id = randomId();
   await c.env.DB.prepare(
     `INSERT INTO events (id, user_id, name, event_date, expense, people, organizers, discount, profit_mode, profit_target, unit,
-       guest_price, organizer_price, base_price, collected, profit, created_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+       guest_price, organizer_price, base_price, collected, profit, created_at, currency)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
   ).bind(id, u.id, e.name, e.date, e.input.expense, e.input.people, e.input.organizers, e.input.discount, e.input.profitMode,
-    e.input.profit, e.input.unit, e.guestPrice, e.organizerPrice, e.basePrice, e.collected, e.profit, Math.floor(Date.now() / 1000)).run();
+    e.input.profit, e.input.unit, e.guestPrice, e.organizerPrice, e.basePrice, e.collected, e.profit, Math.floor(Date.now() / 1000), e.currency).run();
   await logEvent(c.env, { type: 'event_save', userId: u.id });
   return json({ id }, 201);
 };

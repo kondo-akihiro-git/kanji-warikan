@@ -41,4 +41,17 @@ function show(n: number) {
 prev.addEventListener('click', () => show(cur - 1));
 next.addEventListener('click', () => show(cur + 1));
 window.addEventListener('resize', () => show(cur));
+// 見本の入力欄は操作できないようにし、囲んだ場所をクリック(Enter)するとその手順を表示する
+wrap.querySelectorAll<HTMLElement>('#calc input, #calc select, #calc button').forEach((c) => {
+  c.tabIndex = -1;
+  if (c instanceof HTMLInputElement) c.readOnly = true;
+});
+wrap.querySelector('#f')?.addEventListener('submit', (e) => e.preventDefault());
+targets.forEach((t, i) => {
+  t.tabIndex = 0;
+  t.setAttribute('role', 'button');
+  t.setAttribute('aria-label', `${L[0]}${i + 1}`);
+  t.addEventListener('click', (e) => { e.preventDefault(); show(i); });
+  t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
+});
 show(0);

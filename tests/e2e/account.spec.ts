@@ -43,6 +43,31 @@ test('登録→計算→保存→分析表示→ログアウト→ログイン�
   // 再読込してもチェックが残る
   await page.reload();
   await expect(page.locator('.paidbox input')).toBeChecked();
+  await expect(page.locator('#an-cur')).toBeHidden(); // 通貨が1つなら切替は出さない
+
+  // ドルで計算して記録 → 一覧はドル表記、集計は通貨ごとに分かれる
+  await page.goto('/');
+  await page.click('#lang-menu summary');
+  await page.click('[data-cur="USD"]');
+  await expect(page.locator('#cur-now')).toHaveText('$');
+  await expect(page.locator('#unit')).toHaveValue('1');
+  await expect(page.locator('#pchips [data-v="20"]')).toBeVisible();
+  await page.fill('#expense', '300');
+  await page.click('#go');
+  await expect(page.locator('#r-guest')).toHaveText('$30');
+  await page.click('#save-open');
+  await page.fill('#save-name', 'USD会');
+  await page.click('#save-go');
+  await expect(page.locator('#save-done')).toContainText('記録しました');
+  await page.goto('/account/');
+  await expect(page.locator('#ev-list')).toContainText('参加者$30');
+  await page.locator('.ev', { hasText: 'USD会' }).locator('.paidbox input').check();
+  await page.click('[data-p=analysis]');
+  await expect(page.locator('#an-cur')).toContainText('円にまとめる');
+  await expect(page.locator('#stats')).toContainText('¥3,300');
+  await page.click('#an-cur >> text=$ USD');
+  await expect(page.locator('#stats')).toContainText('1件 / 全2件');
+  await expect(page.locator('#stats')).not.toContainText('¥');
 
   await page.click('#d-logout');
   await expect(page.locator('#auth')).toBeVisible();

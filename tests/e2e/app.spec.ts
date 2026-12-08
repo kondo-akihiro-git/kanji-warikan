@@ -218,6 +218,37 @@ test('使い方: 手順の吹き出しが対象を囲み、最初は前へなし
   await expect(page.locator('.bubble .next')).toBeHidden();
   await expect(page.locator('.bubble .bub-done')).toContainText('完了');
   await expect(page.locator('.pin')).toHaveCount(0);
+  // 囲んだ場所をクリックすると、その手順が出る
+  await page.click('[data-gstep="3"]');
+  await expect(page.locator('.bubble .bub-n')).toHaveText('手順3');
+  await page.click('#expense', { force: true }); // 見本の入力欄の上をクリック(入力はできない)
+  await expect(page.locator('.bubble .bub-n')).toHaveText('手順1');
+  await expect(page.locator('#expense')).not.toBeFocused();
+  await expect(page).toHaveURL(/\/guide\/$/);
+});
+
+test('通貨の切替: ウォンにすると、きざみ・利益のボタン・記号が変わり、履歴にも記号が残る', async ({ page }) => {
+  await page.goto('/');
+  await page.click('#lang-menu summary');
+  await page.click('[data-cur="KRW"]');
+  await expect(page.locator('#cur-now')).toHaveText('₩');
+  await expect(page.locator('#unit option')).toHaveText(['₩100', '₩500', '₩1,000', '₩5,000', '₩10,000']);
+  await expect(page.locator('#unit')).toHaveValue('1000');
+  await expect(page.locator('#pchips .chip')).toHaveText(['0', '5,000', '10,000', '20,000']);
+  await page.fill('#expense', '300000');
+  await page.click('#go');
+  await expect(page.locator('#r-guest')).toHaveText('₩30,000');
+  await expect(page.locator('#last-sum')).toContainText('₩300,000');
+  // 再読込しても通貨は残る。円に戻すと金額は消え、前回の入力を開くとウォンに戻る
+  await page.reload();
+  await expect(page.locator('#cur-now')).toHaveText('₩');
+  await page.click('#lang-menu summary');
+  await page.click('[data-cur="JPY"]');
+  await expect(page.locator('#unit')).toHaveValue('100');
+  await expect(page.locator('#expense')).toHaveValue('');
+  await page.click('#last-open');
+  await expect(page.locator('#cur-now')).toHaveText('₩');
+  await expect(page.locator('#expense')).toHaveValue('300,000');
 });
 
 test('利益の自由入力が反映中のときは色で分かる', async ({ page }) => {

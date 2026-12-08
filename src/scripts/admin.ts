@@ -1,5 +1,9 @@
-import { $, ERR, api, fmtDate, h, yen } from './common';
+import { $, ERR, api, fmtDate, h } from './common';
 import { renderAnalysis, type Ev } from './analysis';
+import { isCur, money } from '../features/calculator/currency';
+// 通貨ごとの合計を「¥1,000 / $20」の形で表示(通貨は混ぜない)
+const sums = (l: Array<{ currency: string; profit: number }> | undefined) =>
+  l && l.length ? l.map((x) => money(isCur(x.currency) ? x.currency : 'JPY', x.profit)).join(' / ') : money('JPY', 0);
 
 const TYPES: Record<string, string> = {
   register: '新規登録', login: 'ログイン', login_fail: 'ログイン失敗', logout: 'ログアウト', pw_change: 'パスワード変更', pw_reset_req: '再設定の申込',
@@ -26,6 +30,7 @@ const bar = (pct: number, color: string) => {
 interface Overview {
   users: { n: number; active: number }; events: { n: number; profit: number }; days: number; calcUsers30: number; calcAll: number;
   daily: Array<{ d: string; type: string; n: number }>; clicks: Array<{ label: string; n: number }>;
+  profits?: Array<{ currency: string; profit: number }>;
 }
 async function loadOverview() {
   const r = await api<Overview>('GET', '/api/admin/overview');
@@ -38,7 +43,7 @@ async function loadOverview() {
     stat('登録者数(累計)', `${o.users.n}人`), stat(`ログイン利用者(${o.days}日)`, `${o.users.active}人`),
     stat(`計算実行(${o.days}日)`, `${by('calc')}回`), stat('計算実行(累計)', `${o.calcAll}回`),
     stat(`計算した端末数(${o.days}日)`, `${o.calcUsers30}台`), stat('保存された飲み会(累計)', `${o.events.n}件`),
-    stat('利益合計(集金済み)', yen(o.events.profit)), stat(`クリック(${o.days}日)`, `${by('click')}回`),
+    stat('利益合計(集金済み)', sums(o.profits)), stat(`クリック(${o.days}日)`, `${by('click')}回`),
   );
   const days = [...new Set(o.daily.map((x) => x.d))].sort().slice(-14);
   const val = (d: string, t: string) => o.daily.find((x) => x.d === d && x.type === t)?.n ?? 0;
@@ -56,7 +61,7 @@ async function loadOverview() {
   for (const c of o.clicks) cl.append(h('div', 'an-row', h('span', 'an-l', c.label), bar((c.n / cm) * 100, 'var(--c-profit)'), h('span', 'an-v', `${c.n}回`)));
 }
 
-interface UserRow { id: string; email: string; createdAt: number; lastLogin: number | null; loginCount: number; events: number; profit: number }
+interface UserRow { id: string; email: string; createdAt: number; lastLogin: number | null; loginCount: number; events: number; profits?: Array<{ currency: string; profit: number }> }
 async function loadUsers() {
   const r = await api<{ users: UserRow[] }>('GET', '/api/admin/users');
   if (!r.ok) return;
@@ -65,7 +70,7 @@ async function loadUsers() {
       const b = h('button', 'linkbtn', '詳細') as HTMLButtonElement;
       b.type = 'button';
       b.addEventListener('click', () => void showUser(u.id));
-      return [u.email, fmtDate(u.createdAt), fmtDate(u.lastLogin), String(u.loginCount), String(u.events), yen(u.profit), b];
+      return [u.email, fmtDate(u.createdAt), fmtDate(u.lastLogin), String(u.loginCount), String(u.events), sums(u.profits), b];
     }));
 }
 async function showUser(id: string) {
@@ -73,7 +78,7 @@ async function showUser(id: string) {
   if (!r.ok) return;
   $('user-detail').hidden = false;
   $('ud-title').textContent = `利用者: ${r.body.user.email}`;
-  renderAnalysis(r.body.events, { stats: $('ud-stats'), month: $('ud-month'), rate: $('ud-rate'), price: $('ud-price') });
+  void renderAnalysis(r.body.events, { stats: $('ud-stats'), month: $('ud-month'), rate: $('ud-rate'), price: $('ud-price'), cur: document.getElementById('ud-cur') });
   const lg = $('ud-logs');
   lg.textContent = '';
   for (const l of r.body.logs) lg.append(h('div', 'an-row', h('span', 'an-l', fmtDate(l.at)), h('span', '', label(l.type)), h('span', 'an-v', l.meta ?? l.path ?? '')));

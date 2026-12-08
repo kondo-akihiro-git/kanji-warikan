@@ -1,4 +1,5 @@
 import { calculate, type CalcInput } from '../../src/features/calculator/calc';
+import { CUR, isCur, type Cur } from '../../src/features/calculator/currency';
 
 export const normEmail = (s: unknown): string | null => {
   if (typeof s !== 'string') return null;
@@ -8,7 +9,7 @@ export const normEmail = (s: unknown): string | null => {
 export const okPassword = (s: unknown): s is string => typeof s === 'string' && s.length >= 8 && s.length <= 128;
 
 export interface EventRow {
-  name: string; date: string; input: Required<CalcInput>;
+  name: string; date: string; input: Required<CalcInput>; currency: Cur;
   guestPrice: number; organizerPrice: number; basePrice: number; collected: number; profit: number;
 }
 
@@ -25,7 +26,9 @@ export function parseEvent(b: unknown): EventRow | null {
     expense: i.expense, people: i.people, organizers: i.organizers, discount: i.discount,
     profitMode: i.profitMode, profit: i.profit, unit: i.unit ?? 100,
   } as Required<CalcInput>;
+  const currency = o.currency === undefined ? 'JPY' : o.currency;
+  if (!isCur(currency) || !CUR[currency].units.includes(input.unit)) return null;
   const r = calculate(input);
   if (!r.ok) return null;
-  return { name, date, input, guestPrice: r.guestPrice, organizerPrice: r.organizerPrice, basePrice: r.basePrice, collected: r.collected, profit: r.actualProfit };
+  return { name, date, input, currency, guestPrice: r.guestPrice, organizerPrice: r.organizerPrice, basePrice: r.basePrice, collected: r.collected, profit: r.actualProfit };
 }

@@ -1,5 +1,6 @@
-import { $, ERR, api, h, yen } from './common';
-import { renderAnalysis, type Ev } from './analysis';
+import { $, ERR, api, h } from './common';
+import { curOf, renderAnalysis, type Ev } from './analysis';
+import { money } from '../features/calculator/currency';
 
 interface Settings { people: number; organizers: number; discount: number; profitMode: 'perOrganizer' | 'total'; profit: number; unit: number; warnFrom: number; expense: number }
 interface Me { email: string; admin: boolean; settings: Settings; hasSettings: boolean }
@@ -42,12 +43,13 @@ $('forgot-form').addEventListener('submit', async (e) => {
 });
 
 // ---- ダッシュボード ----
-const els = () => ({ stats: $('stats'), month: $('an-month'), rate: $('an-rate'), price: $('an-price') });
+const els = () => ({ stats: $('stats'), month: $('an-month'), rate: $('an-rate'), price: $('an-price'), cur: document.getElementById('an-cur') });
 let evs: Ev[] = [];
 function renderList() {
   const ul = $('ev-list');
   ul.textContent = '';
   for (const e of evs) {
+    const yen = (n: number) => money(curOf(e), n);
     const del = h('button', 'linkbtn', '削除') as HTMLButtonElement;
     del.type = 'button';
     del.addEventListener('click', async () => {
@@ -65,7 +67,7 @@ function renderList() {
       if (!r.ok) cb.checked = !cb.checked;
       else e.paid = cb.checked ? 1 : 0;
       li.classList.toggle('paid', cb.checked);
-      renderAnalysis(evs, els());
+      void renderAnalysis(evs, els());
     });
     const paid = h('label', 'paidbox', cb, '集金した');
     const li = h('li', e.paid === 1 ? 'ev paid' : 'ev', h('div', 'ev-m', h('b', '', e.name), h('small', '', ` ${e.date}`),
@@ -79,7 +81,7 @@ async function load() {
   const r = await api<{ events?: Ev[] }>('GET', '/api/events');
   if (r.ok) {
     evs = r.body.events ?? [];
-    renderAnalysis(evs, els());
+    void renderAnalysis(evs, els());
     renderList();
   }
 }
@@ -139,9 +141,9 @@ async function savePending() {
   } catch { /* 読めなければ何もしない */ }
   if (!raw) return;
   try {
-    const p = JSON.parse(raw) as { input: unknown; name: string; date: string; at: number };
+    const p = JSON.parse(raw) as { input: unknown; currency?: string; name: string; date: string; at: number };
     if (Date.now() - p.at > 24 * 3600 * 1000) throw new Error('old');
-    const r = await api('POST', '/api/events', { name: p.name, date: p.date, input: p.input });
+    const r = await api('POST', '/api/events', { name: p.name, date: p.date, input: p.input, currency: p.currency });
     $('pending-msg').textContent = r.ok ? `さっきの計算結果を「${p.name}」として記録しました。` : 'さっきの計算結果は記録できませんでした。計算ページからもう一度記録してください。';
   } catch {
     $('pending-msg').textContent = 'さっきの計算結果は記録できませんでした。計算ページからもう一度記録してください。';

@@ -1,5 +1,6 @@
 ---
-import { calculate, UNITS } from '../features/calculator/calc';
+import { calculate } from '../features/calculator/calc';
+import { CUR, LANG_CUR } from '../features/calculator/currency';
 import { priceWarning } from '../features/calculator/warnings';
 import { DICTS } from '../i18n/dicts';
 import { fmt, type Lang } from '../i18n';
@@ -7,6 +8,7 @@ import { fmt, type Lang } from '../i18n';
 interface Props { lang: Lang; demo?: boolean }
 const { lang, demo = false } = Astro.props;
 const t = DICTS[lang];
+const ci = CUR[LANG_CUR[lang]!];
 const f = (n: number) => fmt(t, n);
 const num = (n: number) => n.toLocaleString('en-US');
 
@@ -18,17 +20,17 @@ const w = res ? priceWarning(res) : null;
 
 const cfg = {
   lang, cur: t.cur, defaultUnit: t.defaultUnit, err: t.err, w: t.w, w3x: t.w3x, target: t.target,
-  histLine: t.histLine, lastLine: t.lastLine, histEmpty: t.histEmpty, locale: 'en-US',
+  histLine: t.histLine, lastLine: t.lastLine, expensePh: t.expensePh, histEmpty: t.histEmpty, locale: 'en-US',
 };
 const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d100]] as const;
 ---
-<div id="calc" class={demo ? 'calc demo' : 'calc'} {...(demo ? { inert: true } : {})}>
+<div id="calc" class={demo ? 'calc demo' : 'calc'}>
 <form id="f" class="card" novalidate autocomplete="off">
   <div class="row r-top" data-gstep={demo ? '1' : undefined}>
     <div class="pr" style="flex:1.7"><label for="expense">{t.expense}</label>
       <input id="expense" type="text" inputmode="numeric" pattern="[0-9]*" placeholder={t.expensePh} value={demo ? num(d.expense) : ''} /></div>
     <div style="flex:1"><label for="unit">{t.unit}</label>
-      <div class="sel"><select id="unit">{UNITS.map((u) => <option value={u} selected={u === t.defaultUnit}>{f(u)}</option>)}</select></div></div>
+      <div class="sel"><select id="unit">{ci.units.map((u) => <option value={u} selected={u === ci.unit}>{f(u)}</option>)}</select></div></div>
   </div>
   <div class="row pr" data-gstep={demo ? '2' : undefined}>
     <div><span class="lbl" id="l-people">{t.people}</span>
@@ -45,8 +47,8 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
         <button type="button" class="chip" data-v="total" aria-pressed={demo ? 'true' : 'false'}>{t.modeTotal}</button>
       </div>
       <div class="opts c5" id="pchips">
-        {t.profitChips.map((p) => <button type="button" class="chip" data-v={p} aria-pressed={!demo && p === 0 ? 'true' : 'false'}>{num(p)}</button>)}
-        <input class={demo && !t.profitChips.includes(d.profit) ? 'ctl on' : 'ctl'} id="profit" type="text" inputmode="numeric" pattern="[0-9]*" placeholder={t.profitPh} aria-label={t.profitAria} value={demo ? num(d.profit) : ''} />
+        {ci.chips.map((p) => <button type="button" class="chip" data-v={p} aria-pressed={!demo && p === 0 ? 'true' : 'false'}>{num(p)}</button>)}
+        <input class={demo && !ci.chips.includes(d.profit) ? 'ctl on' : 'ctl'} id="profit" type="text" inputmode="numeric" pattern="[0-9]*" placeholder={t.profitPh} aria-label={t.profitAria} value={demo ? num(d.profit) : ''} />
       </div>
     </div>
   </fieldset>
