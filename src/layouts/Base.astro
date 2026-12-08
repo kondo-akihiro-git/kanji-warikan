@@ -6,9 +6,9 @@ import { CURRENCIES, LANG_CUR, sym } from '../features/calculator/currency';
 
 interface Props {
   title: string; description: string; path: string; lang?: Lang; jsonLd?: object[];
-  noindex?: boolean; wide?: boolean; onlyJa?: boolean; fit?: boolean;
+  noindex?: boolean; wide?: boolean; onlyJa?: boolean; fit?: boolean; ogImage?: string;
 }
-const { title, description, path, lang = 'ja', jsonLd = [], noindex = false, wide = false, onlyJa = false, fit = false } = Astro.props;
+const { title, description, path, lang = 'ja', jsonLd = [], noindex = false, wide = false, onlyJa = false, fit = false, ogImage = '/og.png' } = Astro.props;
 const t = DICTS[lang];
 const site = (Astro.site ?? new URL('https://kanji-warikan.pages.dev')).toString().replace(/\/$/, '');
 const url = site + localePath(lang, path);
@@ -40,7 +40,7 @@ const cur0 = LANG_CUR[lang]!;
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url} />
-<meta property="og:image" content={site + '/og.png'} />
+<meta property="og:image" content={site + ogImage} />
 <meta name="twitter:card" content="summary_large_image" />
 {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 {cf && <meta name="kw-cf" content={cf} />}
