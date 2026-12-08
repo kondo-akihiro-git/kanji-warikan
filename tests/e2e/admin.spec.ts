@@ -182,4 +182,30 @@ test('計測: 計算実行とクリックが記録される(個人情報なし)'
   // 不正な計測リクエストは拒否
   expect((await request.post('/api/track', { headers: H, data: { type: 'evil' } })).status()).toBe(400);
   expect((await request.post('/api/track', { headers: { 'Content-Type': 'application/json' }, data: { type: 'calc' } })).status()).toBe(403);
+  // ページ閲覧(流入元はドメインだけ)が記録され、まとめに出る
+  expect(txt).toContain('"type":"view"');
+  await pa.goto('/admin/');
+  await expect(pa.locator('#ov-report')).toContainText('■ 閲覧:');
+  await expect(pa.locator('#ov-report')).toContainText('■ 気づき');
+});
+
+test('計測: ?notrack=1 を開いた端末は数えない(?notrack=0 で戻る)', async ({ page, browser, baseURL }, info) => {
+  test.skip(info.project.name !== 'desktop', '状態を持つため1プロジェクトのみ');
+  await page.goto('/?notrack=1');
+  await expect(page.locator('.toast')).toContainText('集計に含めない');
+  await expect(page).toHaveURL(/\/$/);
+  const sent: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/api/track')) sent.push(r.postData() ?? ''); });
+  await page.reload();
+  await page.fill('#expense', '30000');
+  await page.click('#go');
+  await page.waitForTimeout(600);
+  expect(sent).toHaveLength(0);
+  expect((await page.context().cookies()).some((c) => c.name === 'kw_nt' && c.value === '1')).toBe(true);
+  await page.goto('/?notrack=0');
+  await expect(page.locator('.toast')).toContainText('戻しました');
+  await page.reload();
+  await page.waitForTimeout(600);
+  expect(sent.some((s) => s.includes('"type":"view"'))).toBe(true);
+  void browser; void baseURL;
 });

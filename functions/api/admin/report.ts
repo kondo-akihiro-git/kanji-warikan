@@ -1,0 +1,11 @@
+import type { Handler } from '../../_lib/types';
+import { requireAdmin } from '../../_lib/admin';
+import { json } from '../../_lib/http';
+import { weeklyReport } from '../../_lib/report';
+
+/** 管理画面「概要」の「直近7日のまとめ」(週次レポートメールと同じ内容) */
+export const onRequestGet: Handler = async (c) => {
+  const a = await requireAdmin(c);
+  if (a instanceof Response) return a;
+  return json({ text: (await weeklyReport(c.env)).text });
+};

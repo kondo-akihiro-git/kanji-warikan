@@ -43,7 +43,7 @@ const cur0 = LANG_CUR[lang]!;
 <meta property="og:image" content={site + '/og.png'} />
 <meta name="twitter:card" content="summary_large_image" />
 {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
-{cf && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cf })}></script>}
+{cf && <meta name="kw-cf" content={cf} />}
 {ads && <meta name="google-adsense-account" content={ads} />}
 {ads && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads}`} crossorigin="anonymous"></script>}
 </head>
@@ -59,6 +59,7 @@ const cur0 = LANG_CUR[lang]!;
 <main class={wide ? 'wrap wide' : 'wrap'}><slot /></main>
 {lang === 'ja' && <script>import '../scripts/header.ts';</script>}
 {!onlyJa && <script>import '../scripts/cur.ts';</script>}
+<script>import '../scripts/measure.ts';</script>
 <footer class="site">
   <p class="langs">{LANGS.map((l) => <a href={localePath(l, onlyJa ? '/' : path)} hreflang={HTML_LANG[l]}>{LANG_NAME[l]}</a>)}</p>
   <p><a href="/about/">{t.nav.about}{t.nav.jaOnly}</a><a href="/privacy/">{t.nav.privacy}{t.nav.jaOnly}</a><a href="/terms/">{t.nav.terms}{t.nav.jaOnly}</a><a href="/contact/">{t.nav.contact}{t.nav.jaOnly}</a></p>

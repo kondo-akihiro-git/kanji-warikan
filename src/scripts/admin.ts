@@ -1,4 +1,5 @@
 import { $, ERR, api, fmtDate, h } from './common';
+import { excluded, setExcluded } from './measure';
 import { renderAnalysis, type Ev } from './analysis';
 import { isCur, money } from '../features/calculator/currency';
 // 通貨ごとの合計を「¥1,000 / $20」の形で表示(通貨は混ぜない)
@@ -8,7 +9,7 @@ const sums = (l: Array<{ currency: string; profit: number }> | undefined) =>
 const TYPES: Record<string, string> = {
   register: '新規登録', login: 'ログイン', login_fail: 'ログイン失敗', logout: 'ログアウト', pw_change: 'パスワード変更', pw_reset_req: '再設定の申込',
   pw_reset: '再設定の完了', event_save: '保存', event_delete: '保存の削除', settings_save: '設定保存', account_delete: 'アカウント削除',
-  calc: '計算実行', click: '広告/リンククリック', mail_sent: 'メール送信', mail_fail: 'メール失敗', mail_alert: '要対応のお知らせ', mail: 'メール(テスト)',
+  calc: '計算実行', click: '広告/リンククリック', mail_sent: 'メール送信', mail_fail: 'メール失敗', mail_alert: '要対応のお知らせ', weekly_report: '週次レポート', view: 'ページ閲覧', mail: 'メール(テスト)',
 };
 const label = (t: string) => TYPES[t] ?? t;
 
@@ -130,6 +131,19 @@ async function loadAccess() {
   table($('ac-recent'), ['日時', 'API', '状態', '時間', '国'], a.recent.map((x) => [fmtDate(x.at), `${x.method} ${x.path}`, String(x.status), `${x.ms}ms`, x.country ?? '不明']));
 }
 
+// ---- 直近7日のまとめ・この端末の集計除外 ----
+async function loadReport() {
+  const r = await api<{ text: string }>('GET', '/api/admin/report');
+  $('ov-report').textContent = r.ok ? r.body.text : '読み込めませんでした';
+}
+const ntBtn = $<HTMLButtonElement>('nt-toggle');
+const ntPaint = () => (ntBtn.textContent = excluded() ? '集計から外しています(押すと含めるに戻す)' : 'この端末を集計から外す');
+ntPaint();
+ntBtn.addEventListener('click', () => {
+  setExcluded(!excluded());
+  ntPaint();
+});
+
 // ---- メールの設定状態とテスト送信 ----
 async function loadMail() {
   const r = await api<{ enabled: boolean; provider: string; hasKey: boolean; from: string; daysLeft: number | null; expires: string | null; lastOk: number | null; alert: string | null }>('GET', '/api/admin/mail-test');
@@ -177,6 +191,7 @@ async function start() {
     $('ad-who').textContent = me.body.email;
     await loadOverview();
     void loadMail();
+    void loadReport();
   }
 }
 $('ad-form').addEventListener('submit', async (e) => {

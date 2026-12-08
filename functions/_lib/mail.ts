@@ -1,5 +1,6 @@
 import type { Env } from './types';
 import { logEvent } from './log';
+import { weeklyReport } from './report';
 
 /** 送信元: MAIL_FROM(サービス専用のアドレス。Brevoで送信元として確認済みのもの)。個人のアドレスを勝手に使わないよう、未設定なら送らない */
 export const mailFrom = (env: Env) => (env.MAIL_FROM ?? '').trim();
@@ -79,6 +80,12 @@ export async function mailHealth(env: Env, keepAlive: boolean): Promise<MailHeal
     await logEvent(env, { type: 'mail_alert', meta: alert });
     await sendMail(env, env.ALERT_EMAIL.trim(), `【要対応】幹事ワリカン: ${alert}`,
       `${alert}。\n\n対応が終わるまで、このお知らせは毎日届きます。\n管理画面: https://kanji-warikan.pages.dev/admin/\n手順: GitHub の docs/OPERATIONS.md「メールのAPIキー」\n(Claude に「メールの要対応を直して」と頼めば対応できます)\n\n幹事ワリカン`);
+  }
+  // 週に1回、ALERT_EMAIL に週次レポート(閲覧・計算・登録・流入元・気づき)を送る
+  if (enabled && keepAlive && env.ALERT_EMAIL && /@/.test(env.ALERT_EMAIL) && ((await last('weekly_report')) ?? 0) < now - 7 * DAY + 3600) {
+    await logEvent(env, { type: 'weekly_report' });
+    const r = await weeklyReport(env, now);
+    await sendMail(env, env.ALERT_EMAIL.trim(), `【幹事ワリカン】週次レポート(閲覧${r.views}回・計算${r.calcs}回)`, r.text);
   }
   return { enabled, daysLeft, expires: enabled ? env.MAIL_KEY_EXPIRES ?? null : null, lastOk, lastFail: lf, alert };
 }

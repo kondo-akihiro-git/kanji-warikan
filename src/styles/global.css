@@ -302,3 +302,5 @@ b,strong,h1,h2,h3{font-weight:600}
 .bub-nav{align-items:center}
 .bub-done{font-size:.82rem;font-weight:600;color:var(--pri-d)}
 .bub-nav button[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:.85rem;z-index:50;box-shadow:0 6px 20px #0003;max-width:90vw}
+.report{white-space:pre-wrap;font-size:.82rem;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}

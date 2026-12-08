@@ -1,6 +1,7 @@
 import { calculate, LIMITS, type CalcInput, type CalcResult, type ErrItem, type ProfitMode } from '../features/calculator/calc';
 import { priceWarning, profitWarning } from '../features/calculator/warnings';
 import { addHistory, clearHistory, loadHistory, type Saved } from '../features/calculator/storage';
+import { track as mtrack } from './measure';
 import { CUR, CUR_KEY, getCur, isCur, LANG_CUR, money, type Cur } from '../features/calculator/currency';
 
 interface Cfg {
@@ -134,7 +135,7 @@ copyBtn?.addEventListener('click', async () => {
 
 function show(input: CalcInput, r: CalcResult) {
   if (copyBtn) {
-    notice = ['【飲み会代のお知らせ】', `参加者: 1人 ${yen(r.guestPrice)}`, `幹事: 1人 ${yen(r.organizerPrice)}`, `(総人数${input.people}人・幹事${input.organizers}人)`, 'よろしくお願いします。'].join('\n');
+    notice = ['【飲み会代のお知らせ】', `参加者: 1人 ${yen(r.guestPrice)}`, `幹事: 1人 ${yen(r.organizerPrice)}`, `(総人数${input.people}人・幹事${input.organizers}人)`, 'よろしくお願いします。', '', `(幹事ワリカンで計算 ${location.origin}/)`].join('\n');
     copyBtn.hidden = false;
     $('copy-done').textContent = '';
   }
@@ -224,27 +225,8 @@ dlg.addEventListener('click', (e) => {
   if (e.target === dlg) dlg.close();
 });
 
-// ---- 匿名の利用計測(金額・人数は送らない) ----
-function vid(): string | null {
-  try {
-    let v = localStorage.getItem('kw_vid');
-    if (!v || !/^[0-9a-f]{16}$/.test(v)) {
-      v = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
-      localStorage.setItem('kw_vid', v);
-    }
-    return v;
-  } catch {
-    return null;
-  }
-}
-function track(type: 'calc' | 'click', label?: string) {
-  try {
-    void fetch('/api/track', {
-      method: 'POST', keepalive: true, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, label, path: location.pathname, lang: cfg.lang, vid: vid() }),
-    }).catch(() => undefined);
-  } catch { /* 計測失敗は無視 */ }
-}
+// ---- 匿名の利用計測(金額・人数は送らない。自分の端末を外す仕組みは measure.ts) ----
+const track = (type: 'calc' | 'click', label?: string) => mtrack(type, { label });
 // 広告・アフィリエイトリンク(data-ad="名前")のクリック数を計測
 document.addEventListener('click', (e) => {
   const a = (e.target as HTMLElement).closest<HTMLElement>('[data-ad]');

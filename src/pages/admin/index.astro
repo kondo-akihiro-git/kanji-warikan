@@ -23,6 +23,11 @@ import Base from '../../layouts/Base.astro';
     </nav>
     <div id="tab-overview">
       <div class="stats" id="ov-stats"></div>
+      <h2>直近7日のまとめ(毎週メールでも届きます)</h2>
+      <pre class="report" id="ov-report">読み込み中…</pre>
+      <h2>この端末</h2>
+      <p class="note">自分のスマホやPCは、集計に含めないようにできます。下のボタンを押すか、各端末で <code>https://kanji-warikan.pages.dev/?notrack=1</code> を1回開いてください。</p>
+      <p><button type="button" id="nt-toggle" class="chip"></button></p>
       <h2>メール(登録完了・パスワード再設定)</h2>
       <p class="note" id="mail-st">確認中…</p>
       <p class="msg" id="mail-alert" role="alert" hidden></p>

@@ -29,6 +29,8 @@ export const onRequest = async (c: MwCtx): Promise<Response> => {
     } catch { /* 記録できなくても応答は返す */ }
   };
   // 未ログインの確認(GET /api/me → 401)は全ページで起きる正常な動きなので、記録しない(書き込み回数の節約)
-  if (!(res.status === 401 && c.request.method === 'GET' && url.pathname === '/api/me')) c.waitUntil(write());
+  // 集計から外した端末(Cookie kw_nt=1)のアクセスも記録しない
+  const mine = (c.request.headers.get('Cookie') || '').includes('kw_nt=1');
+  if (!mine && !(res.status === 401 && c.request.method === 'GET' && url.pathname === '/api/me')) c.waitUntil(write());
   return res;
 };

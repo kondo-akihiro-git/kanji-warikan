@@ -106,7 +106,7 @@ describe('要対応のお知らせ', () => {
     const logs: string[] = [];
     const now = Math.floor(Date.now() / 1000);
     const times: Record<string, number | null> = { mail_sent: now };
-    const DB = { prepare: (q: string) => ({ bind: (...v: unknown[]) => ({ first: async () => ({ at: times[String(v[0])] ?? null }), run: async () => { if (/INSERT/.test(q)) { logs.push(String(v[1])); times[String(v[1])] = now; } return { success: true }; } }) }) };
+    const DB = { prepare: (q: string) => ({ bind: (...v: unknown[]) => ({ first: async () => ({ at: times[String(v[0])] ?? null, n: 0, d: 0 }), all: async () => ({ results: [] }), run: async () => { if (/INSERT/.test(q)) { logs.push(String(v[1])); times[String(v[1])] = now; } return { success: true }; } }) }) };
     const soon = new Date(Date.now() + 10 * 86400e3).toISOString().slice(0, 10);
     const env = { MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'k', MAIL_FROM: 's@x.jp', MAIL_KEY_EXPIRES: soon, ALERT_EMAIL: 'me@x.jp', DB: DB as never };
     const orig = globalThis.fetch;
@@ -117,6 +117,7 @@ describe('要対応のお知らせ', () => {
       await mailHealth(env, true);
     } finally { globalThis.fetch = orig; }
     expect(sent.filter((b) => b.includes('要対応'))).toHaveLength(1);
+    expect(sent.filter((b) => b.includes('週次レポート'))).toHaveLength(1); // 週1回のレポートも1通だけ
     expect(sent[0]).toContain('me@x.jp');
     expect(logs).toContain('mail_alert');
   });
