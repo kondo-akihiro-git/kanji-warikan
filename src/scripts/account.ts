@@ -1,7 +1,7 @@
 import { $, ERR, api, h, yen } from './common';
 import { renderAnalysis, type Ev } from './analysis';
 
-interface Settings { people: number; organizers: number; discount: number; profitMode: 'perOrganizer' | 'total'; profit: number; unit: number; warnFrom: number }
+interface Settings { people: number; organizers: number; discount: number; profitMode: 'perOrganizer' | 'total'; profit: number; unit: number; warnFrom: number; expense: number }
 interface Me { email: string; admin: boolean; settings: Settings; hasSettings: boolean }
 
 // ---- 認証 ----
@@ -70,7 +70,7 @@ function renderList() {
     const paid = h('label', 'paidbox', cb, '集金した');
     const li = h('li', e.paid === 1 ? 'ev paid' : 'ev', h('div', 'ev-m', h('b', '', e.name), h('small', '', ` ${e.date}`),
       h('div', 'ev-s', `費用${yen(e.expense)}・${e.people}人(幹事${e.organizers}人)`),
-      h('div', 'ev-s', `参加者${yen(e.guestPrice)}・幹事${yen(e.organizerPrice)}・上乗せ${yen(e.profit)}`)), h('div', 'ev-a', paid, del));
+      h('div', 'ev-s', `参加者${yen(e.guestPrice)}・幹事${yen(e.organizerPrice)}・利益${yen(e.profit)}`)), h('div', 'ev-a', paid, del));
     ul.append(li);
   }
   $('ev-empty').hidden = evs.length > 0;
@@ -88,6 +88,7 @@ async function load() {
 const sf = (id: string) => $<HTMLInputElement | HTMLSelectElement>(id);
 const digits = (s: string) => Number(s.replace(/[^0-9]/g, '') || '0');
 function fillSettings(s: Settings) {
+  sf('s-expense').value = s.expense ? String(s.expense) : '';
   sf('s-people').value = String(s.people);
   sf('s-org').value = String(s.organizers);
   sf('s-disc').value = String(s.discount);
@@ -99,14 +100,14 @@ function fillSettings(s: Settings) {
 $('settings-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const r = await api('PUT', '/api/settings', {
-    people: digits(sf('s-people').value), organizers: digits(sf('s-org').value), discount: digits(sf('s-disc').value),
+    expense: digits(sf('s-expense').value) || 0, people: digits(sf('s-people').value), organizers: digits(sf('s-org').value), discount: digits(sf('s-disc').value),
     profitMode: sf('s-mode').value, profit: digits(sf('s-profit').value), unit: Number(sf('s-unit').value), warnFrom: Number(sf('s-warn').value),
   });
   $('s-msg').textContent = r.ok ? '保存しました。計算ページを開くと反映されます。' : '入力を確認してください(総人数は2人以上、幹事の人数は総人数より少なく、割引は0〜100)。';
 });
 $('s-reset').addEventListener('click', async () => {
   await api('DELETE', '/api/settings');
-  fillSettings({ people: 10, organizers: 1, discount: 0, profitMode: 'perOrganizer', profit: 0, unit: 100, warnFrom: 12 });
+  fillSettings({ people: 10, organizers: 1, discount: 0, profitMode: 'perOrganizer', profit: 0, unit: 100, warnFrom: 12, expense: 0 });
   $('s-msg').textContent = '初期設定に戻しました。';
 });
 
@@ -132,6 +133,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) =>
 
 async function start() {
   const me = await api<Me>('GET', '/api/me');
+  window.dispatchEvent(new CustomEvent('kw-auth', { detail: me.ok }));
   $('auth').hidden = me.ok;
   $('dash').hidden = !me.ok;
   if (me.ok) {

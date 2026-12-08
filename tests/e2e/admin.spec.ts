@@ -41,6 +41,7 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   // デフォルト設定 → トップに反映
   await page.click('[data-p=settings]');
   await page.selectOption('#s-warn', '15');
+  await page.fill('#s-expense', '24000');
   await page.fill('#s-people', '12');
   await page.fill('#s-org', '2');
   await page.fill('#s-disc', '30');
@@ -50,6 +51,8 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await page.click('#settings-form button[type=submit]');
   await expect(page.locator('#s-msg')).toContainText('保存しました');
   await page.goto('/');
+  await expect(page.locator('#expense')).toHaveValue('24,000');
+  await expect(page.locator('#nav-me .badge')).toHaveText('ログイン中');
   await expect(page.locator('#people')).toHaveValue('12');
   await expect(page.locator('#org')).toHaveValue('2');
   await expect(page.locator('#dpct')).toHaveValue('30');

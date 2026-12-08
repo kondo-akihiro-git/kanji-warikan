@@ -27,8 +27,8 @@ export function renderAnalysis(all: Ev[], el: AnEls): void {
   const col = evs.reduce((a, e) => a + e.collected, 0);
   el.stats.textContent = '';
   el.stats.append(
-    card('集金済みの記録', `${evs.length}件 / 全${all.length}件`), card('上乗せの合計', yen(total)),
-    card('集まったお金の合計', yen(col)), card('1回あたりの上乗せ', evs.length ? yen(total / evs.length) : '…'),
+    card('集金済みの記録', `${evs.length}件 / 全${all.length}件`), card('利益の合計', yen(total)),
+    card('集まったお金の合計', yen(col)), card('1回あたりの利益', evs.length ? yen(total / evs.length) : '…'),
   );
 
   const m = new Map<string, number>();
@@ -43,7 +43,7 @@ export function renderAnalysis(all: Ev[], el: AnEls): void {
   const rated = evs.map((e) => ({ e, r: e.profit / e.expense })).sort((a, b) => b.r - a.r).slice(0, 5);
   const rm = Math.max(0.0001, ...rated.map((x) => x.r));
   if (!rated.length) el.rate.append(none());
-  else el.rate.append(h('p', 'note', '上乗せ率 = 上乗せ ÷ 費用。費用より何%多く集めたかを、高い順に5件まで表示します。'));
+  else el.rate.append(h('p', 'note', '利益率 = 利益 ÷ 費用。費用より何%多く集めたかを、高い順に5件まで表示します。'));
   for (const { e, r } of rated) el.rate.append(row(`${e.date.slice(5)} ${e.name}`, `${(r * 100).toFixed(1)}%`, (r / rm) * 100, 'var(--c-guest)'));
 
   el.price.textContent = '';

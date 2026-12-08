@@ -226,3 +226,9 @@ dialog input[type=text]{margin-top:2px}
 .ev.paid{border-color:var(--pri);background:#f2f8f7}
 .ev.paid .paidbox{border-color:var(--pri);background:#e6f2f0}
 .note.ok{color:var(--pri-d);font-weight:700}.note.ok:empty{display:none}
+.uico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-2px;margin-right:3px}
+#nav-me.in .uico{fill:#fff}
+.badge{display:none;margin-left:5px;padding:0 7px;border-radius:999px;background:#fff;color:var(--pri-d);font-size:.66rem;font-weight:800;line-height:18px;vertical-align:1px}
+#nav-me.in .badge{display:inline-block}
+header.site nav a,.brand{white-space:nowrap}
+@media (max-width:559px){#nav-me.in .badge{width:9px;height:9px;padding:0;font-size:0;line-height:0;background:#86efac;border:1.5px solid #fff;margin-left:3px;vertical-align:6px}}

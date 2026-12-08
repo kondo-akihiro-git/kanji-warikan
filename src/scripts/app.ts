@@ -211,10 +211,11 @@ document.addEventListener('click', (e) => {
 });
 
 // ---- ログイン中のデフォルト設定を初期値に反映 ----
-interface Defaults { people: number; organizers: number; discount: number; profitMode: ProfitMode; profit: number; unit: number; warnFrom?: number }
+interface Defaults { people: number; organizers: number; discount: number; profitMode: ProfitMode; profit: number; unit: number; warnFrom?: number; expense?: number }
 function applyDefaults(d: Defaults) {
   state.warnFrom = d.warnFrom ?? 12;
   Object.assign(state, { people: d.people, org: d.organizers, discount: d.discount, mode: d.profitMode });
+  if (d.expense) { expense.value = String(d.expense); fmtInput(expense); }
   profit.value = d.profit ? d.profit.toLocaleString('en-US') : '';
   unitSel.value = String(d.unit);
   syncPeople();
@@ -276,7 +277,8 @@ if (saveBtn) {
     $('save-msg').textContent = last ? '' : '先に「計算する」を押してください';
     $('save-done').textContent = '';
     $<HTMLInputElement>('save-date').value = today();
-    $<HTMLInputElement>('save-name').value = `${today()} の飲み会`;
+    const n = new Date();
+    $<HTMLInputElement>('save-name').value = `${n.getFullYear()}年${n.getMonth() + 1}月${n.getDate()}日 飲み会`;
     sd.showModal();
   });
   $('save-cancel').addEventListener('click', () => sd.close());

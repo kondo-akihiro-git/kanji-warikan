@@ -16,7 +16,7 @@ describe('admin', () => {
 
 describe('settings', () => {
   const ok = { people: 10, organizers: 1, discount: 30, profitMode: 'total', profit: 3000, unit: 500 };
-  it('正常値(倍率未指定は1.2倍)', () => expect(parseSettings(ok)).toEqual({ ...ok, warnFrom: 12 }));
+  it('正常値(倍率未指定は1.2倍)', () => expect(parseSettings(ok)).toEqual({ ...ok, warnFrom: 12, expense: 0 }));
   it('倍率の指定と不正値', () => {
     expect(parseSettings({ ...ok, warnFrom: 15 })?.warnFrom).toBe(15);
     expect(parseSettings({ ...ok, warnFrom: 0 })?.warnFrom).toBe(0);
