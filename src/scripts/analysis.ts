@@ -54,8 +54,8 @@ export function renderAnalysis(all: Ev[], el: AnEls): void {
     const high = ratios.filter((r) => r >= 1.5).length;
     const avgG = evs.reduce((a, e) => a + e.guestPrice, 0) / evs.length;
     el.price.append(
-      h('div', 'stats', card('参加者の会費(平均)', yen(avgG)), card('基本料金の何倍か(平均)', `${avgR.toFixed(2)}倍`), card('1.5倍以上だった回数', `${high}回`)),
-      h('p', 'note', '基本料金 = 費用 ÷ 総人数。参加者の会費が基本料金の何倍だったかを表示します。'),
+      h('div', 'stats', card('参加者1人の金額(平均)', yen(avgG)), card('基本料金の何倍か(平均)', `${avgR.toFixed(2)}倍`), card('1.5倍以上だった回数', `${high}回`)),
+      h('p', 'note', '基本料金 = 費用 ÷ 総人数。参加者1人の金額が、基本料金の何倍だったかを表示します。'),
     );
   }
 }

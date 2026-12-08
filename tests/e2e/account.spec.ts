@@ -73,3 +73,41 @@ test('PATCHは他人の記録を変更できない・不正値は400', async ({ 
   const r1 = await page.request.patch('/api/events/0123456789abcdef01234567', { data: { paid: true }, headers: { Origin: new URL(page.url()).origin } });
   expect(r1.status()).toBe(401);
 });
+
+test('未登録で「無料登録して記録」→登録すると計算結果が自動で記録され、倍率設定が効く', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', '状態を持つため1プロジェクトのみ');
+  const email = `pend${Date.now()}@example.com`;
+  await page.context().setExtraHTTPHeaders({ 'CF-Connecting-IP': `10.2.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` });
+  await page.goto('/');
+  await page.fill('#expense', '30000');
+  await page.click('#mode [data-v="total"]');
+  await page.fill('#profit', '3000');
+  await page.click('#disc [data-v="100"]');
+  await page.click('#go');
+  await expect(page.locator('#r-guest')).toHaveText('¥3,700');
+  await expect(page.locator('#w-price')).toContainText('1.2倍'); // 標準の倍率では注意が出る
+  await page.click('#save-signup');
+
+  await expect(page.locator('#pending-note')).toBeVisible();
+  await page.click('[data-mode="register"]');
+  await page.fill('#a-email', email);
+  await page.fill('#a-pw', 'password1234');
+  await page.click('#auth-form button[type=submit]');
+  await expect(page.locator('#pending-msg')).toContainText('記録しました');
+  await expect(page.locator('#ev-list')).toContainText('飲み会');
+  await expect(page.locator('#ev-list')).toContainText('参加者¥3,700');
+
+  // 倍率を1.5倍からに変えると、同じ計算でも注意は出ない
+  await page.click('[data-p=settings]');
+  await page.selectOption('#s-warn', '15');
+  await page.click('#settings-form button[type=submit]');
+  await expect(page.locator('#s-msg')).toContainText('保存しました');
+  await page.goto('/');
+  await page.fill('#expense', '30000');
+  await page.click('#mode [data-v="total"]');
+  await page.fill('#profit', '3000');
+  await page.click('#disc [data-v="100"]');
+  await page.click('#go');
+  await expect(page.locator('#r-guest')).toHaveText('¥3,700');
+  await expect(page.locator('#w-price')).toHaveText('');
+});

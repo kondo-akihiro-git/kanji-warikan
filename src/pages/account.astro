@@ -6,6 +6,7 @@ import { UNITS } from '../features/calculator/calc';
 <article class="doc acct">
   <h1>マイページ</h1>
   <section id="auth" hidden>
+    <p class="note ok" id="pending-note" hidden>登録(またはログイン)すると、さっきの計算結果が自動で記録されます。</p>
     <p class="sub-lead">無料で登録すると、計算結果を記録して、実際に集金した飲み会を集計できます。</p>
     <div class="seg" role="tablist" aria-label="ログインと新規登録">
       <button type="button" class="chip" role="tab" data-mode="login" aria-pressed="true">ログイン</button>
@@ -42,6 +43,7 @@ import { UNITS } from '../features/calculator/calc';
     </nav>
     <div id="p-saved" class="panel">
       <p class="note">計算ページの「この結果をマイページに記録」で追加できます。何度計算し直して記録してもかまいません。<b>実際にその金額で集金したもの</b>に「集金した」のチェックを入れると、「集計」に反映されます。記録は作成から5年たつと自動で削除されます。</p>
+      <p class="note ok" id="pending-msg" role="status"></p>
       <ul id="ev-list" class="evl"></ul>
       <p class="note" id="ev-empty" hidden>まだ記録がありません。<a href="/">計算ページ</a>で計算して記録してください。</p>
     </div>
@@ -51,7 +53,7 @@ import { UNITS } from '../features/calculator/calc';
       <div class="cards">
         <section class="sec"><h2>月ごとの利益</h2><div id="an-month" class="an"></div></section>
         <section class="sec"><h2>利益率の高い順</h2><div id="an-rate" class="an"></div></section>
-        <section class="sec"><h2>会費の高さチェック</h2><div id="an-price" class="an"></div></section>
+        <section class="sec"><h2>金額の高さチェック</h2><div id="an-price" class="an"></div></section>
       </div>
     </div>
     <div id="p-settings" class="panel" hidden>
@@ -66,7 +68,7 @@ import { UNITS } from '../features/calculator/calc';
         <div><label for="s-unit">金額のきざみ</label><div class="sel"><select id="s-unit">{UNITS.map((u) => <option value={u}>¥{u.toLocaleString('en-US')}</option>)}</select></div></div>
         <div><label for="s-mode">利益の指定</label><div class="sel"><select id="s-mode"><option value="perOrganizer">幹事1人あたり</option><option value="total">幹事全員の合計</option></select></div></div>
         <div><label for="s-profit">利益(円)</label><input id="s-profit" type="text" inputmode="numeric" maxlength="10" /></div>
-        <div class="wide2"><label for="s-warn">会費が高めのときの注意(基本料金の何倍から)</label><div class="sel"><select id="s-warn"><option value="12">1.2倍から(標準)</option><option value="11">1.1倍から</option><option value="13">1.3倍から</option><option value="15">1.5倍から</option><option value="17">1.7倍から</option><option value="20">2.0倍から</option><option value="0">表示しない</option></select></div></div>
+        <div class="wide2"><label for="s-warn">金額が高いときの注意(基本料金の何倍から)</label><div class="sel"><select id="s-warn"><option value="12">1.2倍から(標準)</option><option value="11">1.1倍から</option><option value="13">1.3倍から</option><option value="15">1.5倍から</option><option value="17">1.7倍から</option><option value="20">2.0倍から</option><option value="0">表示しない</option></select></div></div>
       </div>
       <p class="msg" id="s-msg" role="status" style="color:var(--pri-d)"></p>
       <div class="dlg-act"><button type="button" id="s-reset" class="linkbtn">初期設定に戻す</button><button type="submit" class="chip">設定を保存</button></div>

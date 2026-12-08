@@ -131,15 +131,41 @@ document.querySelectorAll<HTMLButtonElement>('[data-p]').forEach((b) =>
   }),
 );
 
+// 未登録のまま「無料登録して記録」を押した計算結果を、登録・ログイン直後に記録する
+async function savePending() {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem('kw_pending');
+  } catch { /* 読めなければ何もしない */ }
+  if (!raw) return;
+  try {
+    const p = JSON.parse(raw) as { input: unknown; name: string; date: string; at: number };
+    if (Date.now() - p.at > 24 * 3600 * 1000) throw new Error('old');
+    const r = await api('POST', '/api/events', { name: p.name, date: p.date, input: p.input });
+    $('pending-msg').textContent = r.ok ? `さっきの計算結果を「${p.name}」として記録しました。` : 'さっきの計算結果は記録できませんでした。計算ページからもう一度記録してください。';
+  } catch {
+    $('pending-msg').textContent = 'さっきの計算結果は記録できませんでした。計算ページからもう一度記録してください。';
+  }
+  try {
+    localStorage.removeItem('kw_pending');
+  } catch { /* 無視 */ }
+}
+
 async function start() {
   const me = await api<Me>('GET', '/api/me');
   window.dispatchEvent(new CustomEvent('kw-auth', { detail: me.ok }));
   $('auth').hidden = me.ok;
+  if (!me.ok) {
+    try {
+      $('pending-note').hidden = !localStorage.getItem('kw_pending');
+    } catch { /* 無視 */ }
+  }
   $('dash').hidden = !me.ok;
   if (me.ok) {
     $('d-email').textContent = me.body.email;
     $('admin-link').hidden = !me.body.admin;
     fillSettings(me.body.settings);
+    await savePending();
     await load();
   }
 }

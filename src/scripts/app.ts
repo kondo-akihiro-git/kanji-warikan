@@ -281,6 +281,15 @@ if (saveBtn) {
     $<HTMLInputElement>('save-name').value = `${n.getFullYear()}年${n.getMonth() + 1}月${n.getDate()}日 飲み会`;
     sd.showModal();
   });
+  // 未登録のまま「無料登録して記録」を押したとき、入力内容を一時的にこの端末へ控えておく(登録後に自動で記録する)
+  $('save-signup').addEventListener('click', () => {
+    const input = read();
+    if (!calculate(input).ok) return;
+    const n = new Date();
+    try {
+      localStorage.setItem('kw_pending', JSON.stringify({ input, name: `${n.getFullYear()}年${n.getMonth() + 1}月${n.getDate()}日 飲み会`, date: today(), at: Date.now() }));
+    } catch { /* 保存できなくても遷移は続ける */ }
+  });
   $('save-cancel').addEventListener('click', () => sd.close());
   $('save-form').addEventListener('submit', async (e) => {
     e.preventDefault();

@@ -9,7 +9,7 @@ export const SCREENS: Screen[] = [
   { id: 'home', title: 'トップ(計算)', path: '/', note: '費用・人数・利益・割引を入力して計算。結果・履歴・(ログイン時)保存。', x: 30, y: 235 },
   { id: 'guide', title: '使い方', path: '/guide/', note: '実画面に番号付きの吹き出しで操作手順を説明。', x: 280, y: 30 },
   { id: 'calc', title: '計算方法', path: '/guide/calculation/', note: '計算手順の図解と計算例。', x: 280, y: 95 },
-  { id: 'tips', title: '会費の決め方', path: '/guide/tips/', note: '会費設計の解説記事(日本語のみ)。', x: 280, y: 160 },
+  { id: 'tips', title: '飲み会代の決め方', path: '/guide/tips/', note: '飲み会代の決め方の解説(日本語のみ)。', x: 280, y: 160 },
   { id: 'account', title: 'マイページ', path: '/account/', note: 'ログイン/登録、保存一覧、分析3種、デフォルト設定、パスワード変更、削除。', x: 280, y: 240 },
   { id: 'en', title: 'トップ(English)', path: '/en/', note: '多言語版。ko/zhも同構造。', x: 280, y: 330 },
   { id: 'ko', title: 'トップ(한국어)', path: '/ko/', note: '多言語版。', x: 280, y: 385 },

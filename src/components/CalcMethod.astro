@@ -13,14 +13,13 @@ const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(2)}%`;
 const guestSum = r.guests * r.guestPrice;
 const orgSum = d.organizers * r.organizerPrice;
 const f = (n: number) => t.cur + n.toLocaleString('en-US');
-const cls = ['s-cost', 's-guest', 's-org', 's-ok'];
 ---
 <Base title={c.title} description={c.description} path="/guide/calculation/" lang={lang} wide>
 <article class="doc">
   <h1>{c.h1}</h1>
   <p class="sub-lead">{c.lead}</p>
   <section class="sec"><h2>{c.stepsH}</h2>
-  <ol class="flow">{c.steps.map((s, i) => <li class={cls[i]}><b class="num">{i + 1}</b><span>{s.split('\n').map((line, j) => <span class={j === 0 ? 'l1' : 'l2'}>{line}</span>)}</span></li>)}</ol></section>
+  <ol class="flow">{c.steps.map((s, i) => <li><b class="num">{i + 1}</b><span>{s.replace(/\n/g, ' ')}</span></li>)}</ol></section>
   <div class="exp-grid">
   <section class="sec"><h2>{c.exH}</h2>
   <p>{c.exIntro}</p>
@@ -33,7 +32,7 @@ const cls = ['s-cost', 's-guest', 's-org', 's-ok'];
   <ul class="keys"><li class="k-cost">{c.legend.cost}</li><li class="k-profit">{c.legend.profit}</li><li class="k-guest">{c.legend.guest}</li><li class="k-org">{c.legend.org}</li></ul>
   <ol class="ex">{c.exRows.map((x) => <li>{x}</li>)}</ol>
   </section>
-  <section class="sec"><h2>{c.noteH}</h2><ul class="notes">{c.notes.map((x) => <li>{x}</li>)}</ul></section>
+  <section class="sec"><h2>{c.noteH}</h2><ul class="notes">{c.notes.map((x, i) => <li>{i === 0 ? <b>{x}</b> : x}</li>)}</ul></section>
   </div>
   <p><a class="cta" href={localePath(lang, '/')}>{t.guidePage.tryIt}</a></p>
 </article>

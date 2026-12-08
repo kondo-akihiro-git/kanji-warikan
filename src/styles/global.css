@@ -232,3 +232,10 @@ dialog input[type=text]{margin-top:2px}
 #nav-me.in .badge{display:inline-block}
 header.site nav a,.brand{white-space:nowrap}
 @media (max-width:559px){#nav-me.in .badge{width:9px;height:9px;padding:0;font-size:0;line-height:0;background:#86efac;border:1.5px solid #fff;margin-left:3px;vertical-align:6px}}
+/* 計算方法: 手順は色分けせず、例の図(費用・利益・参加者・幹事)だけ色を使う */
+.sec ol.flow{grid-template-columns:1fr;gap:6px}
+.sec ol.flow li{background:#fff;color:var(--ink);border:1px solid var(--line);gap:10px;align-items:flex-start;padding:8px 10px;flex-direction:row;text-align:left}
+.sec ol.flow li::after{content:none!important}
+.sec ol.flow .num{background:var(--pri);color:#fff;width:24px;height:24px;font-size:.8rem}
+.sec ol.flow li span{font-size:.88rem;line-height:1.5}
+@media (min-width:820px){.sec ol.flow{grid-template-columns:repeat(2,1fr)}}
