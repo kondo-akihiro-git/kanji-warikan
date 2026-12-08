@@ -20,6 +20,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm install --no-audit --no-fund
       - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
+          PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
       - name: Deploy to Cloudflare Pages
         if: env.CF_TOKEN != ''
         run: npx wrangler@4 pages deploy dist --project-name=kanji-warikan --branch=main
