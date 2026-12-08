@@ -1,32 +1,8 @@
-interface Ev {
-  id: string; name: string; date: string; expense: number; people: number; organizers: number; discount: number; unit: number;
-  guestPrice: number; organizerPrice: number; basePrice: number; collected: number; profit: number;
-}
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const yen = (n: number) => '¥' + Math.round(n).toLocaleString('en-US');
-type Child = Node | string;
-function h(tag: string, cls = '', ...kids: Child[]): HTMLElement {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  e.append(...kids);
-  return e;
-}
-const ERR: Record<string, string> = {
-  invalid_email: 'メールアドレスの形式が正しくありません', invalid_password: 'パスワードは8文字以上128文字以内です',
-  email_taken: 'このメールアドレスは登録済みです', bad_credentials: 'メールアドレスまたはパスワードが違います',
-  too_many: '試行回数が多すぎます。しばらくしてからお試しください', invalid: '入力を確認してください', forbidden: '通信エラーです',
-};
+import { $, ERR, api, h, yen } from './common';
+import { renderAnalysis, type Ev } from './analysis';
 
-async function api(method: string, path: string, data?: unknown): Promise<{ ok: boolean; status: number; body: Record<string, unknown> }> {
-  const r = await fetch(path, {
-    method, credentials: 'same-origin',
-    headers: data === undefined ? undefined : { 'Content-Type': 'application/json' },
-    body: data === undefined ? undefined : JSON.stringify(data),
-  });
-  let body: Record<string, unknown> = {};
-  try { body = await r.json(); } catch { /* 空 */ }
-  return { ok: r.ok, status: r.status, body };
-}
+interface Settings { people: number; organizers: number; discount: number; profitMode: 'perOrganizer' | 'total'; profit: number; unit: number }
+interface Me { email: string; admin: boolean; settings: Settings; hasSettings: boolean }
 
 // ---- 認証 ----
 let mode: 'login' | 'register' = 'login';
@@ -37,6 +13,7 @@ document.querySelectorAll<HTMLButtonElement>('#auth [data-mode]').forEach((b) =>
     $('a-go').textContent = mode === 'login' ? 'ログイン' : '登録する';
     $<HTMLInputElement>('a-pw').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     $('a-err').textContent = '';
+    $('forgot-wrap').hidden = mode !== 'login' || !mailOn;
   }),
 );
 $('auth-form').addEventListener('submit', async (e) => {
@@ -53,65 +30,21 @@ $('auth-form').addEventListener('submit', async (e) => {
   }
 });
 
+// ---- パスワード再設定の申込 ----
+let mailOn = false;
+$('forgot-link').addEventListener('click', () => {
+  $('forgot-box').hidden = !$('forgot-box').hidden;
+});
+$('forgot-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await api('POST', '/api/auth/forgot', { email: $<HTMLInputElement>('f-email').value });
+  $('f-msg').textContent = r.ok ? '登録されているメールアドレスの場合、再設定のご案内を送信しました(届かない場合は迷惑メールもご確認ください)。' : (ERR[String(r.body.error)] ?? 'エラーが発生しました');
+});
+
 // ---- ダッシュボード ----
-const bar = (pct: number, color: string) => {
-  const b = h('div', 'bar-i');
-  b.style.width = `${Math.max(2, Math.min(100, pct))}%`;
-  b.style.background = color;
-  return h('div', 'bar-o', b);
-};
-const row = (label: string, value: string, pct: number, color: string) =>
-  h('div', 'an-row', h('span', 'an-l', label), bar(pct, color), h('span', 'an-v', value));
-
-function render(evs: Ev[]) {
-  const total = evs.reduce((a, e) => a + e.profit, 0);
-  const col = evs.reduce((a, e) => a + e.collected, 0);
-  const stats = $('stats');
-  stats.textContent = '';
-  const card = (l: string, v: string) => h('div', 'stat', h('span', '', l), h('b', '', v));
-  stats.append(
-    card('累計の利益', yen(total)), card('保存した飲み会', `${evs.length}件`),
-    card('累計の集金額', yen(col)), card('1回あたりの平均利益', evs.length ? yen(total / evs.length) : '—'),
-  );
-
-  // ① 月別利益
-  const m = new Map<string, number>();
-  for (const e of evs) m.set(e.date.slice(0, 7), (m.get(e.date.slice(0, 7)) ?? 0) + e.profit);
-  const months = [...m.entries()].sort().slice(-12);
-  const mx = Math.max(1, ...months.map(([, v]) => v));
-  const am = $('an-month');
-  am.textContent = '';
-  if (!months.length) am.append(h('p', 'note', 'まだデータがありません。'));
-  for (const [k, v] of months) am.append(row(k, yen(v), (v / mx) * 100, 'var(--c-profit)'));
-
-  // ② 利益率ランキング(利益÷実費)
-  const ar = $('an-rate');
-  ar.textContent = '';
-  const rated = evs.map((e) => ({ e, r: e.profit / e.expense })).sort((a, b) => b.r - a.r).slice(0, 5);
-  const rm = Math.max(0.0001, ...rated.map((x) => x.r));
-  if (!rated.length) ar.append(h('p', 'note', 'まだデータがありません。'));
-  for (const { e, r } of rated) ar.append(row(`${e.date.slice(5)} ${e.name}`, `${(r * 100).toFixed(1)}%`, (r / rm) * 100, 'var(--c-guest)'));
-
-  // ③ 会費の高さチェック
-  const ap = $('an-price');
-  ap.textContent = '';
-  if (!evs.length) ap.append(h('p', 'note', 'まだデータがありません。'));
-  else {
-    const ratios = evs.map((e) => e.guestPrice / e.basePrice);
-    const avgR = ratios.reduce((a, b) => a + b, 0) / ratios.length;
-    const high = ratios.filter((r) => r >= 1.5).length;
-    const avgG = evs.reduce((a, e) => a + e.guestPrice, 0) / evs.length;
-    const perOrg = evs.reduce((a, e) => a + e.profit / e.organizers, 0) / evs.length;
-    ap.append(
-      h('div', 'stats', h('div', 'stat', h('span', '', '一般参加者の平均会費'), h('b', '', yen(avgG))),
-        h('div', 'stat', h('span', '', '基本料金に対する平均倍率'), h('b', '', `${avgR.toFixed(2)}倍`)),
-        h('div', 'stat', h('span', '', '1.5倍以上だった回数'), h('b', '', `${high}回`)),
-        h('div', 'stat', h('span', '', '幹事1人あたり平均利益'), h('b', '', yen(perOrg)))),
-      h('p', 'note', high > evs.length / 2 ? '半数以上が基本料金の1.5倍以上です。参加者への説明や金額の見直しを検討してください。' : '会費は基本料金に対しておおむね穏当な範囲です。'),
-    );
-  }
-
-  // 一覧
+const els = () => ({ stats: $('stats'), month: $('an-month'), rate: $('an-rate'), price: $('an-price') });
+let evs: Ev[] = [];
+function renderList() {
   const ul = $('ev-list');
   ul.textContent = '';
   for (const e of evs) {
@@ -126,17 +59,61 @@ function render(evs: Ev[]) {
       h('div', 'ev-s', `実費${yen(e.expense)}・${e.people}人(幹事${e.organizers}人) → 一般${yen(e.guestPrice)}・幹事${yen(e.organizerPrice)}・利益${yen(e.profit)}`)), del));
   }
 }
-
 async function load() {
-  const r = await api('GET', '/api/events');
-  if (r.ok) render((r.body.events as Ev[]) ?? []);
+  const r = await api<{ events?: Ev[] }>('GET', '/api/events');
+  if (r.ok) {
+    evs = r.body.events ?? [];
+    renderAnalysis(evs, els());
+    renderList();
+  }
 }
+
+// ---- デフォルト設定 ----
+const sf = (id: string) => $<HTMLInputElement | HTMLSelectElement>(id);
+const digits = (s: string) => Number(s.replace(/[^0-9]/g, '') || '0');
+function fillSettings(s: Settings) {
+  sf('s-people').value = String(s.people);
+  sf('s-org').value = String(s.organizers);
+  sf('s-disc').value = String(s.discount);
+  sf('s-mode').value = s.profitMode;
+  sf('s-profit').value = String(s.profit);
+  sf('s-unit').value = String(s.unit);
+}
+$('settings-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await api('PUT', '/api/settings', {
+    people: digits(sf('s-people').value), organizers: digits(sf('s-org').value), discount: digits(sf('s-disc').value),
+    profitMode: sf('s-mode').value, profit: digits(sf('s-profit').value), unit: Number(sf('s-unit').value),
+  });
+  $('s-msg').textContent = r.ok ? '保存しました。計算ページを開くと反映されます。' : '入力を確認してください(総人数は2以上、幹事は総人数未満、割引率は0〜100)。';
+});
+$('s-reset').addEventListener('click', async () => {
+  await api('DELETE', '/api/settings');
+  fillSettings({ people: 10, organizers: 1, discount: 0, profitMode: 'perOrganizer', profit: 0, unit: 100 });
+  $('s-msg').textContent = '初期設定に戻しました。';
+});
+
+// ---- パスワード変更 ----
+$('pw-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const n = sf('pw-new').value;
+  if (n !== sf('pw-new2').value) {
+    $('pw-msg').textContent = '新しいパスワードが一致しません';
+    return;
+  }
+  const r = await api('POST', '/api/me/password', { current: sf('pw-cur').value, password: n });
+  $('pw-msg').textContent = r.ok ? 'パスワードを変更しました(他の端末はログアウトされます)。' : (ERR[String(r.body.error)] ?? 'エラーが発生しました');
+  if (r.ok) ['pw-cur', 'pw-new', 'pw-new2'].forEach((i) => (sf(i).value = ''));
+});
+
 async function start() {
-  const me = await api('GET', '/api/me');
+  const me = await api<Me>('GET', '/api/me');
   $('auth').hidden = me.ok;
   $('dash').hidden = !me.ok;
   if (me.ok) {
-    $('d-email').textContent = String(me.body.email);
+    $('d-email').textContent = me.body.email;
+    $('admin-link').hidden = !me.body.admin;
+    fillSettings(me.body.settings);
     await load();
   }
 }
@@ -148,5 +125,9 @@ $('d-delete').addEventListener('click', async () => {
   if (!confirm('アカウントと保存データをすべて削除します。元に戻せません。よろしいですか?')) return;
   await api('DELETE', '/api/me');
   await start();
+});
+void api<{ mail?: boolean }>('GET', '/api/config').then((c) => {
+  mailOn = !!c.body.mail;
+  $('forgot-wrap').hidden = !mailOn || mode !== 'login';
 });
 void start();

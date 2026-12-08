@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 test('登録→計算→保存→分析表示→ログアウト→ログイン→アカウント削除', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', '状態を持つため1プロジェクトのみ');
   const email = `e2e${Date.now()}@example.com`;
+  await page.context().setExtraHTTPHeaders({ 'CF-Connecting-IP': `10.1.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` });
   await page.goto('/account/');
   await expect(page.locator('#auth')).toBeVisible();
   await page.click('[data-mode="register"]');

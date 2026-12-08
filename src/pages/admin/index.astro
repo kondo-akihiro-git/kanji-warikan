@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="管理画面｜幹事ワリカン" description="管理画面" path="/admin/" noindex wide onlyJa>
+<article class="doc acct">
+  <h1>管理画面</h1>
+  <section id="ad-login" hidden>
+    <p class="note">管理者アカウントでログインしてください(権限のないアカウントでは表示されません)。</p>
+    <form id="ad-form" class="card" novalidate>
+      <label for="ad-email">メールアドレス</label><input id="ad-email" type="text" inputmode="email" autocomplete="username" />
+      <label for="ad-pw" style="margin-top:8px">パスワード</label><input id="ad-pw" type="password" autocomplete="current-password" />
+      <p class="msg" id="ad-err" role="alert"></p>
+      <button class="btn" type="submit">ログイン</button>
+    </form>
+  </section>
+  <section id="ad-main" hidden>
+    <nav class="tabs" role="tablist" aria-label="管理メニュー">
+      <button type="button" class="chip" data-tab="overview" aria-pressed="true">概要</button>
+      <button type="button" class="chip" data-tab="users" aria-pressed="false">利用者</button>
+      <button type="button" class="chip" data-tab="logs" aria-pressed="false">ログ</button>
+      <a class="chip tablink" href="/admin/screens/">画面管理</a>
+    </nav>
+    <div id="tab-overview">
+      <div class="stats" id="ov-stats"></div>
+      <h2>直近30日の推移(日別)</h2><div id="ov-daily" class="an"></div>
+      <h2>広告・アフィリエイトのクリック</h2><div id="ov-clicks" class="an"></div>
+      <p class="note">※ Google AdSense の広告そのもののクリック・収益は、規約上サイト側では計測できません。<a href="https://www.google.com/adsense/" rel="noopener" target="_blank">AdSenseの管理画面</a>で確認してください。ここに出るのは、サイト内リンクに <code>data-ad="名前"</code> を付けたアフィリエイト等のクリックです。</p>
+    </div>
+    <div id="tab-users" hidden>
+      <div class="an" style="overflow:auto"><table id="users-table" class="tbl"></table></div>
+      <div id="user-detail" hidden>
+        <h2 id="ud-title"></h2>
+        <div class="stats" id="ud-stats"></div>
+        <h3>月別の利益</h3><div id="ud-month" class="an"></div>
+        <h3>利益率ランキング</h3><div id="ud-rate" class="an"></div>
+        <h3>会費の高さチェック</h3><div id="ud-price" class="an"></div>
+        <h3>最近の操作ログ</h3><div id="ud-logs" class="an"></div>
+      </div>
+    </div>
+    <div id="tab-logs" hidden>
+      <div class="sel" style="max-width:240px;margin:6px 0"><select id="log-type" aria-label="ログの種類"><option value="">すべて</option></select></div>
+      <div class="an" style="overflow:auto"><table id="logs-table" class="tbl"></table></div>
+    </div>
+    <p class="who-line"><span id="ad-who"></span><button type="button" id="ad-logout" class="linkbtn">ログアウト</button></p>
+  </section>
+</article>
+<script>import '../../scripts/admin.ts';</script>
+</Base>

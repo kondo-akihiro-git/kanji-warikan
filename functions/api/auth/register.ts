@@ -2,6 +2,8 @@ import type { Handler } from '../../_lib/types';
 import { body, clientIp, createSession, fail, json, noteAttempt, sameOrigin, tooMany } from '../../_lib/http';
 import { hashPassword, randomId } from '../../_lib/crypto';
 import { normEmail, okPassword } from '../../_lib/validate';
+import { logEvent } from '../../_lib/log';
+import { sendMail, welcomeMail } from '../../_lib/mail';
 
 export const onRequestPost: Handler = async (c) => {
   if (!sameOrigin(c.request)) return fail(403, 'forbidden');
@@ -17,5 +19,8 @@ export const onRequestPost: Handler = async (c) => {
   const id = randomId();
   await c.env.DB.prepare('INSERT INTO users (id, email, pw, created_at) VALUES (?, ?, ?, ?)')
     .bind(id, email, await hashPassword(b!.password as string), Math.floor(Date.now() / 1000)).run();
+  await logEvent(c.env, { type: 'register', userId: id });
+  const m = welcomeMail(new URL(c.request.url).origin);
+  await sendMail(c.env, email, m.subject, m.text);
   return json({ email }, 201, { 'Set-Cookie': await createSession(c.env, id) });
 };

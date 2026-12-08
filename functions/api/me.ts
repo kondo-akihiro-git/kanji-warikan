@@ -1,9 +1,16 @@
 import type { Handler } from '../_lib/types';
 import { currentUser, fail, json, sameOrigin, setCookie } from '../_lib/http';
+import { isAdminEmail } from '../_lib/admin';
+import { DEFAULT_SETTINGS, parseSettings } from '../_lib/settings';
+import { logEvent } from '../_lib/log';
 
 export const onRequestGet: Handler = async (c) => {
   const u = await currentUser(c);
-  return u ? json({ email: u.email }) : fail(401, 'unauthorized');
+  if (!u) return fail(401, 'unauthorized');
+  const row = await c.env.DB.prepare('SELECT json FROM user_settings WHERE user_id = ?').bind(u.id).first<{ json: string }>();
+  let settings = null;
+  try { settings = row ? parseSettings(JSON.parse(row.json)) : null; } catch { settings = null; }
+  return json({ email: u.email, admin: isAdminEmail(c.env.ADMIN_EMAILS, u.email), settings: settings ?? DEFAULT_SETTINGS, hasSettings: !!settings });
 };
 
 /** アカウントと保存データを完全削除 */
@@ -14,7 +21,11 @@ export const onRequestDelete: Handler = async (c) => {
   await c.env.DB.batch([
     c.env.DB.prepare('DELETE FROM events WHERE user_id = ?').bind(u.id),
     c.env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
+    c.env.DB.prepare('DELETE FROM user_settings WHERE user_id = ?').bind(u.id),
+    c.env.DB.prepare('DELETE FROM password_resets WHERE user_id = ?').bind(u.id),
+    c.env.DB.prepare('UPDATE logs SET user_id = NULL WHERE user_id = ?').bind(u.id),
     c.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id),
   ]);
+  await logEvent(c.env, { type: 'account_delete' });
   return json({ ok: true }, 200, { 'Set-Cookie': setCookie('', 0) });
 };

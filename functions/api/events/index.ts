@@ -2,6 +2,7 @@ import type { Handler } from '../../_lib/types';
 import { body, currentUser, fail, json, sameOrigin } from '../../_lib/http';
 import { randomId } from '../../_lib/crypto';
 import { parseEvent } from '../../_lib/validate';
+import { logEvent } from '../../_lib/log';
 
 const MAX_EVENTS = 500;
 
@@ -31,5 +32,6 @@ export const onRequestPost: Handler = async (c) => {
      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
   ).bind(id, u.id, e.name, e.date, e.input.expense, e.input.people, e.input.organizers, e.input.discount, e.input.profitMode,
     e.input.profit, e.input.unit, e.guestPrice, e.organizerPrice, e.basePrice, e.collected, e.profit, Math.floor(Date.now() / 1000)).run();
+  await logEvent(c.env, { type: 'event_save', userId: u.id });
   return json({ id }, 201);
 };

@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EDGES, NODE_H, NODE_W, SCREENS } from '../../features/admin/screens';
+const byId = Object.fromEntries(SCREENS.map((s) => [s.id, s]));
+const W = 1000, H = 500;
+const mid = (id: string, side: 'l' | 'r') => ({ x: byId[id]!.x + (side === 'r' ? NODE_W : 0), y: byId[id]!.y + NODE_H / 2 });
+const edges = EDGES.map((e) => {
+  const a = byId[e.a]!, b = byId[e.b]!;
+  const forward = a.x <= b.x;
+  const p1 = mid(e.a, forward ? 'r' : 'l'), p2 = mid(e.b, forward ? 'l' : 'r');
+  const dx = Math.max(30, Math.abs(p2.x - p1.x) / 2) * (forward ? 1 : -1);
+  return { ...e, d: `M${p1.x},${p1.y} C${p1.x + dx},${p1.y} ${p2.x - dx},${p2.y} ${p2.x},${p2.y}`, lx: (p1.x + p2.x) / 2, ly: (p1.y + p2.y) / 2 - 3 };
+});
+---
+<Base title="画面管理｜幹事ワリカン" description="画面管理" path="/admin/screens/" noindex wide onlyJa>
+<article class="doc acct">
+  <h1>画面管理</h1>
+  <p class="who-line"><a href="/admin/">← 管理画面へ</a><span>※管理者のみ。画面は実ページを表示しています</span></p>
+  <h2>遷移図</h2>
+  <p class="note">四角をクリックすると、その画面のUIへ移動します。矢印は主なリンクの方向です。</p>
+  <div class="flowbox">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="画面遷移図" class="flowsvg">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b" /></marker></defs>
+    {edges.map((e) => <g><path d={e.d} fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" marker-start={e.both ? 'url(#ar)' : undefined} />{e.label && <text x={e.lx} y={e.ly} font-size="10" fill="#475569" text-anchor="middle">{e.label}</text>}</g>)}
+    {SCREENS.map((s) => <a href={`#s-${s.id}`}><g><rect x={s.x} y={s.y} width={NODE_W} height={NODE_H} rx="8" fill={s.id.startsWith('admin') ? '#ede9fe' : '#ccfbf1'} stroke="#0f766e" /><text x={s.x + NODE_W / 2} y={s.y + 18} font-size="12" font-weight="700" text-anchor="middle" fill="#12302d">{s.title}</text><text x={s.x + NODE_W / 2} y={s.y + 32} font-size="9.5" text-anchor="middle" fill="#475569">{s.path}</text></g></a>)}
+  </svg></div>
+
+  <h2>画面一覧</h2>
+  <p class="note">サムネイルをクリックすると拡大表示(スマホ幅/PC幅の切替可)。</p>
+  <div class="shots">
+    {SCREENS.map((s) => (
+      <figure class="shot" id={`s-${s.id}`}>
+        <button type="button" class="thumb" data-src={s.path} data-title={s.title} aria-label={`${s.title}を拡大`}>
+          <iframe src={s.path} title={s.title} loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+        </button>
+        <figcaption><b>{s.title}</b><br /><code>{s.path}</code><br /><small>{s.note}</small></figcaption>
+      </figure>
+    ))}
+  </div>
+  <dialog id="zoom" aria-labelledby="zoom-t">
+    <div class="zoom-bar"><b id="zoom-t"></b>
+      <span><button type="button" class="chip" data-w="390" aria-pressed="true">スマホ</button> <button type="button" class="chip" data-w="1000" aria-pressed="false">PC</button>
+      <a id="zoom-open" class="linkbtn" href="/" target="_blank" rel="noopener">別タブ</a> <button type="button" id="zoom-close" class="chip">閉じる</button></span></div>
+    <div class="zoom-body"><iframe id="zoom-frame" title="拡大表示"></iframe></div>
+  </dialog>
+</article>
+<script>import '../../scripts/screens.ts';</script>
+</Base>

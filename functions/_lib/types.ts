@@ -7,6 +7,14 @@ export interface D1PreparedStatement {
   run(): Promise<D1Result>;
 }
 export interface D1Database { prepare(q: string): D1PreparedStatement; batch(s: D1PreparedStatement[]): Promise<D1Result[]> }
-export interface Env { DB: D1Database }
+export interface Env {
+  DB: D1Database;
+  /** 管理者メール(カンマ区切り)。Cloudflareのシークレットで設定 */
+  ADMIN_EMAILS?: string;
+  /** 'brevo' | 'console'(開発・テスト専用) 。未設定ならメール送信無効 */
+  MAIL_PROVIDER?: string;
+  BREVO_API_KEY?: string;
+  MAIL_FROM?: string;
+}
 export interface Ctx { request: Request; env: Env; params: Record<string, string | string[]> }
 export type Handler = (c: Ctx) => Promise<Response> | Response;

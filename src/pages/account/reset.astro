@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="パスワードの再設定｜幹事ワリカン" description="パスワードの再設定" path="/account/reset/" noindex onlyJa>
+<article class="doc acct">
+  <h1>パスワードの再設定</h1>
+  <form id="r-form" class="card" novalidate>
+    <label for="r-pw">新しいパスワード(8文字以上)</label><input id="r-pw" type="password" autocomplete="new-password" maxlength="128" />
+    <label for="r-pw2" style="margin-top:6px">新しいパスワード(確認)</label><input id="r-pw2" type="password" autocomplete="new-password" maxlength="128" />
+    <p class="msg" id="r-msg" role="alert"></p>
+    <button class="btn" type="submit">パスワードを設定する</button>
+  </form>
+  <div id="r-done" class="card" hidden><p>パスワードを変更しました。新しいパスワードでログインしてください。</p><p><a class="cta" href="/account/">ログインへ</a></p></div>
+</article>
+<script>import '../../scripts/reset.ts';</script>
+</Base>

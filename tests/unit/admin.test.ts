@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import { isAdminEmail } from '../../functions/_lib/admin';
+import { parseSettings } from '../../functions/_lib/settings';
+import { mailEnabled, resetMail, welcomeMail } from '../../functions/_lib/mail';
+import type { Env } from '../../functions/_lib/types';
+import { SCREENS, EDGES } from '../../src/features/admin/screens';
+
+describe('admin', () => {
+  it('管理者メール判定(大文字小文字・空白無視、未設定は誰も管理者でない)', () => {
+    expect(isAdminEmail(' A@x.com , b@y.com', 'a@X.com')).toBe(true);
+    expect(isAdminEmail('a@x.com', 'c@x.com')).toBe(false);
+    expect(isAdminEmail(undefined, 'a@x.com')).toBe(false);
+    expect(isAdminEmail('', '')).toBe(false);
+  });
+});
+
+describe('settings', () => {
+  const ok = { people: 10, organizers: 1, discount: 30, profitMode: 'total', profit: 3000, unit: 500 };
+  it('正常値', () => expect(parseSettings(ok)).toEqual(ok));
+  it('不正値は拒否', () => {
+    for (const p of [{ people: 1 }, { organizers: 10 }, { organizers: 0 }, { discount: 101 }, { profitMode: 'x' }, { unit: 3 }, { profit: -1 }, { people: '10' }])
+      expect(parseSettings({ ...ok, ...p })).toBeNull();
+    expect(parseSettings(null)).toBeNull();
+  });
+});
+
+describe('mail', () => {
+  const env = (e: Partial<Env>) => e as Env;
+  it('未設定なら無効、brevoはキーと送信元が必要', () => {
+    expect(mailEnabled(env({}))).toBe(false);
+    expect(mailEnabled(env({ MAIL_PROVIDER: 'brevo' }))).toBe(false);
+    expect(mailEnabled(env({ MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'k', MAIL_FROM: 'a@b.c' }))).toBe(true);
+  });
+  it('再設定リンクはクエリでなくフラグメント(サーバーログ・Refererに残さない)', () => {
+    expect(resetMail('https://x.example', 'abc').text).toContain('https://x.example/account/reset/#abc');
+    expect(welcomeMail('https://x.example').subject).toContain('ご登録');
+  });
+});
+
+describe('screens', () => {
+  it('遷移図の辺は存在する画面だけを指す・IDは一意', () => {
+    const ids = new Set(SCREENS.map((s) => s.id));
+    expect(ids.size).toBe(SCREENS.length);
+    for (const e of EDGES) {
+      expect(ids.has(e.a)).toBe(true);
+      expect(ids.has(e.b)).toBe(true);
+    }
+  });
+});

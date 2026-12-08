@@ -3,7 +3,7 @@ import { priceWarning, profitWarning } from '../features/calculator/warnings';
 import { addHistory, clearHistory, loadHistory, type Saved } from '../features/calculator/storage';
 
 interface Cfg {
-  cur: string; defaultUnit: number; err: Record<string, string>; w: string[]; w3x: string; target: string;
+  lang: string; cur: string; defaultUnit: number; err: Record<string, string>; w: string[]; w3x: string; target: string;
   histLine: string; histEmpty: string;
 }
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -167,6 +167,45 @@ dlg.addEventListener('click', (e) => {
   if (e.target === dlg) dlg.close();
 });
 
+// ---- 匿名の利用計測(金額・人数は送らない) ----
+function vid(): string | null {
+  try {
+    let v = localStorage.getItem('kw_vid');
+    if (!v || !/^[0-9a-f]{16}$/.test(v)) {
+      v = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem('kw_vid', v);
+    }
+    return v;
+  } catch {
+    return null;
+  }
+}
+function track(type: 'calc' | 'click', label?: string) {
+  try {
+    void fetch('/api/track', {
+      method: 'POST', keepalive: true, credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, label, path: location.pathname, lang: cfg.lang, vid: vid() }),
+    }).catch(() => undefined);
+  } catch { /* 計測失敗は無視 */ }
+}
+// 広告・アフィリエイトリンク(data-ad="名前")のクリック数を計測
+document.addEventListener('click', (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLElement>('[data-ad]');
+  if (a) track('click', a.dataset.ad);
+});
+
+// ---- ログイン中のデフォルト設定を初期値に反映 ----
+interface Defaults { people: number; organizers: number; discount: number; profitMode: ProfitMode; profit: number; unit: number }
+function applyDefaults(d: Defaults) {
+  Object.assign(state, { people: d.people, org: d.organizers, discount: d.discount, mode: d.profitMode });
+  profit.value = d.profit ? d.profit.toLocaleString('en-US') : '';
+  unitSel.value = String(d.unit);
+  syncPeople();
+  syncDiscount('restore');
+  press($('mode'), state.mode);
+  press($('pchips'), String(d.profit));
+}
+
 let last: (CalcInput & { unit: number }) | null = null;
 
 $('f').addEventListener('submit', (e) => {
@@ -180,6 +219,7 @@ $('f').addEventListener('submit', (e) => {
     if (r.ok) {
       err.textContent = '';
       last = input;
+      track('calc');
       show(input, r);
       addHistory({ input, guestPrice: r.guestPrice, organizerPrice: r.organizerPrice, collected: r.collected, at: new Date().toISOString() });
       renderHistory();
@@ -204,7 +244,12 @@ if (saveBtn) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   };
   fetch('/api/me', { credentials: 'same-origin' })
-    .then((r) => { if (r.ok) saveBtn.hidden = false; })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((me: { hasSettings?: boolean; settings?: Defaults } | null) => {
+      if (!me) return;
+      saveBtn.hidden = false;
+      if (me.hasSettings && me.settings && !expense.value && !last) applyDefaults(me.settings);
+    })
     .catch(() => undefined);
   saveBtn.addEventListener('click', () => {
     $('save-msg').textContent = last ? '' : '先に「計算する」を押してください';

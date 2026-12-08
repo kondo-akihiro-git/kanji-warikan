@@ -2,6 +2,7 @@ import type { Handler } from '../../_lib/types';
 import { body, clientIp, createSession, fail, json, noteAttempt, sameOrigin, tooMany } from '../../_lib/http';
 import { verifyPassword } from '../../_lib/crypto';
 import { normEmail } from '../../_lib/validate';
+import { logEvent } from '../../_lib/log';
 
 export const onRequestPost: Handler = async (c) => {
   if (!sameOrigin(c.request)) return fail(403, 'forbidden');
@@ -17,7 +18,10 @@ export const onRequestPost: Handler = async (c) => {
   const ok = !!u && matched;
   if (!u || !ok) {
     for (const k of keys) await noteAttempt(c.env, 'login', k);
+    await logEvent(c.env, { type: 'login_fail', userId: u?.id ?? null });
     return fail(401, 'bad_credentials');
   }
+  await c.env.DB.prepare('UPDATE users SET last_login = ?, login_count = login_count + 1 WHERE id = ?').bind(Math.floor(Date.now() / 1000), u.id).run();
+  await logEvent(c.env, { type: 'login', userId: u.id });
   return json({ email }, 200, { 'Set-Cookie': await createSession(c.env, u.id) });
 };
