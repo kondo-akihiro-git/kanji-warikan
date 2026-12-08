@@ -132,12 +132,18 @@ async function loadAccess() {
 
 // ---- メールの設定状態とテスト送信 ----
 async function loadMail() {
-  const r = await api<{ enabled: boolean; provider: string; hasKey: boolean; from: string }>('GET', '/api/admin/mail-test');
+  const r = await api<{ enabled: boolean; provider: string; hasKey: boolean; from: string; daysLeft: number | null; expires: string | null; lastOk: number | null; alert: string | null }>('GET', '/api/admin/mail-test');
   if (!r.ok) return;
   const m = r.body;
   $('mail-st').textContent = m.enabled
     ? `送信できます(送信元: ${m.from}${m.provider === 'console' ? '・開発用' : ''})。届くか確かめるには、下のボタンを押してください。`
     : m.hasKey ? `送信元のメールアドレスが未設定です。Cloudflare にシークレット MAIL_FROM(サービス専用のアドレス)を登録してください。` : '未設定です。Cloudflare に BREVO_API_KEY を登録すると、登録完了メールとパスワード再設定が使えるようになります(docs/MANUAL_ACTIONS.md)。';
+  if (m.enabled && m.provider !== 'console') {
+    $('mail-st').textContent += ` APIキーの期限: ${m.expires ?? '未記録'}${m.daysLeft !== null ? `(残り${m.daysLeft}日)` : ''}。最後に送れた日時: ${fmtDate(m.lastOk)}。`;
+  }
+  const al = $('mail-alert');
+  al.hidden = !m.alert;
+  al.textContent = m.alert ? `⚠ ${m.alert}。手順は docs/OPERATIONS.md の「メールのAPIキー」を見てください。` : '';
   $('mail-test').hidden = !m.enabled;
 }
 $('mail-test').addEventListener('click', async () => {

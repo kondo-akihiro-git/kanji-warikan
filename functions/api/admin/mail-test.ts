@@ -1,14 +1,15 @@
 import type { Handler } from '../../_lib/types';
 import { requireAdmin } from '../../_lib/admin';
 import { fail, json, noteAttempt, sameOrigin, tooMany } from '../../_lib/http';
-import { mailEnabled, mailFrom, sendMail, testMail } from '../../_lib/mail';
+import { mailEnabled, mailFrom, mailHealth, sendMail, testMail } from '../../_lib/mail';
 
 /** メールの設定状態(送信元は一部を伏せる) */
 export const onRequestGet: Handler = async (c) => {
   const a = await requireAdmin(c);
   if (a instanceof Response) return a;
   const f = mailFrom(c.env);
-  return json({ enabled: mailEnabled(c.env), provider: c.env.MAIL_PROVIDER === 'console' ? 'console' : 'brevo', hasKey: !!c.env.BREVO_API_KEY, from: f.replace(/^(.{2}).*(@.*)$/, '$1***$2') });
+  const h = await mailHealth(c.env, false);
+  return json({ ...h, enabled: mailEnabled(c.env), provider: c.env.MAIL_PROVIDER === 'console' ? 'console' : 'brevo', hasKey: !!c.env.BREVO_API_KEY, from: f.replace(/^(.{2}).*(@.*)$/, '$1***$2') });
 };
 
 /** 管理者自身にテストメールを送る(1時間に5回まで) */

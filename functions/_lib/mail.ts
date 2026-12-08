@@ -45,3 +45,34 @@ export const testMail = (site: string) => ({
   subject: '【幹事ワリカン】テストメール',
   text: `管理画面からのテスト送信です。このメールが届いていれば、登録完了メールとパスワード再設定メールも送れます。\n\n${site}/admin/\n\n幹事ワリカン`,
 });
+
+const DAY = 86400;
+export const keyDaysLeft = (env: Env, now = Date.now()): number | null => {
+  const t = Date.parse(`${env.MAIL_KEY_EXPIRES ?? ''}T00:00:00+09:00`);
+  return Number.isNaN(t) ? null : Math.floor((t - now) / 1000 / DAY);
+};
+export interface MailHealth { enabled: boolean; daysLeft: number | null; expires: string | null; lastOk: number | null; lastFail: number | null; alert: string | null }
+
+/**
+ * メールの健康状態。Brevo のキーは「有効期限」と「90日使われないと失効」があるため、
+ * 7日に1回、送信元アドレスあてに確認メールを送って使用中の状態を保ち、送れるかも確かめる(healthチェックから呼ばれる)。
+ */
+export async function mailHealth(env: Env, keepAlive: boolean): Promise<MailHealth> {
+  const enabled = mailEnabled(env) && env.MAIL_PROVIDER !== 'console';
+  const daysLeft = enabled ? keyDaysLeft(env) : null;
+  const last = async (type: string) =>
+    (await env.DB.prepare('SELECT MAX(at) AS at FROM logs WHERE type = ?').bind(type).first<{ at: number | null }>())?.at ?? null;
+  let lastOk = await last('mail_sent');
+  const lastFail = await last('mail_fail');
+  const now = Math.floor(Date.now() / 1000);
+  if (enabled && keepAlive && (lastOk ?? 0) < now - 7 * DAY && (lastFail ?? 0) < now - DAY) {
+    const ok = await sendMail(env, mailFrom(env), '【幹事ワリカン】送信の確認(週1回・自動)',
+      'メール送信が使えるかを確かめるための自動送信です。返信は不要です。\nこれが届かなくなったら、管理画面の「概要」と docs/OPERATIONS.md を確認してください。\n\n幹事ワリカン');
+    if (ok) lastOk = now;
+  }
+  const lf = await last('mail_fail');
+  let alert: string | null = null;
+  if (enabled && lf !== null && lf > (lastOk ?? 0) && lf > now - 7 * DAY) alert = 'メールが送れていません(APIキーの失効・送信元の設定などを確認)';
+  else if (daysLeft !== null && daysLeft <= 30) alert = `メール送信用のAPIキーの期限が近いです(残り${daysLeft}日・${env.MAIL_KEY_EXPIRES})`;
+  return { enabled, daysLeft, expires: enabled ? env.MAIL_KEY_EXPIRES ?? null : null, lastOk, lastFail: lf, alert };
+}

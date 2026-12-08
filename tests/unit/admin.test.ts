@@ -72,3 +72,30 @@ describe('メール設定', () => {
     expect(mailEnabled({ ...ok, MAIL_PROVIDER: 'other' })).toBe(false);
   });
 });
+
+describe('メールの健康状態', () => {
+  // ログの最終日時だけを返す簡易DB
+  const db = (times: Record<string, number | null>, sent: string[] = []) => ({
+    prepare: (q: string) => ({
+      bind: (t: string) => ({ first: async () => ({ at: times[t] ?? null }), run: async () => { if (/INSERT/.test(q)) sent.push(t); return { success: true }; } }),
+    }),
+  });
+  const now = Math.floor(Date.now() / 1000);
+  it('期限まで30日以内なら注意を出す。期限が先なら出さない', async () => {
+    const { mailHealth, keyDaysLeft } = await import('../../functions/_lib/mail');
+    const base = { MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'k', MAIL_FROM: 's@x.jp' };
+    const soon = new Date(Date.now() + 20 * 86400e3).toISOString().slice(0, 10);
+    expect(keyDaysLeft({ DB: {} as never, MAIL_KEY_EXPIRES: soon })).toBeGreaterThanOrEqual(19);
+    const h = await mailHealth({ ...base, MAIL_KEY_EXPIRES: soon, DB: db({ mail_sent: now }) as never }, false);
+    expect(h.alert).toContain('期限が近い');
+    const ok = await mailHealth({ ...base, MAIL_KEY_EXPIRES: '2099-01-01', DB: db({ mail_sent: now }) as never }, false);
+    expect(ok.alert).toBeNull();
+  });
+  it('最後の送信が失敗なら注意を出す。メール未設定なら何も言わない', async () => {
+    const { mailHealth } = await import('../../functions/_lib/mail');
+    const base = { MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'k', MAIL_FROM: 's@x.jp', MAIL_KEY_EXPIRES: '2099-01-01' };
+    const h = await mailHealth({ ...base, DB: db({ mail_sent: now - 3000, mail_fail: now - 100 }) as never }, false);
+    expect(h.alert).toContain('送れていません');
+    expect((await mailHealth({ DB: db({}) as never }, true)).alert).toBeNull();
+  });
+});

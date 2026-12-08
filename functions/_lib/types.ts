@@ -15,6 +15,8 @@ export interface Env {
   MAIL_PROVIDER?: string;
   BREVO_API_KEY?: string;
   MAIL_FROM?: string;
+  /** Brevo APIキーの有効期限(YYYY-MM-DD)。wrangler.toml の [vars] */
+  MAIL_KEY_EXPIRES?: string;
 }
 export interface Ctx { request: Request; env: Env; params: Record<string, string | string[]> }
 export type Handler = (c: Ctx) => Promise<Response> | Response;

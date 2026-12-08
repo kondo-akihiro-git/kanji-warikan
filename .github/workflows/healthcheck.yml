@@ -11,3 +11,7 @@ jobs:
           URL="${{ vars.SITE_URL }}"
           [ -z "$URL" ] && { echo "SITE_URL not set"; exit 0; }
           curl -fsS --max-time 20 -o /dev/null "$URL/" && curl -fsS --max-time 20 "$URL/sitemap.xml" | grep -q urlset
+          # メール送信の状態(APIキーの期限が30日以内・送信失敗)。注意があれば失敗にして、GitHubから通知メールを出す
+          H=$(curl -fsS --max-time 30 "$URL/api/health")
+          echo "$H"
+          echo "$H" | grep -q '"alert":null' || { echo "::error::$H"; exit 1; }
