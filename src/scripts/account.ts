@@ -123,7 +123,7 @@ function render(evs: Ev[]) {
       await load();
     });
     ul.append(h('li', 'ev', h('div', '', h('b', '', e.name), h('small', '', ` ${e.date}`),
-      h('div', 'ev-s', `実費${yen(e.expense)}・${e.people}人(幹事${e.organizers}人) → 一般${yen(e.guestPrice)} / 幹事${yen(e.organizerPrice)} / 利益${yen(e.profit)}`)), del));
+      h('div', 'ev-s', `実費${yen(e.expense)}・${e.people}人(幹事${e.organizers}人) → 一般${yen(e.guestPrice)}・幹事${yen(e.organizerPrice)}・利益${yen(e.profit)}`)), del));
   }
 }
 
