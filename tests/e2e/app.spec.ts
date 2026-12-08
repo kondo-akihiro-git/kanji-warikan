@@ -49,7 +49,7 @@ test('人数変更とエラー表示でレイアウト不動', async ({ page }) 
   await page.goto('/');
   const before = await top(page, 'go');
   await page.click('[data-step="org"][data-d="1"]');
-  await expect(page.locator('#org')).toHaveText('2');
+  await expect(page.locator('#org')).toHaveValue('2');
   for (let i = 0; i < 8; i++) await page.click('[data-step="people"][data-d="-1"]');
   await page.fill('#expense', '10000');
   await page.click('#go');
@@ -82,7 +82,7 @@ test('履歴: 複数件保存・一覧から復元・全削除', async ({ page }
   await page.goto('/');
   await page.fill('#expense', '30000');
   await page.click('#go');
-  await expect(page.locator('#r-guest')).not.toHaveText('—');
+  await expect(page.locator('#r-guest')).not.toHaveText('…');
   await page.fill('#expense', '12000');
   await page.click('#go');
   await expect(page.locator('#hist-n')).toHaveText(' (2)');
@@ -101,7 +101,7 @@ test('破損したlocalStorageでも動く', async ({ page }) => {
   await page.goto('/');
   await page.fill('#expense', '12000');
   await page.click('#go');
-  await expect(page.locator('#r-guest')).not.toHaveText('—');
+  await expect(page.locator('#r-guest')).not.toHaveText('…');
 });
 
 test('多言語: en/ko/zh が表示され hreflang がある', async ({ page }) => {
@@ -139,4 +139,27 @@ test('モバイル: トップが縦スクロールなしで見える(目安)', a
   await page.goto('/');
   const bottom = await page.evaluate(() => document.getElementById('res')!.getBoundingClientRect().bottom + window.scrollY);
   expect(bottom).toBeLessThan((viewport?.height ?? 0) + 60);
+});
+
+test('総人数・幹事人数を直接入力し、前回の入力を呼び出せる', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#last-open')).toBeDisabled();
+  await page.fill('#people', '12');
+  await page.fill('#org', '2');
+  await page.fill('#expense', '30000');
+  await page.click('#go');
+  await expect(page.locator('#r-guest')).not.toHaveText('…');
+  await page.reload();
+  await page.click('#last-open');
+  await expect(page.locator('#people')).toHaveValue('12');
+  await expect(page.locator('#org')).toHaveValue('2');
+  await expect(page.locator('#expense')).toHaveValue('30,000');
+});
+
+test('パスワードの表示/非表示', async ({ page }) => {
+  await page.goto('/account/');
+  const pw = page.locator('#a-pw');
+  await expect(pw).toHaveAttribute('type', 'password');
+  await page.locator('.pw button').first().click();
+  await expect(pw).toHaveAttribute('type', 'text');
 });

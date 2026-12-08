@@ -20,7 +20,7 @@ export interface Dict {
   calc: string;
   guest: string; organizer: string;
   base: string; collected: string; cost: string; profitAll: string; profitEach: string; target: string;
-  history: string; histTitle: string; histEmpty: string; histClear: string; close: string; histLine: string;
+  history: string; last: string; histTitle: string; histEmpty: string; histClear: string; close: string; histLine: string;
   w: [string, string, string, string, string];
   w3x: string;
   err: Record<string, string>;

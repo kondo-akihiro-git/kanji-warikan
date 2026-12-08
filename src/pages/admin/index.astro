@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 <article class="doc acct">
   <h1>管理画面</h1>
   <section id="ad-login" hidden>
-    <p class="note">管理者アカウントでログインしてください(権限のないアカウントでは表示されません)。</p>
+    <p class="note">ここは管理者専用です。管理者のメールアドレスとパスワードでログインしてください(管理者以外は中身を見られません)。はじめての方は、先に<a href="/account/">マイページ</a>で同じメールアドレスを新規登録してください。</p>
     <form id="ad-form" class="card" novalidate>
       <label for="ad-email">メールアドレス</label><input id="ad-email" type="text" inputmode="email" autocomplete="username" />
       <label for="ad-pw" style="margin-top:8px">パスワード</label><input id="ad-pw" type="password" autocomplete="current-password" />

@@ -48,8 +48,8 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await page.click('#settings-form button[type=submit]');
   await expect(page.locator('#s-msg')).toContainText('保存しました');
   await page.goto('/');
-  await expect(page.locator('#people')).toHaveText('12');
-  await expect(page.locator('#org')).toHaveText('2');
+  await expect(page.locator('#people')).toHaveValue('12');
+  await expect(page.locator('#org')).toHaveValue('2');
   await expect(page.locator('#dpct')).toHaveValue('30');
   await expect(page.locator('#unit')).toHaveValue('500');
   await expect(page.locator('#profit')).toHaveValue('3,000');

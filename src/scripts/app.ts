@@ -31,8 +31,8 @@ function press(group: HTMLElement, v: string | null) {
   group.querySelectorAll<HTMLElement>('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
 }
 function syncPeople() {
-  $('people').textContent = String(state.people);
-  $('org').textContent = String(state.org);
+  $<HTMLInputElement>('people').value = String(state.people);
+  $<HTMLInputElement>('org').value = String(state.org);
 }
 function syncDiscount(from: 'chip' | 'input' | 'restore') {
   const hit = [30, 50, 70, 100].includes(state.discount) ? String(state.discount) : null;
@@ -48,6 +48,14 @@ document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
     syncPeople();
   }),
 );
+for (const [id, key, max] of [['people', 'people', 3], ['org', 'org', 2]] as const) {
+  const el = $<HTMLInputElement>(id);
+  el.addEventListener('input', () => {
+    el.value = digits(el.value, max);
+    state[key] = num(el.value); // 範囲外・空は「計算する」でエラー表示
+  });
+  el.addEventListener('blur', () => { el.value = String(state[key]); });
+}
 $('disc').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('.chip');
   if (!b) return;
@@ -128,6 +136,7 @@ const dlg = $<HTMLDialogElement>('hist-dlg');
 function renderHistory() {
   const list = loadHistory();
   $('hist-n').textContent = list.length ? ` (${list.length})` : '';
+  lastBtn.disabled = list.length === 0;
   const ul = $('hist-list');
   ul.textContent = '';
   $('hist-empty').hidden = list.length > 0;
@@ -154,6 +163,11 @@ function renderHistory() {
     ul.append(li);
   }
 }
+const lastBtn = $<HTMLButtonElement>('last-open');
+lastBtn.addEventListener('click', () => {
+  const s = loadHistory()[0];
+  if (s) restore(s);
+});
 $('hist-open').addEventListener('click', () => {
   renderHistory();
   dlg.showModal();

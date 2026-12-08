@@ -29,3 +29,29 @@ export const fmtDate = (sec: number | null | undefined) => {
   const d = new Date(sec * 1000);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 };
+
+// パスワード欄に「表示/非表示」ボタンを付ける
+const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.5 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function addPwToggles() {
+  document.querySelectorAll<HTMLInputElement>('input[type=password]').forEach((inp) => {
+    if (inp.parentElement?.classList.contains('pw')) return;
+    const wrap = document.createElement('span');
+    wrap.className = 'pw';
+    inp.replaceWith(wrap);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'パスワードを表示');
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = EYE;
+    b.addEventListener('click', () => {
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      b.setAttribute('aria-label', show ? 'パスワードを隠す' : 'パスワードを表示');
+      b.setAttribute('aria-pressed', String(show));
+      b.innerHTML = show ? EYE_OFF : EYE;
+    });
+    wrap.append(inp, b);
+  });
+}
+addPwToggles();
