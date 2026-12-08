@@ -29,6 +29,7 @@ const ads = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 <meta name="twitter:card" content="summary_large_image" />
 {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 {cf && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cf })}></script>}
+{ads && <meta name="google-adsense-account" content={ads} />}
 {ads && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads}`} crossorigin="anonymous"></script>}
 </head>
 <body>
