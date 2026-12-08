@@ -99,3 +99,25 @@ describe('メールの健康状態', () => {
     expect((await mailHealth({ DB: db({}) as never }, true)).alert).toBeNull();
   });
 });
+
+describe('要対応のお知らせ', () => {
+  it('注意があり ALERT_EMAIL があれば、1日1回だけ送る', async () => {
+    const { mailHealth } = await import('../../functions/_lib/mail');
+    const logs: string[] = [];
+    const now = Math.floor(Date.now() / 1000);
+    const times: Record<string, number | null> = { mail_sent: now };
+    const DB = { prepare: (q: string) => ({ bind: (...v: unknown[]) => ({ first: async () => ({ at: times[String(v[0])] ?? null }), run: async () => { if (/INSERT/.test(q)) { logs.push(String(v[1])); times[String(v[1])] = now; } return { success: true }; } }) }) };
+    const soon = new Date(Date.now() + 10 * 86400e3).toISOString().slice(0, 10);
+    const env = { MAIL_PROVIDER: 'brevo', BREVO_API_KEY: 'k', MAIL_FROM: 's@x.jp', MAIL_KEY_EXPIRES: soon, ALERT_EMAIL: 'me@x.jp', DB: DB as never };
+    const orig = globalThis.fetch;
+    const sent: string[] = [];
+    globalThis.fetch = (async (_u: unknown, i?: RequestInit) => { sent.push(String(i?.body)); return new Response('{}', { status: 201 }); }) as typeof fetch;
+    try {
+      await mailHealth(env, true);
+      await mailHealth(env, true);
+    } finally { globalThis.fetch = orig; }
+    expect(sent.filter((b) => b.includes('要対応'))).toHaveLength(1);
+    expect(sent[0]).toContain('me@x.jp');
+    expect(logs).toContain('mail_alert');
+  });
+});

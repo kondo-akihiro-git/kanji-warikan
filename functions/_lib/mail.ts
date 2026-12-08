@@ -74,5 +74,11 @@ export async function mailHealth(env: Env, keepAlive: boolean): Promise<MailHeal
   let alert: string | null = null;
   if (enabled && lf !== null && lf > (lastOk ?? 0) && lf > now - 7 * DAY) alert = 'メールが送れていません(APIキーの失効・送信元の設定などを確認)';
   else if (daysLeft !== null && daysLeft <= 30) alert = `メール送信用のAPIキーの期限が近いです(残り${daysLeft}日・${env.MAIL_KEY_EXPIRES})`;
+  // 要対応のあいだは、1日1回 ALERT_EMAIL にお知らせを送り続ける(1回だけだと見逃すため)
+  if (alert && keepAlive && env.ALERT_EMAIL && /@/.test(env.ALERT_EMAIL) && ((await last('mail_alert')) ?? 0) < now - DAY) {
+    await logEvent(env, { type: 'mail_alert', meta: alert });
+    await sendMail(env, env.ALERT_EMAIL.trim(), `【要対応】幹事ワリカン: ${alert}`,
+      `${alert}。\n\n対応が終わるまで、このお知らせは毎日届きます。\n管理画面: https://kanji-warikan.pages.dev/admin/\n手順: GitHub の docs/OPERATIONS.md「メールのAPIキー」\n(Claude に「メールの要対応を直して」と頼めば対応できます)\n\n幹事ワリカン`);
+  }
   return { enabled, daysLeft, expires: enabled ? env.MAIL_KEY_EXPIRES ?? null : null, lastOk, lastFail: lf, alert };
 }
