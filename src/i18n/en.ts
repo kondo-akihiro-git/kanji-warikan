@@ -10,7 +10,7 @@ export const en: Dict = {
   expense: 'Total cost', expensePh: 'e.g. 300', unit: 'Round to',
   people: 'Total people (incl. organizers)', org: 'Organizers', peopleDec: 'Fewer people', peopleInc: 'More people', orgDec: 'Fewer organizers', orgInc: 'More organizers',
   profit: 'Target profit', modeEach: 'Per organizer', modeTotal: 'All organizers', profitPh: 'Amount', profitAria: 'Custom target profit',
-  discount: 'Organizer discount', d30: '30% off', d50: 'Half', d70: '70% off', d100: 'Free', dPh: 'Percent', dAria: 'Custom discount percent',
+  discount: 'Organizer discount', d30: '30% off', d50: 'Half', d70: '70% off', d100: 'Free', dPh: 'Percent', d0: 'None', lastLine: '{e}, {p} people ({o} org.)', dAria: 'Custom discount percent',
   calc: 'Calculate',
   guest: 'Each guest', organizer: 'Each organizer',
   base: 'Base price (cost ÷ people)', collected: 'Total collected', cost: 'Total cost', profitAll: 'Profit (all organizers)', profitEach: 'Profit per organizer', target: 'goal {v}',

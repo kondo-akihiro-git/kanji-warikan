@@ -48,9 +48,12 @@ input[type=text],input[type=password]{width:100%;font:inherit;font-size:1.1rem;p
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .chip,.ctl{height:var(--h);margin:0;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink);font:inherit;font-size:.9rem;padding:0 2px;text-align:center;cursor:pointer;min-width:0;width:100%}
 .ctl{cursor:text;font-size:.9rem;padding:0 4px}
-.ctl{line-height:normal;padding-bottom:3px}
-.ctl::placeholder{color:#8aa09c;font-size:.82rem;opacity:1}
-.opts.c5 .chip{font-size:.82rem;line-height:1.15}
+.ctl{line-height:normal}
+.opts.c3{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.c3 .pct{grid-column:span 3}
+.opts.c3 .chip,.opts.c3 .ctl{font-size:.9rem}
+.ctl::placeholder{color:#8aa09c;font-size:inherit;opacity:1}
+.opts.c5 .chip,.opts.c5 .ctl{font-size:.82rem;line-height:1.15}
 .chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
 .pct{position:relative}
 .pct .ctl{padding-right:16px}
@@ -178,9 +181,33 @@ dialog input[type=text]{margin-top:2px}
 #zoom-frame{border:0;background:#fff;height:100%;min-height:600px;width:390px;max-width:100%}
 
 .topbar{display:flex;gap:8px;margin:4px 0 0}
-.topbar .chip{width:auto;flex:1;height:34px;font-size:.82rem;color:var(--pri-d)}
+.topbar .chip{width:auto;flex:1;height:42px;font-size:.82rem;color:var(--pri-d);display:flex;flex-direction:column;justify-content:center;gap:0;line-height:1.2}
+.topbar small{font-size:.68rem;color:var(--sub);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .topbar .chip:disabled{opacity:.45;cursor:default}
 .pw{position:relative;display:block}
 .pw input{padding-right:44px}
 .pw button{position:absolute;right:2px;top:0;height:100%;width:40px;border:0;background:none;cursor:pointer;color:var(--sub);display:flex;align-items:center;justify-content:center}
 .pw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 解説・マイページ共通: トップと同じカード調 */
+.doc h1{font-size:1.1rem;margin:10px 0 2px}
+.doc .sub-lead{font-size:.82rem;margin:0 0 6px}
+.cards{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.sec{border:2px solid var(--pri);border-radius:var(--r);background:#f2f8f7;padding:6px 12px 10px;margin:8px 0}
+.cards .sec{margin:8px 0 0}
+.sec h2{display:inline-block;margin:-18px 0 4px -2px;padding:1px 12px;font-size:.82rem;font-weight:800;color:#fff;background:var(--pri);border-radius:999px}
+.sec p,.sec li{font-size:.86rem;margin:4px 0;line-height:1.55}
+.links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.86rem}
+.links .cta{padding:8px 18px;font-size:.9rem}
+.doc .exp-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.sec ol.ex,.sec ul.notes{background:none;border:0;padding:0 0 0 20px;margin:6px 0 0}
+.sec .bars{background:#fff;padding:8px}
+.sec .bar{height:36px}
+.sec ol.flow{margin-top:6px;gap:18px}
+.sec ol.flow li{padding:8px 10px}
+@media (min-width:820px){.sec ol.flow li{padding:8px 6px}}
+.wide2{grid-column:1/-1}
+.acct .sec .chip,.acct .sec .btn{width:auto}
+.acct .sec input[type=text],.acct .sec input[type=password]{margin-bottom:2px}
+
+#hist-open{flex-direction:row;align-items:center;justify-content:center;gap:2px}

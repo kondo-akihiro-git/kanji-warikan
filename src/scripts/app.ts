@@ -4,12 +4,12 @@ import { addHistory, clearHistory, loadHistory, type Saved } from '../features/c
 
 interface Cfg {
   lang: string; cur: string; defaultUnit: number; err: Record<string, string>; w: string[]; w3x: string; target: string;
-  histLine: string; histEmpty: string;
+  histLine: string; histEmpty: string; lastLine: string;
 }
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const cfg: Cfg = JSON.parse($('cfg').textContent || '{}');
 const yen = (n: number) => cfg.cur + n.toLocaleString('en-US');
-const state = { people: 10, org: 1, discount: 0, mode: 'perOrganizer' as ProfitMode };
+const state = { warnFrom: 12, people: 10, org: 1, discount: 0, mode: 'perOrganizer' as ProfitMode };
 
 const expense = $<HTMLInputElement>('expense');
 const profit = $<HTMLInputElement>('profit');
@@ -35,7 +35,7 @@ function syncPeople() {
   $<HTMLInputElement>('org').value = String(state.org);
 }
 function syncDiscount(from: 'chip' | 'input' | 'restore') {
-  const hit = [30, 50, 70, 100].includes(state.discount) ? String(state.discount) : null;
+  const hit = [0, 30, 50, 70, 100].includes(state.discount) ? String(state.discount) : null;
   press($('disc'), hit);
   if (from !== 'input') dpct.value = state.discount === 0 ? '' : String(state.discount);
 }
@@ -112,7 +112,7 @@ function show(input: CalcInput, r: CalcResult) {
   $('r-apt').textContent = cfg.target.replace('{v}', yen(r.targetProfitTotal));
   $('r-pp').textContent = yen(r.actualProfitPerOrganizer);
   $('r-ppt').textContent = cfg.target.replace('{v}', yen(r.targetProfitPerOrganizer));
-  const w = priceWarning(r);
+  const w = priceWarning(r, state.warnFrom);
   $('w-price').textContent = w.level > 0 ? (cfg.w[w.level - 1] ?? '').replace('{r}', w.ratio) : '';
   $('w-profit').textContent = profitWarning(r, input.expense) ? cfg.w3x : '';
 }
@@ -137,6 +137,8 @@ function renderHistory() {
   const list = loadHistory();
   $('hist-n').textContent = list.length ? ` (${list.length})` : '';
   lastBtn.disabled = list.length === 0;
+  const l0 = list[0];
+  $('last-sum').textContent = l0 ? cfg.lastLine.replace('{e}', yen(l0.input.expense)).replace('{p}', String(l0.input.people)).replace('{o}', String(l0.input.organizers)) : '';
   const ul = $('hist-list');
   ul.textContent = '';
   $('hist-empty').hidden = list.length > 0;
@@ -209,8 +211,9 @@ document.addEventListener('click', (e) => {
 });
 
 // ---- ログイン中のデフォルト設定を初期値に反映 ----
-interface Defaults { people: number; organizers: number; discount: number; profitMode: ProfitMode; profit: number; unit: number }
+interface Defaults { people: number; organizers: number; discount: number; profitMode: ProfitMode; profit: number; unit: number; warnFrom?: number }
 function applyDefaults(d: Defaults) {
+  state.warnFrom = d.warnFrom ?? 12;
   Object.assign(state, { people: d.people, org: d.organizers, discount: d.discount, mode: d.profitMode });
   profit.value = d.profit ? d.profit.toLocaleString('en-US') : '';
   unitSel.value = String(d.unit);
@@ -262,6 +265,7 @@ if (saveBtn) {
     .then((me: { hasSettings?: boolean; settings?: Defaults } | null) => {
       if (!me) return;
       saveBtn.hidden = false;
+      if (me.settings?.warnFrom !== undefined) state.warnFrom = me.settings.warnFrom;
       if (me.hasSettings && me.settings && !expense.value && !last) applyDefaults(me.settings);
     })
     .catch(() => undefined);

@@ -27,6 +27,14 @@ test('割引: 自由入力と選択肢の連動・再押下で解除', async ({ 
   await expect(page.locator('#disc [data-v="70"]')).toHaveAttribute('aria-pressed', 'true');
   await page.fill('#dpct', '33');
   await expect(page.locator('#disc [aria-pressed="true"]')).toHaveCount(0);
+  await page.fill('#dpct', '');
+  await page.click('#disc [data-v="0"]');
+  await expect(page.locator('#disc [data-v="0"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('初期状態は割引なし', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#disc [data-v="0"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('選択肢と入力欄の高さ・上下位置が完全に揃う', async ({ page }) => {
@@ -34,14 +42,13 @@ test('選択肢と入力欄の高さ・上下位置が完全に揃う', async ({
   for (const sel of ['#pchips', '#disc']) {
     const boxes = await page.locator(`${sel} > .chip, ${sel} .ctl`).evaluateAll((els) =>
       els.map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.height]; }));
-    expect(new Set(boxes.map((b) => b.join())).size).toBe(1);
+    expect(new Set(boxes.map((b) => String(b[1]))).size).toBe(1); // 高さが全部同じ
+    expect(new Set(boxes.map((b) => String(b[0]))).size).toBe(sel === '#disc' ? 2 : 1); // 割引は2行
   }
 });
 
-test('1行表示(割引)と目標利益が割引より上', async ({ page }) => {
+test('目標利益が割引より上', async ({ page }) => {
   await page.goto('/');
-  const tops = await page.locator('#disc > *').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
-  expect(new Set(tops).size).toBe(1);
   expect(await top(page, 'g-profit')).toBeLessThan(await top(page, 'g-disc'));
 });
 

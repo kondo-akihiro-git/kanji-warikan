@@ -18,12 +18,12 @@ const w = res ? priceWarning(res) : null;
 
 const cfg = {
   lang, cur: t.cur, defaultUnit: t.defaultUnit, err: t.err, w: t.w, w3x: t.w3x, target: t.target,
-  histLine: t.histLine, histEmpty: t.histEmpty, locale: 'en-US',
+  histLine: t.histLine, lastLine: t.lastLine, histEmpty: t.histEmpty, locale: 'en-US',
 };
-const discChips = [[30, t.d30], [50, t.d50], [70, t.d70], [100, t.d100]] as const;
+const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d100]] as const;
 ---
 <div id="calc" class={demo ? 'calc demo' : 'calc'} {...(demo ? { inert: true } : {})}>
-<div class="topbar"><button type="button" id="last-open" class="chip">{t.last}</button><button type="button" id="hist-open" class="chip">{t.history}<span id="hist-n"></span></button></div>
+<div class="topbar"><button type="button" id="last-open" class="chip"><b>{t.last}</b><small id="last-sum"></small></button><button type="button" id="hist-open" class="chip">{t.history}<span id="hist-n"></span></button></div>
 <form id="f" class="card" novalidate autocomplete="off">
   <div class="row r-top">
     <div class="pr" style="flex:1.7"><label for="expense">{t.expense}</label>
@@ -53,8 +53,8 @@ const discChips = [[30, t.d30], [50, t.d50], [70, t.d70], [100, t.d100]] as cons
   </fieldset>
   <fieldset class="grp pr" id="g-disc">
     <legend>{t.discount}</legend>
-    <div class="opts c5" id="disc">
-      {discChips.map(([v, label]) => <button type="button" class="chip" data-v={v} aria-pressed={demo && v === d.discount ? 'true' : 'false'}>{label}</button>)}
+    <div class="opts c3" id="disc">
+      {discChips.map(([v, label]) => <button type="button" class="chip" data-v={v} aria-pressed={(demo ? v === d.discount : v === 0) ? 'true' : 'false'}>{label}</button>)}
       <div class="pct"><input class="ctl" id="dpct" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder={t.dPh} aria-label={t.dAria} value={demo ? String(d.discount) : ''} /><span aria-hidden="true">%</span></div>
     </div>{demo && <i class="pin" aria-hidden="true">4</i>}
   </fieldset>

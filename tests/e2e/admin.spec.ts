@@ -39,6 +39,8 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await expect(page.locator('#admin-link')).toBeHidden();
 
   // デフォルト設定 → トップに反映
+  await page.click('[data-p=settings]');
+  await page.selectOption('#s-warn', '15');
   await page.fill('#s-people', '12');
   await page.fill('#s-org', '2');
   await page.fill('#s-disc', '30');
@@ -53,9 +55,11 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await expect(page.locator('#dpct')).toHaveValue('30');
   await expect(page.locator('#unit')).toHaveValue('500');
   await expect(page.locator('#profit')).toHaveValue('3,000');
+  expect(await page.evaluate(() => document.querySelector('#cfg') !== null)).toBe(true);
 
   // パスワード変更(現在のパスワードが違うと失敗)
   await page.goto('/account/');
+  await page.click('[data-p=account]');
   await page.fill('#pw-cur', 'bad-current-pass');
   await page.fill('#pw-new', 'second-password-2');
   await page.fill('#pw-new2', 'second-password-2');

@@ -10,7 +10,7 @@ export const ko: Dict = {
   expense: '총 비용', expensePh: '예 300,000', unit: '반올림 단위',
   people: '총 인원(간사 포함)', org: '간사 수', peopleDec: '총 인원 줄이기', peopleInc: '총 인원 늘리기', orgDec: '간사 수 줄이기', orgInc: '간사 수 늘리기',
   profit: '목표 수익', modeEach: '간사 1인당', modeTotal: '간사 전체 합계', profitPh: '금액 입력', profitAria: '목표 수익 직접 입력',
-  discount: '간사 할인', d30: '30% 할인', d50: '반값', d70: '70% 할인', d100: '무료', dPh: '퍼센트', dAria: '할인율 직접 입력(%)',
+  discount: '간사 할인', d30: '30% 할인', d50: '반값', d70: '70% 할인', d100: '무료', dPh: '퍼센트', d0: '없음', lastLine: '{e}, {p}명(간사 {o}명)', dAria: '할인율 직접 입력(%)',
   calc: '계산하기',
   guest: '일반 참가자 1인', organizer: '간사 1인',
   base: '기본 회비(비용÷인원)', collected: '총 모금액', cost: '총 비용', profitAll: '간사 전체 수익', profitEach: '간사 1인당 수익', target: '목표 {v}',

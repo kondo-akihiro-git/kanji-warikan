@@ -16,7 +16,7 @@ export interface Dict {
   expense: string; expensePh: string; unit: string;
   people: string; org: string; peopleDec: string; peopleInc: string; orgDec: string; orgInc: string;
   profit: string; modeEach: string; modeTotal: string; profitPh: string; profitAria: string;
-  discount: string; d30: string; d50: string; d70: string; d100: string; dPh: string; dAria: string;
+  discount: string; d30: string; d50: string; d70: string; d100: string; dPh: string; d0: string; lastLine: string; dAria: string;
   calc: string;
   guest: string; organizer: string;
   base: string; collected: string; cost: string; profitAll: string; profitEach: string; target: string;

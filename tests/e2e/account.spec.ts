@@ -44,6 +44,7 @@ test('登録→計算→保存→分析表示→ログアウト→ログイン�
   await expect(page.locator('#dash')).toBeVisible();
 
   page.on('dialog', (d) => d.accept());
+  await page.click('[data-p=account]');
   await page.click('.danger summary');
   await page.click('#d-delete');
   await expect(page.locator('#auth')).toBeVisible();

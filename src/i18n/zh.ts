@@ -10,7 +10,7 @@ export const zh: Dict = {
   expense: '总费用', expensePh: '例 300', unit: '取整单位',
   people: '总人数(含组织者)', org: '组织者人数', peopleDec: '减少总人数', peopleInc: '增加总人数', orgDec: '减少组织者', orgInc: '增加组织者',
   profit: '目标收益', modeEach: '每位组织者', modeTotal: '组织者合计', profitPh: '输入金额', profitAria: '自定义目标收益',
-  discount: '组织者折扣', d30: '减30%', d50: '半价', d70: '减70%', d100: '免费', dPh: '百分比', dAria: '自定义折扣百分比',
+  discount: '组织者折扣', d30: '减30%', d50: '半价', d70: '减70%', d100: '免费', dPh: '百分比', d0: '无', lastLine: '{e}，{p}人(组织者{o}人)', dAria: '自定义折扣百分比',
   calc: '计算',
   guest: '每位参加者', organizer: '每位组织者',
   base: '基准费用(总费用÷人数)', collected: '收款总额', cost: '总费用', profitAll: '组织者合计收益', profitEach: '每位组织者收益', target: '目标 {v}',

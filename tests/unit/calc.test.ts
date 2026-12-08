@@ -133,3 +133,12 @@ describe('history storage', () => {
     expect(s.m.has(HISTORY_KEY)).toBe(false);
   });
 });
+
+import { priceWarning as pw } from '../../src/features/calculator/warnings';
+describe('倍率設定', () => {
+  const r = { guestPrice: 1250, basePrice: 1000 };
+  it('標準1.2倍から', () => expect(pw(r).level).toBe(1));
+  it('1.5倍から設定なら出ない', () => expect(pw(r, 15).level).toBe(0));
+  it('1.1倍から設定', () => expect(pw({ guestPrice: 1150, basePrice: 1000 }, 11).level).toBe(1));
+  it('0は表示しない', () => expect(pw({ guestPrice: 5000, basePrice: 1000 }, 0).level).toBe(0));
+});

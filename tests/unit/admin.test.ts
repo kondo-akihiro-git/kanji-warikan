@@ -16,7 +16,12 @@ describe('admin', () => {
 
 describe('settings', () => {
   const ok = { people: 10, organizers: 1, discount: 30, profitMode: 'total', profit: 3000, unit: 500 };
-  it('正常値', () => expect(parseSettings(ok)).toEqual(ok));
+  it('正常値(倍率未指定は1.2倍)', () => expect(parseSettings(ok)).toEqual({ ...ok, warnFrom: 12 }));
+  it('倍率の指定と不正値', () => {
+    expect(parseSettings({ ...ok, warnFrom: 15 })?.warnFrom).toBe(15);
+    expect(parseSettings({ ...ok, warnFrom: 0 })?.warnFrom).toBe(0);
+    expect(parseSettings({ ...ok, warnFrom: 14 })).toBeNull();
+  });
   it('不正値は拒否', () => {
     for (const p of [{ people: 1 }, { organizers: 10 }, { organizers: 0 }, { discount: 101 }, { profitMode: 'x' }, { unit: 3 }, { profit: -1 }, { people: '10' }])
       expect(parseSettings({ ...ok, ...p })).toBeNull();

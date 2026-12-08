@@ -22,7 +22,7 @@ export function renderAnalysis(evs: Ev[], el: AnEls): void {
   const total = evs.reduce((a, e) => a + e.profit, 0);
   const col = evs.reduce((a, e) => a + e.collected, 0);
   el.stats.textContent = '';
-  el.stats.append(card('累計の利益', yen(total)), card('保存した飲み会', `${evs.length}件`), card('累計の集金額', yen(col)), card('1回あたりの平均利益', evs.length ? yen(total / evs.length) : '—'));
+  el.stats.append(card('累計の取り分', yen(total)), card('保存した飲み会', `${evs.length}件`), card('累計の集金額', yen(col)), card('1回あたりの平均取り分', evs.length ? yen(total / evs.length) : '—'));
 
   const m = new Map<string, number>();
   for (const e of evs) m.set(e.date.slice(0, 7), (m.get(e.date.slice(0, 7)) ?? 0) + e.profit);
@@ -47,7 +47,7 @@ export function renderAnalysis(evs: Ev[], el: AnEls): void {
     const avgG = evs.reduce((a, e) => a + e.guestPrice, 0) / evs.length;
     const perOrg = evs.reduce((a, e) => a + e.profit / e.organizers, 0) / evs.length;
     el.price.append(
-      h('div', 'stats', card('一般参加者の平均会費', yen(avgG)), card('基本料金に対する平均倍率', `${avgR.toFixed(2)}倍`), card('1.5倍以上だった回数', `${high}回`), card('幹事1人あたり平均利益', yen(perOrg))),
+      h('div', 'stats', card('一般参加者の平均会費', yen(avgG)), card('基本料金に対する平均倍率', `${avgR.toFixed(2)}倍`), card('1.5倍以上だった回数', `${high}回`), card('幹事1人あたり平均取り分', yen(perOrg))),
       h('p', 'note', high > evs.length / 2 ? '半数以上が基本料金の1.5倍以上です。参加者への説明や金額の見直しを検討してください。' : '会費は基本料金に対しておおむね穏当な範囲です。'),
     );
   }
