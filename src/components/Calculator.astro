@@ -1,0 +1,84 @@
+---
+import { calculate, UNITS } from '../features/calculator/calc';
+import { priceWarning } from '../features/calculator/warnings';
+import { DICTS } from '../i18n/dicts';
+import { fmt, type Lang } from '../i18n';
+
+interface Props { lang: Lang; demo?: boolean }
+const { lang, demo = false } = Astro.props;
+const t = DICTS[lang];
+const f = (n: number) => fmt(t, n);
+const num = (n: number) => n.toLocaleString('en-US');
+
+// 使い方ページ用: 実際の計算結果を埋め込む(静的)
+const d = t.demo;
+const r = demo ? calculate({ ...d, profitMode: 'total', unit: t.defaultUnit }) : null;
+const res = r && r.ok ? r : null;
+const w = res ? priceWarning(res) : null;
+
+const cfg = {
+  lang, cur: t.cur, defaultUnit: t.defaultUnit, err: t.err, w: t.w, w3x: t.w3x, target: t.target,
+  histLine: t.histLine, histEmpty: t.histEmpty, locale: 'en-US',
+};
+const discChips = [[30, t.d30], [50, t.d50], [70, t.d70], [100, t.d100]] as const;
+---
+<div id="calc" class={demo ? 'calc demo' : 'calc'} {...(demo ? { inert: true } : {})}>
+<form id="f" class="card" novalidate autocomplete="off">
+  <div class="row r-top">
+    <div class="pr" style="flex:1.7"><label for="expense">{t.expense}</label>
+      <input id="expense" type="text" inputmode="numeric" pattern="[0-9]*" placeholder={t.expensePh} value={demo ? num(d.expense) : ''} />{demo && <i class="pin" aria-hidden="true">1</i>}</div>
+    <div style="flex:1"><label for="unit">{t.unit}</label>
+      <div class="sel"><select id="unit">{UNITS.map((u) => <option value={u} selected={u === t.defaultUnit}>{f(u)}</option>)}</select></div></div>
+  </div>
+  <div class="row pr">
+    <div><span class="lbl" id="l-people">{t.people}</span>
+      <div class="stepper" role="group" aria-labelledby="l-people"><button type="button" data-step="people" data-d="-1" aria-label={t.peopleDec}>−</button><output id="people" aria-live="polite">{demo ? d.people : 10}</output><button type="button" data-step="people" data-d="1" aria-label={t.peopleInc}>＋</button></div></div>
+    <div><span class="lbl" id="l-org">{t.org}</span>
+      <div class="stepper" role="group" aria-labelledby="l-org"><button type="button" data-step="org" data-d="-1" aria-label={t.orgDec}>−</button><output id="org" aria-live="polite">{demo ? d.organizers : 1}</output><button type="button" data-step="org" data-d="1" aria-label={t.orgInc}>＋</button></div></div>
+    {demo && <i class="pin" aria-hidden="true">2</i>}
+  </div>
+  <fieldset class="grp pr" id="g-profit">
+    <legend>{t.profit}</legend>
+    <div class="sub">
+      <div class="seg" id="mode" role="group" aria-label={t.profit}>
+        <button type="button" class="chip" data-v="perOrganizer" aria-pressed={demo ? 'false' : 'true'}>{t.modeEach}</button>
+        <button type="button" class="chip" data-v="total" aria-pressed={demo ? 'true' : 'false'}>{t.modeTotal}</button>
+      </div>
+      <div class="opts c5" id="pchips">
+        {t.profitChips.map((p) => <button type="button" class="chip" data-v={p} aria-pressed={!demo && p === 0 ? 'true' : 'false'}>{num(p)}</button>)}
+        <input class="ctl" id="profit" type="text" inputmode="numeric" pattern="[0-9]*" placeholder={t.profitPh} aria-label={t.profitAria} value={demo ? num(d.profit) : ''} />
+      </div>
+    </div>{demo && <i class="pin" aria-hidden="true">3</i>}
+  </fieldset>
+  <fieldset class="grp pr" id="g-disc">
+    <legend>{t.discount}</legend>
+    <div class="opts c5" id="disc">
+      {discChips.map(([v, label]) => <button type="button" class="chip" data-v={v} aria-pressed={demo && v === d.discount ? 'true' : 'false'}>{label}</button>)}
+      <div class="pct"><input class="ctl" id="dpct" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder={t.dPh} aria-label={t.dAria} value={demo ? String(d.discount) : ''} /><span aria-hidden="true">%</span></div>
+    </div>{demo && <i class="pin" aria-hidden="true">4</i>}
+  </fieldset>
+  <p class="msg" id="err" role="alert"></p>
+  <button class="btn pr" id="go" type="submit"><span class="lbl-t" id="gotxt">{t.calc}</span><span class="spin" aria-hidden="true"></span>{demo && <i class="pin" aria-hidden="true">5</i>}</button>
+</form>
+<section class="card res pr" id="res" aria-live="polite">
+  <div class="big2">
+    <div><span class="who">{t.guest}</span><span class="n" id="r-guest">{res ? f(res.guestPrice) : '—'}</span></div>
+    <div><span class="who">{t.organizer}</span><span class="n org" id="r-org">{res ? f(res.organizerPrice) : '—'}</span></div>
+  </div>
+  <div class="warns" id="warns"><div class="wl"><span class="w" id="w-price">{w && w.level > 0 ? t.w[w.level - 1]!.replace('{r}', w.ratio) : ''}</span><span class="w" id="w-profit"></span></div><button type="button" id="hist-open" class="linkbtn">{t.history}<span id="hist-n"></span></button></div>
+  <dl class="sum">
+    <dt>{t.base}</dt><dd id="r-base">{res ? f(res.basePrice) : '—'}</dd>
+    <dt>{t.collected}</dt><dd id="r-col">{res ? f(res.collected) : '—'}</dd>
+    <dt>{t.cost}</dt><dd id="r-exp">{res ? f(d.expense) : '—'}</dd>
+    <dt>{t.profitAll}</dt><dd><span id="r-ap">{res ? f(res.actualProfit) : '—'}</span> <small id="r-apt">{res ? t.target.replace('{v}', f(res.targetProfitTotal)) : ''}</small></dd>
+    <dt>{t.profitEach}</dt><dd><span id="r-pp">{res ? f(res.actualProfitPerOrganizer) : '—'}</span> <small id="r-ppt">{res ? t.target.replace('{v}', f(res.targetProfitPerOrganizer)) : ''}</small></dd>
+  </dl>{demo && <i class="pin" aria-hidden="true">6</i>}
+</section>
+<dialog id="hist-dlg" aria-labelledby="hist-t">
+  <h2 id="hist-t">{t.histTitle}</h2>
+  <ul id="hist-list"></ul>
+  <p id="hist-empty" hidden>{t.histEmpty}</p>
+  <div class="dlg-act"><button type="button" id="hist-clear" class="linkbtn">{t.histClear}</button><button type="button" id="hist-close" class="chip">{t.close}</button></div>
+</dialog>
+<script type="application/json" id="cfg" set:html={JSON.stringify(cfg)} />
+</div>

@@ -1,27 +1,39 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean; wide?: boolean }
-const { title, description, path, jsonLd = [], noindex = false, wide = false } = Astro.props;
+import { DICTS } from '../i18n/dicts';
+import { HTML_LANG, LANGS, LANG_NAME, localePath, type Lang } from '../i18n';
+
+interface Props {
+  title: string; description: string; path: string; lang?: Lang; jsonLd?: object[];
+  noindex?: boolean; wide?: boolean; onlyJa?: boolean; fit?: boolean;
+}
+const { title, description, path, lang = 'ja', jsonLd = [], noindex = false, wide = false, onlyJa = false, fit = false } = Astro.props;
+const t = DICTS[lang];
 const site = (Astro.site ?? new URL('https://kanji-warikan.pages.dev')).toString().replace(/\/$/, '');
-const url = site + path;
+const url = site + localePath(lang, path);
+const alts = onlyJa ? [] : LANGS;
 const cf = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const ads = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const gv = ['AoEmsKFsAd-FHkbbAF0NOKjwHImCEhoqSzOSyYuX-44', 'SVH0kY5G6MOikMpagynBOEPFOHKHAMN6uJ37GvBDyRU'];
+const guideHref = localePath(lang, '/guide/');
+const calcHref = localePath(lang, '/guide/calculation/');
 ---
 <!doctype html>
-<html lang="ja">
+<html lang={HTML_LANG[lang]}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
-<meta name="google-site-verification" content="AoEmsKFsAd-FHkbbAF0NOKjwHImCEhoqSzOSyYuX-44" />
-<meta name="google-site-verification" content="SVH0kY5G6MOikMpagynBOEPFOHKHAMN6uJ37GvBDyRU" />
+{gv.map((c) => <meta name="google-site-verification" content={c} />)}
+{alts.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={site + localePath(l, path)} />)}
+{alts.length > 0 && <link rel="alternate" hreflang="x-default" href={site + localePath('ja', path)} />}
 {noindex && <meta name="robots" content="noindex" />}
 <meta name="theme-color" content="#0f766e" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="幹事ワリカン" />
+<meta property="og:site_name" content={t.brand} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={url} />
@@ -32,10 +44,19 @@ const ads = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 {ads && <meta name="google-adsense-account" content={ads} />}
 {ads && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads}`} crossorigin="anonymous"></script>}
 </head>
-<body>
-<header class="site"><div class="wrap"><a href="/">幹事ワリカン</a><a href="/guide/">使い方・解説</a></div></header>
+<body class={fit ? 'fit' : ''}>
+<header class="site"><div class="wrap">
+  <a class="brand" href={localePath(lang, '/')}>{t.brand}</a>
+  <nav><a href={guideHref}>{t.nav.guide}</a><a href={calcHref}>{t.nav.calc}</a>
+    {!onlyJa && <details class="lang"><summary aria-label="Language">{lang.toUpperCase()}</summary>
+      <div>{LANGS.map((l) => <a href={localePath(l, path)} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a>)}</div></details>}
+  </nav>
+</div></header>
 <main class={wide ? 'wrap wide' : 'wrap'}><slot /></main>
-<footer class="site"><a href="/guide/">解説</a><a href="/about/">運営者情報</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a><a href="/contact/">お問い合わせ</a>
-<p>© 幹事ワリカン</p></footer>
+<footer class="site">
+  <p class="langs">{LANGS.map((l) => <a href={localePath(l, onlyJa ? '/' : path)} hreflang={HTML_LANG[l]}>{LANG_NAME[l]}</a>)}</p>
+  <p><a href="/about/">{t.nav.about}{t.nav.jaOnly}</a><a href="/privacy/">{t.nav.privacy}{t.nav.jaOnly}</a><a href="/terms/">{t.nav.terms}{t.nav.jaOnly}</a><a href="/contact/">{t.nav.contact}{t.nav.jaOnly}</a></p>
+  {lang === 'ja' && <p><a href="/guide/tips/">{t.nav.tips}</a></p>}
+</footer>
 </body>
 </html>

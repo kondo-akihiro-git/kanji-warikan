@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from './Calculator.astro';
+import { DICTS } from '../i18n/dicts';
+import { localePath, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const g = DICTS[lang].guidePage;
+---
+<Base title={g.title} description={g.description} path="/guide/" lang={lang} wide>
+<article class="doc">
+  <h1>{g.h1}</h1>
+  <p class="sub-lead">{g.lead}</p>
+  <div class="guide-grid">
+    <div class="demo-wrap"><Calculator lang={lang} demo /></div>
+    <ol class="legend">{g.pins.map((p, i) => <li><i class="pin sm" aria-hidden="true">{i + 1}</i><span>{p}</span></li>)}</ol>
+  </div>
+  <p><a class="cta" href={localePath(lang, '/')}>{g.tryIt}</a></p>
+</article>
+</Base>

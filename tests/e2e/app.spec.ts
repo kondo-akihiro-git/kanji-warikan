@@ -1,61 +1,142 @@
 import { expect, test } from '@playwright/test';
 
-test('例: 一般3,700円・集金33,300円', async ({ page }) => {
+const top = (page: import('@playwright/test').Page, id: string) =>
+  page.evaluate((i) => document.getElementById(i)!.getBoundingClientRect().top + window.scrollY, id);
+
+test('例: 一般3,700円・集金33,300円・基本料金表示', async ({ page }) => {
   await page.goto('/');
   await page.fill('#expense', '30000');
-  await page.click('#disc [data-v="100"]');
   await page.click('#mode [data-v="total"]');
   await page.fill('#profit', '3000');
+  await page.click('#disc [data-v="100"]');
   await page.click('#go');
   await expect(page.locator('#r-guest')).toHaveText('¥3,700');
   await expect(page.locator('#r-col')).toHaveText('¥33,300');
+  await expect(page.locator('#r-base')).toHaveText('¥3,000');
+  await expect(page.locator('#r-ap')).toHaveText('¥3,300');
+  await expect(page.locator('#r-apt')).toContainText('¥3,000');
 });
 
-test('人数・幹事変更とエラー表示、レイアウト不動', async ({ page }) => {
+test('割引: 自由入力と選択肢の連動・再押下で解除', async ({ page }) => {
   await page.goto('/');
-  const top = () => page.evaluate(() => document.getElementById('go')!.getBoundingClientRect().top + window.scrollY);
-  const before = await top();
+  await page.click('#disc [data-v="50"]');
+  await expect(page.locator('#dpct')).toHaveValue('50');
+  await page.click('#disc [data-v="50"]');
+  await expect(page.locator('#dpct')).toHaveValue('');
+  await page.fill('#dpct', '70');
+  await expect(page.locator('#disc [data-v="70"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.fill('#dpct', '33');
+  await expect(page.locator('#disc [aria-pressed="true"]')).toHaveCount(0);
+});
+
+test('選択肢と入力欄の高さ・上下位置が完全に揃う', async ({ page }) => {
+  await page.goto('/');
+  for (const sel of ['#pchips', '#disc']) {
+    const boxes = await page.locator(`${sel} > .chip, ${sel} .ctl`).evaluateAll((els) =>
+      els.map((e) => { const r = e.getBoundingClientRect(); return [r.top, r.height]; }));
+    expect(new Set(boxes.map((b) => b.join())).size).toBe(1);
+  }
+});
+
+test('1行表示(割引)と目標利益が割引より上', async ({ page }) => {
+  await page.goto('/');
+  const tops = await page.locator('#disc > *').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
+  expect(await top(page, 'g-profit')).toBeLessThan(await top(page, 'g-disc'));
+});
+
+test('人数変更とエラー表示でレイアウト不動', async ({ page }) => {
+  await page.goto('/');
+  const before = await top(page, 'go');
   await page.click('[data-step="org"][data-d="1"]');
   await expect(page.locator('#org')).toHaveText('2');
-  await page.click('[data-step="people"][data-d="-1"]');
-  await page.click('[data-step="people"][data-d="-1"]');
-  await page.click('[data-step="people"][data-d="-1"]');
-  await page.click('[data-step="people"][data-d="-1"]');
-  await page.click('[data-step="people"][data-d="-1"]');
-  await page.click('[data-step="people"][data-d="-1"]');
-  await page.click('[data-step="people"][data-d="-1"]');
-  await page.click('[data-step="people"][data-d="-1"]');
+  for (let i = 0; i < 8; i++) await page.click('[data-step="people"][data-d="-1"]');
   await page.fill('#expense', '10000');
   await page.click('#go');
-  await expect(page.locator('#err')).toContainText('0人');
-  expect(await top()).toBe(before);
+  await expect(page.locator('#err')).not.toHaveText('');
+  expect(await top(page, 'go')).toBe(before);
+  expect(await top(page, 'res')).toBeGreaterThan(before);
 });
 
-test('警告と履歴の保存・復元', async ({ page }) => {
+test('丸め単位を変更できる', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#expense', '10000');
+  await page.selectOption('#unit', '1000');
+  await page.click('#go');
+  await expect(page.locator('#r-guest')).toHaveText('¥1,000');
+  await page.selectOption('#unit', '1');
+  await page.click('#go');
+  await expect(page.locator('#r-guest')).toHaveText('¥1,000');
+});
+
+test('スピナーはボタン中央に重なる', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#expense', '10000');
+  await page.click('#go');
+  const [b, s] = await Promise.all([page.locator('#go').boundingBox(), page.locator('#go .spin').boundingBox()]);
+  expect(Math.abs(b!.x + b!.width / 2 - (s!.x + s!.width / 2))).toBeLessThan(2);
+  expect(Math.abs(b!.y + b!.height / 2 - (s!.y + s!.height / 2))).toBeLessThan(2);
+});
+
+test('履歴: 複数件保存・一覧から復元・全削除', async ({ page }) => {
   await page.goto('/');
   await page.fill('#expense', '30000');
-  await page.click('#pchips [data-v="2000"]');
   await page.click('#go');
   await expect(page.locator('#r-guest')).not.toHaveText('—');
+  await page.fill('#expense', '12000');
+  await page.click('#go');
+  await expect(page.locator('#hist-n')).toHaveText(' (2)');
   await page.reload();
-  await page.click('#restore');
+  await page.click('#hist-open');
+  await expect(page.locator('.hist-item')).toHaveCount(2);
+  await page.locator('.hist-item').nth(1).click();
   await expect(page.locator('#expense')).toHaveValue('30,000');
-  await expect(page.locator('#profit')).toHaveValue('2,000');
+  await page.click('#hist-open');
+  await page.click('#hist-clear');
+  await expect(page.locator('.hist-item')).toHaveCount(0);
 });
 
 test('破損したlocalStorageでも動く', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('kanji-warikan:last:v1', '{bad'));
+  await page.addInitScript(() => localStorage.setItem('kanji-warikan:history:v2', '{bad'));
   await page.goto('/');
   await page.fill('#expense', '12000');
   await page.click('#go');
   await expect(page.locator('#r-guest')).not.toHaveText('—');
 });
 
-test('SEOと静的ページ', async ({ page, request }) => {
+test('多言語: en/ko/zh が表示され hreflang がある', async ({ page }) => {
+  for (const [p, lang, text] of [['/en/', 'en', 'Calculate'], ['/ko/', 'ko', '계산하기'], ['/zh/', 'zh-Hans', '计算']] as const) {
+    await page.goto(p);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('#gotxt')).toHaveText(text);
+    await expect(page.locator('link[hreflang="ja"]')).toHaveCount(1);
+  }
+  await page.goto('/en/');
+  await page.fill('#expense', '300');
+  await page.click('#mode [data-v="total"]');
+  await page.fill('#profit', '30');
+  await page.click('#disc [data-v="100"]');
+  await page.click('#go');
+  await expect(page.locator('#r-guest')).toHaveText('$37');
+});
+
+test('使い方・計算方法ページと静的ページ', async ({ page, request }) => {
+  await page.goto('/guide/');
+  await expect(page.locator('.pin:not(.sm)')).toHaveCount(6);
+  await expect(page.locator('#r-guest')).toHaveText('¥3,700');
+  await page.goto('/guide/calculation/');
+  await expect(page.locator('ol.flow li')).toHaveCount(4);
+  for (const p of ['/en/guide/', '/ko/guide/calculation/', '/zh/guide/', '/guide/tips/', '/privacy/', '/terms/', '/about/', '/contact/', '/sitemap.xml', '/robots.txt', '/ads.txt'])
+    expect((await request.get(p)).status(), p).toBe(200);
+  expect((await request.get('/nope/')).status()).toBe(404);
   await page.goto('/');
   await expect(page).toHaveTitle(/割り勘/);
   await expect(page.locator('link[rel=canonical]')).toHaveCount(1);
-  for (const p of ['/guide/', '/privacy/', '/terms/', '/about/', '/contact/', '/sitemap.xml', '/robots.txt'])
-    expect((await request.get(p)).status()).toBe(200);
-  expect((await request.get('/nope/')).status()).toBe(404);
+});
+
+test('モバイル: トップが縦スクロールなしで見える(目安)', async ({ page, viewport }) => {
+  test.skip((viewport?.width ?? 1000) > 500, 'モバイルのみ');
+  await page.goto('/');
+  const bottom = await page.evaluate(() => document.getElementById('res')!.getBoundingClientRect().bottom + window.scrollY);
+  expect(bottom).toBeLessThan((viewport?.height ?? 0) + 60);
 });

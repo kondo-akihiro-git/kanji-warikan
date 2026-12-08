@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { DICTS } from '../i18n/dicts';
+import { calculate } from '../features/calculator/calc';
+import { localePath, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = DICTS[lang];
+const c = t.calcPage;
+const d = t.demo;
+const r = calculate({ ...d, profitMode: 'total', unit: t.defaultUnit });
+if (!r.ok) throw new Error('demo calc failed');
+const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(2)}%`;
+const guestSum = r.guests * r.guestPrice;
+const orgSum = d.organizers * r.organizerPrice;
+const f = (n: number) => t.cur + n.toLocaleString('en-US');
+const cls = ['s-cost', 's-guest', 's-org', 's-ok'];
+---
+<Base title={c.title} description={c.description} path="/guide/calculation/" lang={lang} wide>
+<article class="doc">
+  <h1>{c.h1}</h1>
+  <p class="sub-lead">{c.lead}</p>
+  <h2>{c.stepsH}</h2>
+  <ol class="flow">{c.steps.map((s, i) => <li class={cls[i]}><b class="num">{i + 1}</b><span>{s.split('\n').map((line, j) => <span class={j === 0 ? 'l1' : 'l2'}>{line}</span>)}</span></li>)}</ol>
+  <h2>{c.exH}</h2>
+  <p>{c.exIntro}</p>
+  <div class="bars" role="img" aria-label={c.barCaption}>
+    <div class="bar"><div class="seg-cost" style="flex:1">{c.legend.cost} {f(d.expense)}</div><div class="seg-profit" style={`width:${pct(r.actualProfit, r.collected)}`}>{f(r.actualProfit)}</div></div>
+    <p class="cap">{c.barCaption} = {f(r.collected)}</p>
+    <div class="bar"><div class="seg-guest" style={`width:${pct(guestSum, r.collected)}`}>{c.legend.guest} {r.guests} × {f(r.guestPrice)}</div>{orgSum > 0 && <div class="seg-org" style={`width:${pct(orgSum, r.collected)}`}>{f(orgSum)}</div>}</div>
+    <p class="cap">{c.legend.org}: {f(r.organizerPrice)}</p>
+  </div>
+  <ul class="keys"><li class="k-cost">{c.legend.cost}</li><li class="k-profit">{c.legend.profit}</li><li class="k-guest">{c.legend.guest}</li><li class="k-org">{c.legend.org}</li></ul>
+  <ol class="ex">{c.exRows.map((x) => <li>{x}</li>)}</ol>
+  <h2>{c.noteH}</h2>
+  <ul class="notes">{c.notes.map((x) => <li>{x}</li>)}</ul>
+  <p><a class="cta" href={localePath(lang, '/')}>{t.guidePage.tryIt}</a></p>
+</article>
+</Base>

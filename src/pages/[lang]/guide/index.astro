@@ -1,0 +1,8 @@
+---
+import Guide from '../../../components/Guide.astro';
+export function getStaticPaths() {
+  return ['en', 'ko', 'zh'].map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+---
+<Guide lang={lang as 'en' | 'ko' | 'zh'} />

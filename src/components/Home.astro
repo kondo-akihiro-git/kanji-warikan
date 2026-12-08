@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from './Calculator.astro';
+import { DICTS } from '../i18n/dicts';
+import type { Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = DICTS[lang];
+const ld = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: t.brand, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: lang, offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, description: t.description }];
+---
+<Base title={t.title} description={t.description} path="/" lang={lang} jsonLd={ld} fit>
+<h1 class="lead">{t.lead}</h1>
+<Calculator lang={lang} />
+<script>import '../scripts/app.ts';</script>
+</Base>

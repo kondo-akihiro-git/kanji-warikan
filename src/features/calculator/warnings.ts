@@ -1,28 +1,27 @@
 import type { CalcResult } from './calc';
 
 export interface Warning {
+  /** 0=警告なし、1〜5=1.2/1.3/1.5/1.7/2.0倍以上 */
   level: 0 | 1 | 2 | 3 | 4 | 5;
-  text: string;
+  /** 表示用の倍率（小数1桁） */
+  ratio: string;
 }
 
-const STEPS: Array<[number, Warning['level'], string]> = [
-  [20, 5, '基本料金の{r}倍：金額を確認してください'],
-  [17, 4, '基本料金の{r}倍：かなり高めです'],
-  [15, 3, '基本料金の{r}倍：支払額が通常より高めです'],
-  [13, 2, '基本料金の{r}倍：やや高めです'],
-  [12, 1, '基本料金の{r}倍'],
+const STEPS: Array<[number, Warning['level']]> = [
+  [20, 5],
+  [17, 4],
+  [15, 3],
+  [13, 2],
+  [12, 1],
 ];
 
 /** 一般参加者の支払額が基本料金の何倍か（整数×10で比較して浮動小数誤差を避ける） */
 export function priceWarning(r: Pick<CalcResult, 'guestPrice' | 'basePrice'>): Warning {
   const x10 = r.guestPrice * 10;
-  for (const [t, level, text] of STEPS) {
-    if (x10 >= t * r.basePrice) {
-      const shown = (Math.round(x10 / r.basePrice) / 10).toFixed(1);
-      return { level, text: text.replace('{r}', shown) };
-    }
+  for (const [t, level] of STEPS) {
+    if (x10 >= t * r.basePrice) return { level, ratio: (Math.round(x10 / r.basePrice) / 10).toFixed(1) };
   }
-  return { level: 0, text: '' };
+  return { level: 0, ratio: '' };
 }
 
 /** 実際の利益が実費の3倍以上か */

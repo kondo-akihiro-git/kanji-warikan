@@ -1,30 +1,43 @@
-import { calculate, LIMITS, type CalcInput, type ProfitMode } from '../features/calculator/calc';
+import { calculate, LIMITS, type CalcInput, type CalcResult, type ErrItem, type ProfitMode } from '../features/calculator/calc';
 import { priceWarning, profitWarning } from '../features/calculator/warnings';
-import { load, save } from '../features/calculator/storage';
+import { addHistory, clearHistory, loadHistory, type Saved } from '../features/calculator/storage';
 
+interface Cfg {
+  cur: string; defaultUnit: number; err: Record<string, string>; w: string[]; w3x: string; target: string;
+  histLine: string; histEmpty: string;
+}
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const yen = (n: number) => '¥' + n.toLocaleString('ja-JP');
+const cfg: Cfg = JSON.parse($('cfg').textContent || '{}');
+const yen = (n: number) => cfg.cur + n.toLocaleString('en-US');
 const state = { people: 10, org: 1, discount: 0, mode: 'perOrganizer' as ProfitMode };
 
 const expense = $<HTMLInputElement>('expense');
 const profit = $<HTMLInputElement>('profit');
+const dpct = $<HTMLInputElement>('dpct');
+const unitSel = $<HTMLSelectElement>('unit');
 const err = $('err');
 const go = $<HTMLButtonElement>('go');
 
-const digits = (s: string) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/[^0-9]/g, '').slice(0, 10);
+const digits = (s: string, max = 10) =>
+  s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/[^0-9]/g, '').slice(0, max);
 const num = (s: string) => (s === '' ? 0 : Number(s));
 const fmtInput = (el: HTMLInputElement) => {
   el.value = digits(el.value);
-  if (el.value) el.value = Number(el.value).toLocaleString('ja-JP');
+  if (el.value) el.value = Number(el.value).toLocaleString('en-US');
 };
 const raw = (el: HTMLInputElement) => digits(el.value);
 
-function press(group: HTMLElement, v: string) {
+function press(group: HTMLElement, v: string | null) {
   group.querySelectorAll<HTMLElement>('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
 }
 function syncPeople() {
   $('people').textContent = String(state.people);
   $('org').textContent = String(state.org);
+}
+function syncDiscount(from: 'chip' | 'input' | 'restore') {
+  const hit = [30, 50, 70, 100].includes(state.discount) ? String(state.discount) : null;
+  press($('disc'), hit);
+  if (from !== 'input') dpct.value = state.discount === 0 ? '' : String(state.discount);
 }
 
 document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
@@ -38,8 +51,15 @@ document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
 $('disc').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('.chip');
   if (!b) return;
-  state.discount = Number(b.dataset.v);
-  press($('disc'), b.dataset.v!);
+  const v = Number(b.dataset.v);
+  state.discount = state.discount === v ? 0 : v; // 選択中をもう一度押すと解除
+  syncDiscount('chip');
+});
+dpct.addEventListener('input', () => {
+  dpct.value = digits(dpct.value, 3);
+  state.discount = Math.min(100, num(dpct.value));
+  if (num(dpct.value) > 100) dpct.value = '100';
+  syncDiscount('input');
 });
 $('mode').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('.chip');
@@ -48,18 +68,18 @@ $('mode').addEventListener('click', (e) => {
   press($('mode'), b.dataset.v!);
 });
 $('pchips').addEventListener('click', (e) => {
-  const b = (e.target as HTMLElement).closest<HTMLElement>('.chip');
+  const b = (e.target as HTMLElement).closest<HTMLElement>('button.chip');
   if (!b) return;
-  profit.value = Number(b.dataset.v).toLocaleString('ja-JP');
+  profit.value = Number(b.dataset.v).toLocaleString('en-US');
   press($('pchips'), b.dataset.v!);
 });
 profit.addEventListener('input', () => {
   fmtInput(profit);
-  press($('pchips'), String(num(raw(profit))));
+  press($('pchips'), profit.value === '' ? '0' : String(num(raw(profit))));
 });
 expense.addEventListener('input', () => fmtInput(expense));
 
-function read(): CalcInput {
+function read(): CalcInput & { unit: number } {
   return {
     expense: num(raw(expense)),
     people: state.people,
@@ -67,45 +87,85 @@ function read(): CalcInput {
     discount: state.discount,
     profitMode: state.mode,
     profit: num(raw(profit)),
+    unit: Number(unitSel.value),
   };
 }
 
-function show(input: CalcInput, r: { guestPrice: number; organizerPrice: number; collected: number; actualProfit: number; targetProfitTotal: number; targetProfitPerOrganizer: number; actualProfitPerOrganizer: number; basePrice: number }) {
+const msg = (e: ErrItem | undefined) =>
+  e ? (cfg.err[e.code] ?? cfg.err.calc ?? '').replace('{n}', e.n === undefined ? '' : e.n.toLocaleString('en-US')) : '';
+
+function show(input: CalcInput, r: CalcResult) {
   $('r-guest').textContent = yen(r.guestPrice);
   $('r-org').textContent = yen(r.organizerPrice);
+  $('r-base').textContent = yen(r.basePrice);
   $('r-col').textContent = yen(r.collected);
   $('r-exp').textContent = yen(input.expense);
-  $('r-pt').textContent = yen(r.targetProfitTotal);
-  $('r-pp').textContent = yen(r.targetProfitPerOrganizer);
-  $('r-ap').textContent = `${yen(r.actualProfit)}／${yen(r.actualProfitPerOrganizer)}`;
+  $('r-ap').textContent = yen(r.actualProfit);
+  $('r-apt').textContent = cfg.target.replace('{v}', yen(r.targetProfitTotal));
+  $('r-pp').textContent = yen(r.actualProfitPerOrganizer);
+  $('r-ppt').textContent = cfg.target.replace('{v}', yen(r.targetProfitPerOrganizer));
   const w = priceWarning(r);
-  $('w-price').textContent = w.text;
-  $('w-profit').textContent = profitWarning(r, input.expense) ? '利益が実費の3倍以上です。入力を確認してください' : '';
+  $('w-price').textContent = w.level > 0 ? (cfg.w[w.level - 1] ?? '').replace('{r}', w.ratio) : '';
+  $('w-profit').textContent = profitWarning(r, input.expense) ? cfg.w3x : '';
 }
 
-function renderHistory() {
-  const h = $('hist');
-  const s = load();
-  h.textContent = '';
-  if (!s) return;
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.id = 'restore';
-  b.textContent = `前回の入力を呼び出す（実費${yen(s.input.expense)}・${s.input.people}人）`;
-  b.addEventListener('click', () => {
-    expense.value = String(s.input.expense);
-    fmtInput(expense);
-    profit.value = String(s.input.profit);
-    fmtInput(profit);
-    Object.assign(state, { people: s.input.people, org: s.input.organizers, discount: s.input.discount, mode: s.input.profitMode });
-    syncPeople();
-    press($('disc'), String(state.discount));
-    press($('mode'), state.mode);
-    press($('pchips'), String(s.input.profit));
-    err.textContent = '';
-  });
-  h.append(b);
+function restore(s: Saved) {
+  const i = s.input;
+  expense.value = String(i.expense);
+  fmtInput(expense);
+  profit.value = String(i.profit);
+  fmtInput(profit);
+  Object.assign(state, { people: i.people, org: i.organizers, discount: i.discount, mode: i.profitMode });
+  unitSel.value = String(i.unit);
+  syncPeople();
+  syncDiscount('restore');
+  press($('mode'), state.mode);
+  press($('pchips'), String(i.profit));
+  err.textContent = '';
 }
+
+const dlg = $<HTMLDialogElement>('hist-dlg');
+function renderHistory() {
+  const list = loadHistory();
+  $('hist-n').textContent = list.length ? ` (${list.length})` : '';
+  const ul = $('hist-list');
+  ul.textContent = '';
+  $('hist-empty').hidden = list.length > 0;
+  for (const s of list) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hist-item';
+    const d = new Date(s.at);
+    const date = isNaN(d.getTime()) ? '' : d.toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'short', timeStyle: 'short' });
+    const line = cfg.histLine
+      .replace('{e}', yen(s.input.expense))
+      .replace('{p}', String(s.input.people))
+      .replace('{o}', String(s.input.organizers))
+      .replace('{g}', yen(s.guestPrice));
+    const small = document.createElement('small');
+    small.textContent = date;
+    b.append(small, document.createElement('br'), document.createTextNode(line));
+    b.addEventListener('click', () => {
+      restore(s);
+      dlg.close();
+    });
+    li.append(b);
+    ul.append(li);
+  }
+}
+$('hist-open').addEventListener('click', () => {
+  renderHistory();
+  dlg.showModal();
+});
+$('hist-close').addEventListener('click', () => dlg.close());
+$('hist-clear').addEventListener('click', () => {
+  clearHistory();
+  renderHistory();
+});
+dlg.addEventListener('click', (e) => {
+  if (e.target === dlg) dlg.close();
+});
 
 $('f').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -113,22 +173,21 @@ $('f').addEventListener('submit', (e) => {
   const input = read();
   go.disabled = true;
   go.setAttribute('aria-busy', 'true');
-  $('gotxt').textContent = '計算中…';
   setTimeout(() => {
     const r = calculate(input);
     if (r.ok) {
       err.textContent = '';
       show(input, r);
-      save({ input, guestPrice: r.guestPrice, organizerPrice: r.organizerPrice, collected: r.collected, at: new Date().toISOString() });
+      addHistory({ input, guestPrice: r.guestPrice, organizerPrice: r.organizerPrice, collected: r.collected, at: new Date().toISOString() });
       renderHistory();
     } else {
-      err.textContent = r.errors[0] ?? '';
+      err.textContent = msg(r.errors[0]);
     }
     go.disabled = false;
     go.removeAttribute('aria-busy');
-    $('gotxt').textContent = '計算する';
   }, 350);
 });
 
+unitSel.value = String(cfg.defaultUnit);
 syncPeople();
 renderHistory();
