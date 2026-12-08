@@ -314,3 +314,5 @@ b,strong,h1,h2,h3{font-weight:600}
 .column .src h2,.column .more h2{font-size:.95rem;margin:0 0 4px}
 .column .src li,.column .more li{margin:3px 0;overflow-wrap:anywhere}
 .column .src p{color:var(--sub);margin:6px 0 0}
+.crumb{font-size:.78rem;color:var(--sub);margin:4px 0}
+.col-links{margin-top:10px}

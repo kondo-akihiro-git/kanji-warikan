@@ -11,12 +11,155 @@ export interface Article {
   faq: { q: string; a: string }[]; sources: Src[];
 }
 
+export const RELATED: Record<string, { slug: string; why: string }[]> = {
+ "keisha-warikan": [
+  {
+   "slug": "joshi-futan",
+   "why": "上司や先輩の負担を倍率で決めたいとき"
+  },
+  {
+   "slug": "kanji-shukin-tips",
+   "why": "端数や余りの扱いをくわしく知りたいとき"
+  },
+  {
+   "slug": "warikan-rekishi",
+   "why": "「割り勘」という言葉のなりたち"
+  }
+ ],
+ "bonenkai-kaihi": [
+  {
+   "slug": "bonenkai-zeikin",
+   "why": "会社のお金で開くときの税金の話"
+  },
+  {
+   "slug": "otoshi-seki-ryo",
+   "why": "お通し・席料・サービス料の確認"
+  },
+  {
+   "slug": "nomanai-hito",
+   "why": "お酒を飲まない人がいるとき"
+  }
+ ],
+ "kanji-shukin-tips": [
+  {
+   "slug": "keisha-warikan",
+   "why": "幹事の割引を計算したいとき"
+  },
+  {
+   "slug": "nomanai-hito",
+   "why": "飲まない人の払い方"
+  },
+  {
+   "slug": "otoshi-seki-ryo",
+   "why": "会計で驚かないために"
+  }
+ ],
+ "joshi-futan": [
+  {
+   "slug": "keisha-warikan",
+   "why": "傾斜割り勘の基本"
+  },
+  {
+   "slug": "sekai-warikan",
+   "why": "世界の「誰が払うか」"
+  },
+  {
+   "slug": "nomanai-hito",
+   "why": "飲む人と飲まない人の差"
+  }
+ ],
+ "bonenkai-zeikin": [
+  {
+   "slug": "bonenkai-kaihi",
+   "why": "忘年会の進め方"
+  },
+  {
+   "slug": "otoshi-seki-ryo",
+   "why": "お店に確認すること"
+  },
+  {
+   "slug": "kanji-shukin-tips",
+   "why": "集金のコツ"
+  }
+ ],
+ "otoshi-seki-ryo": [
+  {
+   "slug": "bonenkai-kaihi",
+   "why": "予約から集金までの流れ"
+  },
+  {
+   "slug": "bonenkai-zeikin",
+   "why": "会社の飲み会の税金"
+  },
+  {
+   "slug": "kanji-shukin-tips",
+   "why": "集金のコツ"
+  }
+ ],
+ "sekai-warikan": [
+  {
+   "slug": "going-dutch",
+   "why": "英語の割り勘「Going Dutch」"
+  },
+  {
+   "slug": "warikan-rekishi",
+   "why": "日本の割り勘の歴史"
+  },
+  {
+   "slug": "joshi-futan",
+   "why": "日本の上司の負担"
+  }
+ ],
+ "going-dutch": [
+  {
+   "slug": "sekai-warikan",
+   "why": "国ごとの払い方"
+  },
+  {
+   "slug": "warikan-rekishi",
+   "why": "日本語の「割り勘」の歴史"
+  },
+  {
+   "slug": "keisha-warikan",
+   "why": "傾斜割り勘"
+  }
+ ],
+ "warikan-rekishi": [
+  {
+   "slug": "going-dutch",
+   "why": "英語の割り勘"
+  },
+  {
+   "slug": "sekai-warikan",
+   "why": "世界の払い方"
+  },
+  {
+   "slug": "keisha-warikan",
+   "why": "いまの傾斜割り勘"
+  }
+ ],
+ "nomanai-hito": [
+  {
+   "slug": "keisha-warikan",
+   "why": "計算のしかた"
+  },
+  {
+   "slug": "kanji-shukin-tips",
+   "why": "集金のコツ"
+  },
+  {
+   "slug": "bonenkai-kaihi",
+   "why": "忘年会の進め方"
+  }
+ ]
+};
+
 export const UPDATED = '2026-12-08';
 
 export const ARTICLES: Article[] = [
   {
     slug: 'keisha-warikan',
-    title: '傾斜割り勘のやり方｜幹事の割引と端数の計算',
+    title: '傾斜割り勘のやり方と計算方法｜幹事の割引・端数の例つき',
     description: '傾斜割り勘の考え方と計算の手順を、具体的な金額の例で説明します。幹事の割引で生まれる余りの扱い、「割り勘」という言葉の古さも解説。',
     lead: '傾斜割り勘は、人によって払う金額を変える割り勘です。幹事の分だけ少なくする形が、いちばんよく使われます。',
     figure: FIGURES.keisha,
@@ -50,7 +193,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'bonenkai-kaihi',
-    title: '忘年会・新年会の飲み会代の決め方と幹事の進め方',
+    title: '忘年会・新年会の飲み会代の決め方｜幹事の集金と案内の書き方',
     description: '忘年会・新年会の飲み会代の決め方、集金のタイミング、案内の書き方を具体例で解説。忘年会は室町時代の記録までさかのぼれる、という豆知識つき。',
     lead: '忘年会や新年会は、人数が多く、金額でもめやすい行事です。先に決めておくと、当日がスムーズです。',
     figure: FIGURES.bonenkai,
@@ -84,7 +227,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'kanji-shukin-tips',
-    title: '幹事の集金を楽にする5つのコツ｜端数とキャッシュレスの実態',
+    title: '幹事の集金を楽にするコツ5つ｜端数とキャッシュレス割り勘',
     description: '幹事の集金で困りやすい端数・お釣り・立て替えを減らすコツを5つに整理。端数処理の4方式と、キャッシュレス割り勘の調査結果も紹介します。',
     lead: '集金は、幹事がいちばん気をつかう仕事です。少し工夫するだけで、負担を軽くできます。',
     figure: FIGURES.shukin,
@@ -118,7 +261,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'joshi-futan',
-    title: '会社の飲み会で上司の負担を多くする割合の決め方',
+    title: '飲み会で上司の負担を多くする割合｜倍率での決め方と計算例',
     description: '会社の飲み会で上司や先輩の負担を多くするときの割合を、倍率で考える方法を具体例で説明。払い方の調査結果も紹介します。',
     lead: '会社の飲み会では、上司や先輩が多めに払う習慣があります。割合に決まりはないので、考え方の例を紹介します。',
     figure: FIGURES.joshi,
@@ -149,7 +292,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'bonenkai-zeikin',
-    title: '忘年会と税金｜会社の飲み会代は経費になる?1人10,000円の基準',
+    title: '忘年会は経費になる?｜福利厚生費と交際費・1人10,000円の基準',
     description: '会社のお金で忘年会を開くとき、福利厚生費と交際費のちがい、1人10,000円の基準(2024年4月から)を、国税庁の資料をもとに説明します。',
     lead: '会社のお金で忘年会を開くと、税金の扱いが気になります。ここでは、基本の考え方だけを紹介します。',
     figure: FIGURES.zeikin,
@@ -182,7 +325,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'otoshi-seki-ryo',
-    title: 'お通し・席料・サービス料は払わないといけない?居酒屋の会計の基本',
+    title: 'お通し・席料・サービス料は払う義務がある?｜居酒屋の会計の基本',
     description: '居酒屋の「お通し」「席料」「サービス料」を払う義務はあるのか。弁護士やFPの解説をもとに、断れるケースと、会計前にできることを整理しました。',
     lead: '会計のときに「お通し代」「席料」「サービス料」が出てきて、驚いたことはありませんか。幹事なら、先に知っておきたい話です。',
     figure: FIGURES.otoshi,
@@ -215,7 +358,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'sekai-warikan',
-    title: '世界の割り勘文化｜韓国・中国・ドイツ・アメリカの会計のちがい',
+    title: '世界の割り勘文化｜韓国・中国・ドイツ・アメリカの払い方',
     description: '韓国は目上が払う、中国はホストが払う、ドイツはチップ任意で切り上げ、アメリカはチップが別加算。各国の「払い方」の文化を、出典つきで紹介します。',
     lead: '日本では割り勘がふつうでも、世界では「払い方」の考え方がだいぶ違います。出張や留学、外国の友人との食事の前に、知っておきたい話です。',
     figure: FIGURES.world,
@@ -281,7 +424,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'warikan-rekishi',
-    title: '割り勘の歴史｜「各出」から「割勘」まで言葉の変化',
+    title: '割り勘の歴史と語源｜「各出」から「割勘」まで',
     description: '割り勘は、いつからある言葉?室町時代末期の「各出」、江戸時代の「割前」、昭和初期の「割勘」まで、辞書の初出年をもとにたどります。',
     lead: '何気なく使っている「割り勘」。実は、江戸時代から続く言葉の変化の先にあります。',
     figure: FIGURES.history,
@@ -309,7 +452,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'nomanai-hito',
-    title: 'お酒を飲まない人の払い方｜同額・安く・別会計、どれがいい?',
+    title: 'お酒を飲まない人の飲み会代｜同額・安く・別会計どれがいい?',
     description: '飲み会でお酒を飲まない人の払い方の3つのやり方と、それぞれの長所・短所を整理。調査では、3割以上が飲み会の支払いに不満を感じています。',
     lead: '飲み会で、お酒を飲む人と飲まない人が同じ金額を払うのは、公平でしょうか。幹事が悩みやすい話題です。',
     figure: FIGURES.nomanai,

@@ -1,15 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { ARTICLES, UPDATED } from '../../features/column/articles';
+import { ARTICLES, RELATED, UPDATED } from '../../features/column/articles';
 export function getStaticPaths() {
   return ARTICLES.map((a) => ({ params: { slug: a.slug }, props: { a } }));
 }
 const { a } = Astro.props;
-const others = ARTICLES.filter((x) => x.slug !== a.slug).slice(0, 4);
+const rel = (RELATED[a.slug] ?? []).map((r) => ({ ...r, a: ARTICLES.find((x) => x.slug === r.slug)! }));
+const base = 'https://kanji-warikan.pages.dev';
 const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [['幹事ワリカン', '/'], ['解説記事', '/column/'], [a.title.split('｜')[0], `/column/${a.slug}/`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: base + p })),
   },
   {
     '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description,
@@ -20,6 +25,7 @@ const jsonLd = [
 ---
 <Base title={`${a.title}｜幹事ワリカン`} description={a.description} path={`/column/${a.slug}/`} wide onlyJa jsonLd={jsonLd}>
 <article class="doc column">
+<nav class="crumb" aria-label="パンくず"><a href="/">幹事ワリカン</a> › <a href="/column/">解説記事</a></nav>
 <h1>{a.title}</h1>
 <p class="sub-lead">{a.lead}</p>
 <figure class="fig"><div role="img" aria-label={a.figure.alt} set:html={a.figure.svg} /><figcaption>{a.figure.caption}</figcaption></figure>
@@ -30,7 +36,7 @@ const jsonLd = [
 </div>
 <section class="src"><h2>出典・参考</h2><ul>{a.sources.map((s) => <li><a href={s.u} rel="noopener nofollow" target="_blank">{s.t}</a></li>)}</ul>
 <p>調べた日: {UPDATED}。数字や制度は変わることがあります。税金や法律のことは、専門家や公式の資料でも確認してください。図はこのサイトで作ったものです。</p></section>
-<nav class="more" aria-label="ほかの記事"><h2>ほかの記事</h2><ul>{others.map((o) => <li><a href={`/column/${o.slug}/`}>{o.title.split('｜')[0]}</a></li>)}</ul></nav>
+<nav class="more" aria-label="あわせて読みたい"><h2>あわせて読みたい</h2><ul>{rel.map((r) => <li><a href={`/column/${r.slug}/`}>{r.a.title.split('｜')[0]}</a>(<span>{r.why}</span>)</li>)}</ul></nav>
 <p class="links"><a class="cta" href="/">計算ツールを使う</a> <a href="/column/">記事の一覧</a> <a href="/guide/tips/">飲み会代の決め方</a></p>
 </article>
 </Base>

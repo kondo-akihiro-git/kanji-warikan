@@ -1,4 +1,5 @@
 ---
+import ColumnLinks from './ColumnLinks.astro';
 import Base from '../layouts/Base.astro';
 import Calculator from './Calculator.astro';
 import { DICTS } from '../i18n/dicts';
@@ -15,6 +16,7 @@ const g = DICTS[lang].guidePage;
   </div>
   <noscript><ol class="legend">{g.pins.map((p) => <li><span>{p}</span></li>)}</ol></noscript>
   <p><a class="cta" href={localePath(lang, '/')}>{g.tryIt}</a></p>
+  {lang === 'ja' && <ColumnLinks />}
 </article>
 <script>import '../scripts/guide.ts';</script>
 </Base>

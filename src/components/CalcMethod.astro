@@ -1,4 +1,5 @@
 ---
+import ColumnLinks from './ColumnLinks.astro';
 import Base from '../layouts/Base.astro';
 import { DICTS } from '../i18n/dicts';
 import { calculate } from '../features/calculator/calc';
@@ -35,5 +36,6 @@ const f = (n: number) => t.cur + n.toLocaleString('en-US');
   <section class="sec"><h2>{c.noteH}</h2><ul class="notes">{c.notes.map((x, i) => <li>{i === 0 ? <b>{x}</b> : x}</li>)}</ul></section>
   </div>
   <p><a class="cta" href={localePath(lang, '/')}>{t.guidePage.tryIt}</a></p>
+  {lang === 'ja' && <ColumnLinks />}
 </article>
 </Base>
