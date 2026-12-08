@@ -37,4 +37,4 @@
 - 将来、独自ドメインを取ったら Cloudflare のメール送信へ移すのがよい(送信元を noreply@独自ドメイン にでき、届きやすくなる)。送信処理は functions/_lib/mail.ts の1か所。
 
 ## CSP と AdSense(2026-12-08・オーナー承認済み)
-- AdSense の不正クリック対策(ep1.adtrafficquality.google)が CSP で止まっていたため、*.adtrafficquality.google と *.googlesyndication.com を script・connect・frame に追加(必要最小限)。
+- AdSense の不正クリック対策(ep1.adtrafficquality.google)が CSP で止まっていたため、*.adtrafficquality.google と *.googlesyndication.com を script・connect・frame に追加し、AdSense が使う https://www.google.com の枠(frame)も許可(必要最小限)。
