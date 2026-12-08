@@ -23,6 +23,9 @@ import Base from '../../layouts/Base.astro';
     </nav>
     <div id="tab-overview">
       <div class="stats" id="ov-stats"></div>
+      <h2>メール(登録完了・パスワード再設定)</h2>
+      <p class="note" id="mail-st">確認中…</p>
+      <p><button type="button" id="mail-test" class="chip" hidden>自分にテストメールを送る</button> <span id="mail-msg" role="status" class="note"></span></p>
       <h2>直近30日の推移(日別)</h2><div id="ov-daily" class="an"></div>
       <h2>広告・アフィリエイトのクリック</h2><div id="ov-clicks" class="an"></div>
       <p class="note">※ Google AdSense の広告そのもののクリック・収益は、規約上サイト側では計測できません。<a href="https://www.google.com/adsense/" rel="noopener" target="_blank">AdSenseの管理画面</a>で確認してください。ここに出るのは、サイト内リンクに <code>data-ad="名前"</code> を付けたアフィリエイト等のクリックです。</p>

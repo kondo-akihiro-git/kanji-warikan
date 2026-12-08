@@ -130,6 +130,25 @@ async function loadAccess() {
   table($('ac-recent'), ['日時', 'API', '状態', '時間', '国'], a.recent.map((x) => [fmtDate(x.at), `${x.method} ${x.path}`, String(x.status), `${x.ms}ms`, x.country ?? '不明']));
 }
 
+// ---- メールの設定状態とテスト送信 ----
+async function loadMail() {
+  const r = await api<{ enabled: boolean; provider: string; hasKey: boolean; from: string }>('GET', '/api/admin/mail-test');
+  if (!r.ok) return;
+  const m = r.body;
+  $('mail-st').textContent = m.enabled
+    ? `送信できます(送信元: ${m.from}${m.provider === 'console' ? '・開発用' : ''})。届くか確かめるには、下のボタンを押してください。`
+    : m.hasKey ? `送信元のメールアドレスが未設定です(MAIL_FROM)。` : '未設定です。Cloudflare に BREVO_API_KEY を登録すると、登録完了メールとパスワード再設定が使えるようになります(docs/MANUAL_ACTIONS.md)。';
+  $('mail-test').hidden = !m.enabled;
+}
+$('mail-test').addEventListener('click', async () => {
+  const b = $<HTMLButtonElement>('mail-test');
+  b.disabled = true;
+  const r = await api('POST', '/api/admin/mail-test', {});
+  b.disabled = false;
+  $('mail-msg').textContent = r.ok ? '送信しました。受信箱(届かなければ迷惑メール)を確認してください。'
+    : r.status === 429 ? '回数が多すぎます。1時間ほど待ってください。' : '送信できませんでした。「ログ」タブの「メール失敗」で理由を確認してください。';
+});
+
 // ---- タブ ----
 document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) =>
   b.addEventListener('click', () => {
@@ -151,6 +170,7 @@ async function start() {
   if (ok) {
     $('ad-who').textContent = me.body.email;
     await loadOverview();
+    void loadMail();
   }
 }
 $('ad-form').addEventListener('submit', async (e) => {

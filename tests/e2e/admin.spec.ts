@@ -132,6 +132,13 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await page.click('#ad-form button[type=submit]');
   await expect(page.locator('#ad-main')).toBeVisible();
   await expect(page.locator('#ov-stats')).toContainText('登録者数');
+  // メールの状態とテスト送信(開発用の console 送信)
+  await expect(page.locator('#mail-st')).toContainText('送信できます');
+  await page.click('#mail-test');
+  await expect(page.locator('#mail-msg')).toContainText('送信しました');
+  await page.click('[data-tab="access"]');
+  await expect(page.locator('#ac-stats')).toContainText('アクセス(24時間)');
+  await expect(page.locator('#ac-recent')).toContainText('/api/admin/mail-test');
   await page.click('[data-tab="users"]');
   await expect(page.locator('#users-table')).toContainText(user);
   await page.locator('#users-table tr', { hasText: user }).getByText('詳細').click();
