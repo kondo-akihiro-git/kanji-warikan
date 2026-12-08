@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { getArticles, UI, shortTitle } from '../features/column';
+import { localePath, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const u = UI[lang];
+---
+<Base title={`${u.idxTitle}｜${u.brand}`} description={u.idxDesc} path="/column/" lang={lang} wide>
+<article class="doc column">
+<h1>{u.idxTitle}</h1>
+<p class="sub-lead">{u.idxLead}</p>
+<div class="cards">
+{getArticles(lang).map((a) => <section class="sec"><h2>{shortTitle(a.title)}</h2><p>{a.description}</p><p><a href={localePath(lang, `/column/${a.slug}/`)}>{u.read}</a></p></section>)}
+</div>
+<p class="links"><a class="cta" href={localePath(lang, '/')}>{u.use}</a> <a href={localePath(lang, '/faq/')}>{u.faq}</a></p>
+</article>
+</Base>

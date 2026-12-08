@@ -269,3 +269,19 @@ test('解説記事: 一覧から記事を開け、FAQの構造化データとサ
   const sm = await (await request.get('/sitemap.xml')).text();
   expect(sm).toContain('/column/keisha-warikan/');
 });
+
+test('解説記事・FAQ: 英韓中でも記事と構造化データがあり、hreflangとサイトマップに載る', async ({ page, request }) => {
+  const sm = await (await request.get('/sitemap.xml')).text();
+  for (const [p, h1] of [['/en', 'Tiered'], ['/ko', '차등'], ['/zh', '差额']] as const) {
+    await page.goto(`${p}/column/keisha-warikan/`);
+    await expect(page.locator('h1')).toContainText(h1);
+    expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain('FAQPage');
+    await expect(page.locator('link[rel="alternate"][hreflang="ja"]')).toHaveAttribute('href', /\/column\/keisha-warikan\/$/);
+    expect(sm).toContain(`${p}/column/keisha-warikan/`);
+    await page.goto(`${p}/faq/`);
+    expect(await page.locator('script[type="application/ld+json"]').first().textContent()).toContain('FAQPage');
+  }
+  await page.goto('/faq/');
+  await expect(page.locator('h1')).toContainText('よくある質問');
+  expect(sm).toContain('/faq/');
+});

@@ -16,7 +16,7 @@ const g = DICTS[lang].guidePage;
   </div>
   <noscript><ol class="legend">{g.pins.map((p) => <li><span>{p}</span></li>)}</ol></noscript>
   <p><a class="cta" href={localePath(lang, '/')}>{g.tryIt}</a></p>
-  {lang === 'ja' && <ColumnLinks />}
+  <ColumnLinks lang={lang} />
 </article>
 <script>import '../scripts/guide.ts';</script>
 </Base>

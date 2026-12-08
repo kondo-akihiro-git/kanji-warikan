@@ -1,3 +1,13 @@
 ---
+import { UI } from '../features/column';
+import { localePath, type Lang } from '../i18n';
+const { lang = 'ja' } = Astro.props as { lang?: Lang };
+const u = UI[lang];
+const L: Record<Lang, [string, string][]> = {
+  ja: [['keisha-warikan', '傾斜割り勘のやり方'], ['bonenkai-kaihi', '忘年会の飲み会代'], ['kanji-shukin-tips', '集金のコツ']],
+  en: [['keisha-warikan', 'Tiered bill splitting'], ['bonenkai-kaihi', 'Year-end party fees'], ['kanji-shukin-tips', 'Collecting money']],
+  ko: [['keisha-warikan', '차등 더치페이 하는 법'], ['bonenkai-kaihi', '송년회 회비'], ['kanji-shukin-tips', '회비 걷기 요령']],
+  zh: [['keisha-warikan', '差额AA制怎么算'], ['bonenkai-kaihi', '年会会费'], ['kanji-shukin-tips', '收钱技巧']],
+};
 ---
-<p class="links col-links"><span>解説記事:</span> <a href="/column/keisha-warikan/">傾斜割り勘のやり方</a> <a href="/column/bonenkai-kaihi/">忘年会の飲み会代</a> <a href="/column/kanji-shukin-tips/">集金のコツ</a> <a href="/column/">記事の一覧</a></p>
+<p class="links col-links"><span>{u.crumbCol}:</span> {L[lang].map(([s, t]) => <a href={localePath(lang, `/column/${s}/`)}>{t}</a>)} <a href={localePath(lang, '/column/')}>{u.all}</a> <a href={localePath(lang, '/faq/')}>{u.faq}</a></p>

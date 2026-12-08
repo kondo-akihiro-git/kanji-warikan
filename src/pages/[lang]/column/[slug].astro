@@ -1,0 +1,9 @@
+---
+import ColumnArticle from '../../../components/ColumnArticle.astro';
+import { SLUGS } from '../../../features/column';
+export function getStaticPaths() {
+  return ['en', 'ko', 'zh'].flatMap((lang) => SLUGS.map((slug) => ({ params: { lang, slug } })));
+}
+const { lang, slug } = Astro.params;
+---
+<ColumnArticle lang={lang as 'en' | 'ko' | 'zh'} slug={slug as string} />

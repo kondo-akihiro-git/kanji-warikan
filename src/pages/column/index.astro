@@ -1,14 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { ARTICLES } from '../../features/column/articles';
+import ColumnIndex from '../../components/ColumnIndex.astro';
 ---
-<Base title="幹事のための解説記事｜幹事ワリカン" description="傾斜割り勘、忘年会の飲み会代と税金、お通し、世界の割り勘文化など、幹事に役立つ解説記事の一覧です。出典つき。" path="/column/" wide onlyJa>
-<article class="doc column">
-<h1>幹事のための解説記事</h1>
-<p class="sub-lead">調べた出典を、各記事の最後に載せています。決め方の一例です。参加者と話し合って決めてください。</p>
-<div class="cards">
-{ARTICLES.map((a) => <section class="sec"><h2>{a.title.split('｜')[0]}</h2><p>{a.description}</p><p><a href={`/column/${a.slug}/`}>記事を読む</a></p></section>)}
-</div>
-<p class="links"><a class="cta" href="/">計算ツールを使う</a> <a href="/guide/tips/">飲み会代の決め方</a></p>
-</article>
-</Base>
+<ColumnIndex lang="ja" />

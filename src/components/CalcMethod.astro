@@ -36,6 +36,6 @@ const f = (n: number) => t.cur + n.toLocaleString('en-US');
   <section class="sec"><h2>{c.noteH}</h2><ul class="notes">{c.notes.map((x, i) => <li>{i === 0 ? <b>{x}</b> : x}</li>)}</ul></section>
   </div>
   <p><a class="cta" href={localePath(lang, '/')}>{t.guidePage.tryIt}</a></p>
-  {lang === 'ja' && <ColumnLinks />}
+  <ColumnLinks lang={lang} />
 </article>
 </Base>

@@ -1,168 +1,13 @@
-/**
- * 解説記事(日本語のみ)。事実は出典を確認したものだけを書く。数字・年は出典名とセットで示す。
- * 計算例は「幹事ワリカン」の考え方(100円単位に切り上げ)で手計算した値。
- */
-import { FIGURES, type Figure } from './figures';
+import type { Article } from './types';
 
-export interface Src { t: string; u: string }
-export interface Article {
-  slug: string; title: string; description: string; lead: string; figure: Figure;
-  sections: { h: string; p: string[] }[]; tips: { h: string; p: string }[];
-  faq: { q: string; a: string }[]; sources: Src[];
-}
-
-export const RELATED: Record<string, { slug: string; why: string }[]> = {
- "keisha-warikan": [
-  {
-   "slug": "joshi-futan",
-   "why": "上司や先輩の負担を倍率で決めたいとき"
-  },
-  {
-   "slug": "kanji-shukin-tips",
-   "why": "端数や余りの扱いをくわしく知りたいとき"
-  },
-  {
-   "slug": "warikan-rekishi",
-   "why": "「割り勘」という言葉のなりたち"
-  }
- ],
- "bonenkai-kaihi": [
-  {
-   "slug": "bonenkai-zeikin",
-   "why": "会社のお金で開くときの税金の話"
-  },
-  {
-   "slug": "otoshi-seki-ryo",
-   "why": "お通し・席料・サービス料の確認"
-  },
-  {
-   "slug": "nomanai-hito",
-   "why": "お酒を飲まない人がいるとき"
-  }
- ],
- "kanji-shukin-tips": [
-  {
-   "slug": "keisha-warikan",
-   "why": "幹事の割引を計算したいとき"
-  },
-  {
-   "slug": "nomanai-hito",
-   "why": "飲まない人の払い方"
-  },
-  {
-   "slug": "otoshi-seki-ryo",
-   "why": "会計で驚かないために"
-  }
- ],
- "joshi-futan": [
-  {
-   "slug": "keisha-warikan",
-   "why": "傾斜割り勘の基本"
-  },
-  {
-   "slug": "sekai-warikan",
-   "why": "世界の「誰が払うか」"
-  },
-  {
-   "slug": "nomanai-hito",
-   "why": "飲む人と飲まない人の差"
-  }
- ],
- "bonenkai-zeikin": [
-  {
-   "slug": "bonenkai-kaihi",
-   "why": "忘年会の進め方"
-  },
-  {
-   "slug": "otoshi-seki-ryo",
-   "why": "お店に確認すること"
-  },
-  {
-   "slug": "kanji-shukin-tips",
-   "why": "集金のコツ"
-  }
- ],
- "otoshi-seki-ryo": [
-  {
-   "slug": "bonenkai-kaihi",
-   "why": "予約から集金までの流れ"
-  },
-  {
-   "slug": "bonenkai-zeikin",
-   "why": "会社の飲み会の税金"
-  },
-  {
-   "slug": "kanji-shukin-tips",
-   "why": "集金のコツ"
-  }
- ],
- "sekai-warikan": [
-  {
-   "slug": "going-dutch",
-   "why": "英語の割り勘「Going Dutch」"
-  },
-  {
-   "slug": "warikan-rekishi",
-   "why": "日本の割り勘の歴史"
-  },
-  {
-   "slug": "joshi-futan",
-   "why": "日本の上司の負担"
-  }
- ],
- "going-dutch": [
-  {
-   "slug": "sekai-warikan",
-   "why": "国ごとの払い方"
-  },
-  {
-   "slug": "warikan-rekishi",
-   "why": "日本語の「割り勘」の歴史"
-  },
-  {
-   "slug": "keisha-warikan",
-   "why": "傾斜割り勘"
-  }
- ],
- "warikan-rekishi": [
-  {
-   "slug": "going-dutch",
-   "why": "英語の割り勘"
-  },
-  {
-   "slug": "sekai-warikan",
-   "why": "世界の払い方"
-  },
-  {
-   "slug": "keisha-warikan",
-   "why": "いまの傾斜割り勘"
-  }
- ],
- "nomanai-hito": [
-  {
-   "slug": "keisha-warikan",
-   "why": "計算のしかた"
-  },
-  {
-   "slug": "kanji-shukin-tips",
-   "why": "集金のコツ"
-  },
-  {
-   "slug": "bonenkai-kaihi",
-   "why": "忘年会の進め方"
-  }
- ]
-};
-
-export const UPDATED = '2026-12-08';
-
-export const ARTICLES: Article[] = [
+/** 日本語の解説記事。事実は出典を確認したものだけを書く。計算例は幹事ワリカンの考え方(100円単位に切り上げ)で手計算した値。 */
+export const ARTICLES_JA: Article[] = [
   {
     slug: 'keisha-warikan',
     title: '傾斜割り勘のやり方と計算方法｜幹事の割引・端数の例つき',
     description: '傾斜割り勘の考え方と計算の手順を、具体的な金額の例で説明します。幹事の割引で生まれる余りの扱い、「割り勘」という言葉の古さも解説。',
     lead: '傾斜割り勘は、人によって払う金額を変える割り勘です。幹事の分だけ少なくする形が、いちばんよく使われます。',
-    figure: FIGURES.keisha,
+    fig: 'keisha',
     sections: [
       { h: '傾斜割り勘とは', p: [
         '全員が同じ金額を払う割り勘に対して、役割や立場で金額に差をつける方法です。たとえば、お店の予約や集金をした幹事の分を少なくします。',
@@ -196,7 +41,7 @@ export const ARTICLES: Article[] = [
     title: '忘年会・新年会の飲み会代の決め方｜幹事の集金と案内の書き方',
     description: '忘年会・新年会の飲み会代の決め方、集金のタイミング、案内の書き方を具体例で解説。忘年会は室町時代の記録までさかのぼれる、という豆知識つき。',
     lead: '忘年会や新年会は、人数が多く、金額でもめやすい行事です。先に決めておくと、当日がスムーズです。',
-    figure: FIGURES.bonenkai,
+    fig: 'bonenkai',
     sections: [
       { h: '先に決めること', p: [
         'お店、コース料金、飲み放題の有無、人数をそろえます。コース料金に、サービス料やお通し代が入っているかは、予約のときにお店に聞きましょう。',
@@ -222,7 +67,7 @@ export const ARTICLES: Article[] = [
     sources: [
       { t: 'tenki.jp「無礼講のトラップはいつからあったのか」(忘年会の歴史)', u: 'https://tenki.jp/suppl/usagida/2017/12/20/27724.html' },
       { t: 'ジーペ「日本の忘年会ガイド」', u: 'https://www.jeepe.jp/ja/articles/japan-bonenkai-guide-1742' },
-      { t: 'Wikipedia「Bōnenkai」', u: 'https://en.wikipedia.org/wiki/B%C5%8Dnenkai' },
+      { t: 'Wikipedia「Bōnenkai」', u: 'https://en.wikipedia.org/wiki/B%C5%8Dnenkai', en: true },
     ],
   },
   {
@@ -230,7 +75,7 @@ export const ARTICLES: Article[] = [
     title: '幹事の集金を楽にするコツ5つ｜端数とキャッシュレス割り勘',
     description: '幹事の集金で困りやすい端数・お釣り・立て替えを減らすコツを5つに整理。端数処理の4方式と、キャッシュレス割り勘の調査結果も紹介します。',
     lead: '集金は、幹事がいちばん気をつかう仕事です。少し工夫するだけで、負担を軽くできます。',
-    figure: FIGURES.shukin,
+    fig: 'shukin',
     sections: [
       { h: '1. 端数のルールを先に決める', p: [
         '端数の処理は、切り捨て・切り上げ・幹事が調整・傾斜の、4つの方式に分けられます。10,000円を3人で分けると3,333.33…円。切り捨てなら3,333円で1円足りず、切り上げなら3,334円で2円余ります。',
@@ -264,7 +109,7 @@ export const ARTICLES: Article[] = [
     title: '飲み会で上司の負担を多くする割合｜倍率での決め方と計算例',
     description: '会社の飲み会で上司や先輩の負担を多くするときの割合を、倍率で考える方法を具体例で説明。払い方の調査結果も紹介します。',
     lead: '会社の飲み会では、上司や先輩が多めに払う習慣があります。割合に決まりはないので、考え方の例を紹介します。',
-    figure: FIGURES.joshi,
+    fig: 'joshi',
     sections: [
       { h: '決まったルールはありません', p: [
         '上司の負担割合に、法律や決まりはありません。会社や部署の習慣、金額、参加者の気持ちで決めます。' ] },
@@ -295,7 +140,7 @@ export const ARTICLES: Article[] = [
     title: '忘年会は経費になる?｜福利厚生費と交際費・1人10,000円の基準',
     description: '会社のお金で忘年会を開くとき、福利厚生費と交際費のちがい、1人10,000円の基準(2024年4月から)を、国税庁の資料をもとに説明します。',
     lead: '会社のお金で忘年会を開くと、税金の扱いが気になります。ここでは、基本の考え方だけを紹介します。',
-    figure: FIGURES.zeikin,
+    fig: 'zeikin',
     sections: [
       { h: '最初の分かれ道は「誰が参加するか」', p: [
         '社内の人だけの忘年会と、取引先も参加する会では、扱いが変わります。民間の税の解説では、社内の忘年会は、社員全員が参加でき、金額が社会通念上ふつうの範囲なら、福利厚生費にできるとされています。',
@@ -328,7 +173,7 @@ export const ARTICLES: Article[] = [
     title: 'お通し・席料・サービス料は払う義務がある?｜居酒屋の会計の基本',
     description: '居酒屋の「お通し」「席料」「サービス料」を払う義務はあるのか。弁護士やFPの解説をもとに、断れるケースと、会計前にできることを整理しました。',
     lead: '会計のときに「お通し代」「席料」「サービス料」が出てきて、驚いたことはありませんか。幹事なら、先に知っておきたい話です。',
-    figure: FIGURES.otoshi,
+    fig: 'otoshi',
     sections: [
       { h: 'お通しは「食べたら合意」とみなされやすい', p: [
         '弁護士の解説では、頼んでいないお通しは、注文ではなく「どうぞ」という申し出と考えられるそうです。食べれば契約が成立して代金を払う義務が生じ、断れば払う義務はない、という整理です。',
@@ -361,7 +206,7 @@ export const ARTICLES: Article[] = [
     title: '世界の割り勘文化｜韓国・中国・ドイツ・アメリカの払い方',
     description: '韓国は目上が払う、中国はホストが払う、ドイツはチップ任意で切り上げ、アメリカはチップが別加算。各国の「払い方」の文化を、出典つきで紹介します。',
     lead: '日本では割り勘がふつうでも、世界では「払い方」の考え方がだいぶ違います。出張や留学、外国の友人との食事の前に、知っておきたい話です。',
-    figure: FIGURES.world,
+    fig: 'world',
     sections: [
       { h: '韓国: 目上や主催者が払うのが基本。でも変わりつつある', p: [
         '韓国の会社の飲み会は「会食(フェシク)」と呼ばれます。韓国のコリア・ジョンアン・デイリーによると、今も、目上の人や会の主催者(とくにビジネスの場)が全員分を払うのが一般的です。',
@@ -384,10 +229,10 @@ export const ARTICLES: Article[] = [
       { q: 'チップを割り勘に入れるときはどうしますか。', a: '人数で均等に分ける方法と、食べた額で分ける方法があります。先に決めておくと、会計がスムーズです。' },
     ],
     sources: [
-      { t: 'Korea JoongAng Daily「I\'ll get it. My treat!」', u: 'https://www.koreajoongangdaily.com/business/why-ill-get-it-my-treat-its-on-me/10960806' },
-      { t: 'Korea Times「Gen Z divides exact costs」', u: 'https://www.koreatimes.co.kr/lifestyle/trends/20260918/dating-in-korea-gen-z-divides-exact-costs-to-prevent-relationship-burdens' },
-      { t: 'eChineseLearning「AA制(割り勘)をいつするか」', u: 'https://www.echineselearning.com/?p=8003397' },
-      { t: 'Berlin.de「チップについて」', u: 'https://www.berlin.de/en/tourism/travel-information/1758234-2862820-tipping.en.html' },
+      { t: 'Korea JoongAng Daily「I\'ll get it. My treat!」', u: 'https://www.koreajoongangdaily.com/business/why-ill-get-it-my-treat-its-on-me/10960806', en: true },
+      { t: 'Korea Times「Gen Z divides exact costs」', u: 'https://www.koreatimes.co.kr/lifestyle/trends/20260918/dating-in-korea-gen-z-divides-exact-costs-to-prevent-relationship-burdens', en: true },
+      { t: 'eChineseLearning「AA制(割り勘)をいつするか」', u: 'https://www.echineselearning.com/?p=8003397', en: true },
+      { t: 'Berlin.de「チップについて」', u: 'https://www.berlin.de/en/tourism/travel-information/1758234-2862820-tipping.en.html', en: true },
       { t: 'JALカード「アメリカのチップ」', u: 'https://jalcard.jal.co.jp/column/trip/tip2407/' },
     ],
   },
@@ -396,7 +241,7 @@ export const ARTICLES: Article[] = [
     title: '英語で割り勘は「Going Dutch」｜なぜオランダ?語源のうそと本当',
     description: '英語の割り勘「Going Dutch」の語源。よく聞く英蘭戦争の悪口説に裏付けはあるのか。辞書や語源の資料をもとに、わかっていることを整理します。',
     lead: '英語で割り勘は「going Dutch」、直訳すると「オランダ人になる」。なぜオランダなのでしょうか。',
-    figure: FIGURES.dutch,
+    fig: 'dutch',
     sections: [
       { h: '意味: 「各自が自分の分を払う」', p: [
         '「Dutch treat」や「going Dutch」は、一人が全員分を払うのではなく、各自が自分の費用を払うことをさします。日本語の割り勘にあたります。' ] },
@@ -417,9 +262,9 @@ export const ARTICLES: Article[] = [
       { q: 'いつごろから使われていますか。', a: '「Dutch treat」は1873年のアメリカの新聞に載った例が最も古いとされ、「go Dutch」は1914年の記録があるとされます。' },
     ],
     sources: [
-      { t: 'Dictionary.com「going Dutch」', u: 'https://www.dictionary.com/culture/slang/going-dutch' },
-      { t: 'Atlas Obscura「The Warlike Origins of Going Dutch」', u: 'https://www.atlasobscura.com/articles/where-does-going-dutch-come-from' },
-      { t: 'World Wide Words「Going Dutch」', u: 'https://www.worldwidewords.org/qa-goi3.htm' },
+      { t: 'Dictionary.com「going Dutch」', u: 'https://www.dictionary.com/culture/slang/going-dutch', en: true },
+      { t: 'Atlas Obscura「The Warlike Origins of Going Dutch」', u: 'https://www.atlasobscura.com/articles/where-does-going-dutch-come-from', en: true },
+      { t: 'World Wide Words「Going Dutch」', u: 'https://www.worldwidewords.org/qa-goi3.htm', en: true },
     ],
   },
   {
@@ -427,7 +272,7 @@ export const ARTICLES: Article[] = [
     title: '割り勘の歴史と語源｜「各出」から「割勘」まで',
     description: '割り勘は、いつからある言葉?室町時代末期の「各出」、江戸時代の「割前」、昭和初期の「割勘」まで、辞書の初出年をもとにたどります。',
     lead: '何気なく使っている「割り勘」。実は、江戸時代から続く言葉の変化の先にあります。',
-    figure: FIGURES.history,
+    fig: 'history',
     sections: [
       { h: '室町時代末期「各出(かくしゅつ)」', p: [
         'みんなが少しずつお金や品物を出し合うことを、室町時代末期に「各出」と言いました。ただし、均等に割るという意味ではありませんでした。' ] },
@@ -455,7 +300,7 @@ export const ARTICLES: Article[] = [
     title: 'お酒を飲まない人の飲み会代｜同額・安く・別会計どれがいい?',
     description: '飲み会でお酒を飲まない人の払い方の3つのやり方と、それぞれの長所・短所を整理。調査では、3割以上が飲み会の支払いに不満を感じています。',
     lead: '飲み会で、お酒を飲む人と飲まない人が同じ金額を払うのは、公平でしょうか。幹事が悩みやすい話題です。',
-    figure: FIGURES.nomanai,
+    fig: 'nomanai',
     sections: [
       { h: '3つのやり方', p: [
         '(1)全員同額。いちばん簡単ですが、飲まない人に不満が出やすい方法です。(2)飲まない人を少し安くする。差額は500〜1,000円くらいの例がよくあります。(3)飲み物は別会計。飲んだ分だけ払うので公平ですが、手間が増えます。' ] },
@@ -478,7 +323,74 @@ export const ARTICLES: Article[] = [
     sources: [
       { t: 'マイナビニュース(2026年11月7日の記事)', u: 'https://news.mynavi.jp/article/20261107-5248299/' },
       { t: 'pring「会社の飲み会の支払いに関する調査」(2018年)', u: 'https://www.atpress.ne.jp/releases/154951/att_154951_1.pdf' },
-      { t: 'eChineseLearning「AA制(割り勘)をいつするか」', u: 'https://www.echineselearning.com/?p=8003397' },
+      { t: 'eChineseLearning「AA制(割り勘)をいつするか」', u: 'https://www.echineselearning.com/?p=8003397', en: true },
+    ],
+  },
+  {
+    slug: 'enkai-cancel',
+    title: '飲み会のキャンセル料はいくら払う?｜前日・当日の目安と法律の考え方',
+    description: '人数が減った、行けなくなった。飲み会のキャンセル料の目安(前日・当日)と、消費者契約法の「平均的な損害」の考え方を、わかっている範囲で整理します。',
+    lead: '人数が減った、行けなくなった。幹事が悩むのが、キャンセル料です。目安と考え方を、わかっている範囲で整理します。',
+    fig: 'cancel',
+    sections: [
+      { h: '予約の約束は、電話でも成り立つ', p: [
+        '飲食店の予約は、内容が決まった時点で契約が成立すると考えられています。電話での口頭の予約でも、成り立つことがあります。',
+        'キャンセル料は、事前に説明して同意を得ていれば請求できます。ただし、金額や案内のしかたによっては、無効になる場合もあります。' ] },
+      { h: '実務の目安', p: [
+        '一般的な目安として、前日は30〜50%、当日は50〜100%、連絡なしのキャンセルは100%とされるケースが多いと紹介されています。これは法律の基準ではなく、実務上の目安です。',
+        '予約の種類による考え方も紹介されています。コース料理の予約は料理代の全額、席だけの予約は平均客単価の5割ほどです。' ] },
+      { h: '法律の考え方: 「平均的な損害」まで', p: [
+        '消費者契約法では、お店があらかじめ決めたキャンセル料のうち、「平均的な損害」を超える部分は無効とされています。席を空けておいた損失、仕入れた食材の費用、準備の人件費などが、平均的な損害に含まれます。',
+        'ただし、空いた席に別のお客さんが入れた場合や、食材を翌日に使い回せた場合は、実際の損害が減ります。その分は差し引く必要がある、と説明されています。' ] },
+      { h: '幹事がやっておくこと', p: [
+        '予約のときに、キャンセル料がかかるか、いつからかかるかを聞きます。人数を確定する期限も、参加者への案内に書いておきます。',
+        '例: コース5,000円・15人(合計75,000円)で、当日に1人が来られなくなったとします。お店から5,000円を請求されたら、その人に払ってもらうか、残り14人で分けるか、を先に決めておきます。14人で分けるなら、75,000円÷14=約5,358円で、100円単位に切り上げて5,400円です。' ] },
+    ],
+    tips: [
+      { h: '「平均的な損害」には、何が入る?', p: '席を確保していたことによる損失(機会損失)、仕入れた食材の費用、準備にかかった人件費が、平均的な損害に含まれるとされています。「お店が困った分」の全部ではなく、「ふつう発生する損害」が基準です。' },
+      { h: '「前日30〜50%」は、法律ではない', p: 'ネットで見かける「前日30〜50%、当日50〜100%」は、実務上の目安として紹介されているものです。法律の決まりではないので、お店のキャンセル規定を、予約のときに確認しておきましょう。' },
+    ],
+    faq: [
+      { q: '連絡なしのキャンセルは、全額払うのですか。', a: '実務では、100%とされるケースが多いと紹介されています。ただし法律の基準ではなく、事前の説明や金額によっては、無効になる場合もあります。' },
+      { q: '人数が減ったときは、どうしますか。', a: '人数の減り方についての基準は、今回調べた資料では確認できませんでした。分かった時点で、すぐお店に連絡し、扱いを聞きましょう。' },
+    ],
+    sources: [
+      { t: 'Square「キャンセル料は請求できる?予約キャンセル時の対応と法的根拠」', u: 'https://squareup.com/jp/ja/townsquare/reservation-cancellations' },
+      { t: 'freee「キャンセル料と法律」(弁護士監修)', u: 'https://www.freee.co.jp/kb/kb-reservation-management/cancellation-fees-and-law/' },
+      { t: '弁護士ドットコムニュース(キャンセル料の解説)', u: 'https://www.bengo4.com/c_8/n_5561/' },
+    ],
+  },
+  {
+    slug: 'kakaku-hyoji',
+    title: '居酒屋のメニューは「税込」で書く決まり?｜総額表示のルール',
+    description: '飲食店のメニューは、税込の総額で書くのが決まりです。2021年4月からのルール、認められる書き方と認められない書き方を、公的な資料をもとに説明します。',
+    lead: '「飲み放題2,000円」と書いてあっても、消費税が別なら、払う金額は変わります。メニューの価格表示のルールを、知っておきましょう。',
+    fig: 'sougaku',
+    sections: [
+      { h: '総額表示とは', p: [
+        'お客さんに示す価格を、消費税を含めた支払総額で書くことです。「いくら払えばいいか」が、ひと目で分かるようにするための決まりです。' ] },
+      { h: '2021年4月から、また必要に', p: [
+        '2013年10月から2021年3月までは、特例で、税抜価格だけの表示も認められていました。この特例が終わり、2021年4月から、総額表示がまた必要になっています。' ] },
+      { h: 'メニューも対象', p: [
+        '対象になるのは、値札や店頭のポップだけではありません。メニュー表やウェブサイトも含まれます。' ] },
+      { h: '認められる書き方、認められない書き方', p: [
+        '税込11,000円の商品なら、「11,000円」「11,000円(税込)」「11,000円(税抜価格10,000円)」「11,000円(うち消費税額等1,000円)」が、総額表示として認められる例です。',
+        '一方、「10,000円+税」のように、税抜価格に「+税」と書くだけの表示は、認められない書き方とされています。店内で食べる場合と持ち帰りでは税率が違うため、メニューには両方の税込価格を書く例もあります。' ] },
+      { h: '幹事は、案内を書く前にひと言', p: [
+        '参加者に「1人5,000円」と案内する前に、その金額が税込か、サービス料込みかを、お店に確認します。席料やサービス料が総額に含まれるかどうかは、今回調べた範囲では確認できなかったので、お店に直接聞くのが確実です。' ] },
+    ],
+    tips: [
+      { h: '「+税」だけの表示は、認められない書き方', p: '国の資料は、税抜価格を示して「+消費税」「+税」と書くことを、認められない誤った方法としています。メニューや看板で「5,000円+税」しか書かれていないのを見たら、総額をお店にたずねてよい場面です。' },
+      { h: '2021年3月で、特例は終わった', p: '2013年10月〜2021年3月は、税抜価格だけの表示も認められていました。そのころの感覚で「税抜表示はふつう」と思っている人も多いので、古い情報には気をつけましょう。' },
+    ],
+    faq: [
+      { q: 'コース料金が「5,000円+税」と書いてありました。', a: '税抜価格に「+税」と書くだけの表示は、総額表示としては認められない書き方とされています。予約のときに、税込の総額をお店にたずねましょう。' },
+      { q: 'サービス料も、総額に入りますか。', a: 'この記事では確認できませんでした。国税庁や消費者庁のガイドラインを見るか、お店に直接聞いてください。' },
+    ],
+    sources: [
+      { t: '政府広報オンライン「令和3年4月から総額表示が義務化」', u: 'https://www.gov-online.go.jp/article/202104/entry-10238.html' },
+      { t: '財務省「総額表示義務に関する消費税法の取扱いガイドライン」', u: 'https://www.mof.go.jp/tax_policy/summary/consumption/210107guideline_sougaku.pdf' },
+      { t: '中小企業庁「消費税の税率・転嫁対策ガイド」', u: 'https://www.chusho.meti.go.jp/zaimu/zeisei/zeiritu/zeirituGuideGaiyo.pdf' },
     ],
   },
 ];
