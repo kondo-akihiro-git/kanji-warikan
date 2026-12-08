@@ -33,7 +33,7 @@ export interface Dict {
 export interface GuideText {
   title: string; description: string; h1: string; lead: string;
   pins: [string, string, string, string, string, string];
-  tryIt: string;
+  tryIt: string; done: string;
 }
 export interface CalcPageText {
   title: string; description: string; h1: string; lead: string;

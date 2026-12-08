@@ -129,7 +129,7 @@ test('多言語: en/ko/zh が表示され hreflang がある', async ({ page }) 
 
 test('使い方・計算方法ページと静的ページ', async ({ page, request }) => {
   await page.goto('/guide/');
-  await expect(page.locator('.pin:not(.sm)')).toHaveCount(6);
+  await expect(page.locator('[data-gstep]')).toHaveCount(6);
   await expect(page.locator('#r-guest')).toHaveText('¥3,700');
   await page.goto('/guide/calculation/');
   await expect(page.locator('ol.flow li')).toHaveCount(4);
@@ -194,22 +194,30 @@ test('連絡用の文章をコピーできる', async ({ page, context }, info) 
   expect(text).toContain('参加者: 1人 ¥3,000');
 });
 
-test('使い方: 番号の吹き出しが対象の横に出て、切り替えられる', async ({ page }) => {
+test('使い方: 手順の吹き出しが対象を囲み、最初は前へなし・最後は完了表示', async ({ page }) => {
   await page.goto('/guide/');
-  await expect(page.locator('.bubble .bub-c')).toHaveText('1 / 6');
-  await page.click('.bub-nav [data-d="1"]');
-  await expect(page.locator('.bubble .bub-c')).toHaveText('2 / 6');
-  // 2番は「幹事の人数」の枠に付いている
-  await expect(page.locator('#l-org').locator('..').locator('.pin')).toHaveText('2');
-  await expect(page.locator('#l-org').locator('..')).toHaveClass(/hl/);
-  // 吹き出しは画面内(デモ枠の中)に収まる
-  const [b, w] = await page.evaluate(() => {
-    const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-    const x = r('.bubble'), y = r('#demo-wrap');
-    return [[x.left, x.right], [y.left, y.right]];
+  await expect(page.locator('.bubble .bub-n')).toHaveText('手順1');
+  await expect(page.locator('.bubble .prev')).toBeHidden();
+  // 手順1は「費用の合計」と「金額のきざみ」の両方を囲む
+  const hl = page.locator('[data-gstep="1"]');
+  await expect(hl).toHaveClass(/hl/);
+  const inside = await page.evaluate(() => {
+    const h = document.querySelector('[data-gstep="1"]')!.getBoundingClientRect();
+    return ['expense', 'unit'].every((id) => { const r = document.getElementById(id)!.getBoundingClientRect(); return r.left >= h.left && r.right <= h.right && r.top >= h.top && r.bottom <= h.bottom; });
   });
-  expect(b[0]).toBeGreaterThanOrEqual(w[0]! - 1);
-  expect(b[1]).toBeLessThanOrEqual(w[1]! + 1);
+  expect(inside).toBe(true);
+  await page.click('.bubble .next');
+  await expect(page.locator('.bubble .bub-n')).toHaveText('手順2');
+  const inside2 = await page.evaluate(() => {
+    const h = document.querySelector('[data-gstep="2"]')!.getBoundingClientRect();
+    return ['people', 'org'].every((id) => { const r = document.getElementById(id)!.getBoundingClientRect(); return r.left >= h.left && r.right <= h.right; });
+  });
+  expect(inside2).toBe(true);
+  for (let i = 0; i < 4; i++) await page.click('.bubble .next');
+  await expect(page.locator('.bubble .bub-n')).toHaveText('手順6');
+  await expect(page.locator('.bubble .next')).toBeHidden();
+  await expect(page.locator('.bubble .bub-done')).toContainText('完了');
+  await expect(page.locator('.pin')).toHaveCount(0);
 });
 
 test('利益の自由入力が反映中のときは色で分かる', async ({ page }) => {

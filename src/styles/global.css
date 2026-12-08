@@ -281,3 +281,11 @@ footer.site p{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
 .pct .ctl.on+span{color:#fff}
 /* 太字は少しだけ細く(潰れ防止) */
 b,strong,h1,h2,h3{font-weight:600}
+
+/* 使い方: 手順番号は吹き出し内だけ。対象は赤枠で囲む */
+.calc.demo [data-gstep]{position:relative}
+.calc.demo .hl{outline:3px solid #e11d48;outline-offset:4px;border-radius:12px;z-index:1}
+.bub-n{width:auto!important;height:auto!important;border-radius:999px!important;padding:1px 12px;font-size:.8rem!important}
+.bub-nav{align-items:center}
+.bub-done{font-size:.82rem;font-weight:600;color:var(--pri-d)}
+.bub-nav button[hidden]{display:none}

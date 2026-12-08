@@ -29,9 +29,9 @@ export const en: Dict = {
   intro: { h: '', p: '' },
   guidePage: {
     title: 'How to Use | Kanji Warikan', description: 'A step-by-step guide to the organizer split-bill calculator, shown on the real screen.',
-    h1: 'How to use', lead: 'Follow the numbers on the real screen, top to bottom.',
+    h1: 'How to use', lead: 'The red box shows where each step applies. Press "Next" to go through them.',
     pins: ['Enter the total cost. "Round to" sets the unit the prices are rounded to.', 'Set total people (including organizers) and the number of organizers with +/−.', 'Choose the profit organizers want: per organizer or for all organizers combined.', 'Pick an organizer discount: 30% off, half, free, or any percent. Tap again to clear.', 'Press Calculate to see the result.', 'See what guests and organizers pay, the total collected and the profit. Higher prices get a small warning.'],
-    tryIt: 'Open the calculator',
+    tryIt: 'Open the calculator', done: '✓ That is all the steps',
   },
   calcPage: {
     title: 'How It Works | Kanji Warikan', description: 'How Kanji Warikan decides each person\'s share, explained with diagrams and an example.',
