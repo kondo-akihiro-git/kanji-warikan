@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { completeVerify } from './verify-helper';
 
 test('登録→計算→保存→分析表示→ログアウト→ログイン→アカウント削除', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', '状態を持つため1プロジェクトのみ');
@@ -10,7 +11,7 @@ test('登録→計算→保存→分析表示→ログアウト→ログイン�
   await page.fill('#a-email', email);
   await page.fill('#a-pw', 'password1234');
   await page.click('#auth-form button[type=submit]');
-  await expect(page.locator('#dash')).toBeVisible();
+  await completeVerify(page, email);
   await expect(page.locator('#d-email')).toHaveText(email);
 
   await page.goto('/');
@@ -121,6 +122,7 @@ test('未登録で「無料登録して記録」→登録すると計算結果�
   await page.fill('#a-email', email);
   await page.fill('#a-pw', 'password1234');
   await page.click('#auth-form button[type=submit]');
+  await completeVerify(page, email);
   await expect(page.locator('#pending-msg')).toContainText('記録しました');
   await expect(page.locator('#ev-list')).toContainText('飲み会');
   await expect(page.locator('#ev-list')).toContainText('参加者¥3,700');
@@ -139,4 +141,29 @@ test('未登録で「無料登録して記録」→登録すると計算結果�
   await page.click('#go');
   await expect(page.locator('#r-guest')).toHaveText('¥3,700');
   await expect(page.locator('#w-price')).toHaveText('');
+});
+
+test('メール確認: リンクを開くまでログインできず、リンクは1回だけ使える', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', '状態を持つため1プロジェクトのみ');
+  const email = `v${Date.now()}@example.com`;
+  await page.context().setExtraHTTPHeaders({ 'CF-Connecting-IP': `10.2.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` });
+  await page.goto('/account/');
+  await page.click('[data-mode="register"]');
+  await page.fill('#a-email', email);
+  await page.fill('#a-pw', 'password1234');
+  await page.click('#auth-form button[type=submit]');
+  await expect(page.locator('#a-sent')).toContainText('確認メールを送りました');
+  await expect(page.locator('#dash')).toBeHidden();
+  await page.click('[data-mode="login"]');
+  await page.fill('#a-email', email);
+  await page.fill('#a-pw', 'password1234');
+  await page.click('#auth-form button[type=submit]');
+  await expect(page.locator('#a-err')).toContainText('確認がまだ');
+  const { verifyLinkFor } = await import('./verify-helper');
+  const link = verifyLinkFor(email);
+  await page.goto(link);
+  await expect(page.locator('#dash')).toBeVisible();
+  await page.goto('/');
+  await page.goto(link);
+  await expect(page.locator('#v-msg')).toContainText('使えない');
 });

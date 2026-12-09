@@ -26,6 +26,8 @@ export const ERR: Record<string, string> = {
   email_taken: 'このメールアドレスは登録済みです', bad_credentials: 'メールアドレスまたはパスワードが違います',
   too_many: '回数が多すぎます。しばらく待ってから、もう一度お試しください', invalid: '入力を確認してください', forbidden: '通信がうまくいきませんでした。ページを開き直してください',
   invalid_token: 'このリンクは使えないか、期限が切れています。もう一度「パスワードをお忘れの方」から申し込んでください', mail_disabled: '現在メール送信は利用できません',
+  invalid_verify: 'このリンクは使えないか、期限が切れています。マイページから同じメールアドレスとパスワードでログインすると、確認メールを送り直します',
+  unverified: 'メールアドレスの確認がまだです。確認メールを送りました。メールのリンクを開くと登録が完了します(届かない場合は迷惑メールもご確認ください)',
 };
 export const fmtDate = (sec: number | null | undefined) => {
   if (!sec) return '—';

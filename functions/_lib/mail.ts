@@ -1,5 +1,6 @@
 import type { Env } from './types';
 import { logEvent } from './log';
+import { randomToken, sha256Hex } from './crypto';
 import { weeklyReport } from './report';
 
 /** 送信元: MAIL_FROM(サービス専用のアドレス。Brevoで送信元として確認済みのもの)。個人のアドレスを勝手に使わないよう、未設定なら送らない */
@@ -38,6 +39,20 @@ export const welcomeMail = (site: string) => ({
   subject: '【幹事ワリカン】ご登録ありがとうございます',
   text: `幹事ワリカンにご登録いただきありがとうございます。\n\nマイページ: ${site}/account/\n計算ページ: ${site}/\n\nマイページでは、計算結果の保存・飲み会ごとの利益の集計・分析、デフォルト設定が使えます。\nこのメールに心当たりがない場合は、お手数ですが破棄してください。\n\n幹事ワリカン`,
 });
+export const verifyMail = (site: string, token: string) => ({
+  subject: '【幹事ワリカン】ご登録ありがとうございます(メールアドレスの確認)',
+  text: `幹事ワリカンにご登録いただきありがとうございます。\n下記のリンクを24時間以内に開くと、登録が完了してログインできます。\n\n${site}/account/verify/#${token}\n\n心当たりがない場合は、このメールを破棄してください(7日後に自動で削除されます)。\n\n幹事ワリカン`,
+});
+/** 確認メールを作って送る(古いリンクは無効にする) */
+export async function sendVerify(env: Env, site: string, userId: string, email: string): Promise<void> {
+  const token = randomToken();
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM email_verifications WHERE user_id = ?').bind(userId),
+    env.DB.prepare('INSERT INTO email_verifications (token_hash, user_id, expires) VALUES (?, ?, ?)').bind(await sha256Hex(token), userId, Math.floor(Date.now() / 1000) + DAY),
+  ]);
+  const m = verifyMail(site, token);
+  await sendMail(env, email, m.subject, m.text);
+}
 export const resetMail = (site: string, token: string) => ({
   subject: '【幹事ワリカン】パスワード再設定のご案内',
   text: `パスワード再設定のリクエストを受け付けました。\n下記のリンクから1時間以内に新しいパスワードを設定してください。\n\n${site}/account/reset/#${token}\n\n心当たりがない場合は、このメールを破棄してください(パスワードは変更されません)。\n\n幹事ワリカン`,

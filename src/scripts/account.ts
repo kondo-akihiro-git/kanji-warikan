@@ -23,10 +23,15 @@ $('auth-form').addEventListener('submit', async (e) => {
   btn.disabled = true;
   const r = await api('POST', `/api/auth/${mode}`, { email: $<HTMLInputElement>('a-email').value, password: $<HTMLInputElement>('a-pw').value });
   btn.disabled = false;
-  if (r.ok) {
+  if (r.status === 202) {
+    $<HTMLInputElement>('a-pw').value = '';
+    $('a-err').textContent = '';
+    $('a-sent').textContent = `${String(r.body.email)} に確認メールを送りました。メールのリンクを開くと登録が完了します(24時間以内。届かない場合は迷惑メールもご確認ください)。`;
+  } else if (r.ok) {
     $<HTMLInputElement>('a-pw').value = '';
     await start();
   } else {
+    $('a-sent').textContent = '';
     $('a-err').textContent = ERR[String(r.body.error)] ?? 'エラーが発生しました';
   }
 });

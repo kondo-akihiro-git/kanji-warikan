@@ -22,6 +22,7 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
       <label for="a-pw" style="margin-top:8px">パスワード(8文字以上)</label>
       <input id="a-pw" type="password" autocomplete="current-password" maxlength="128" />
       <p class="msg" id="a-err" role="alert"></p>
+      <p class="note ok" id="a-sent" role="status"></p>
       <button class="btn" type="submit"><span id="a-go">ログイン</span></button>
       <p class="note">記録した計算結果は、サーバー(Cloudflare)に保存されます。くわしくは<a href="/privacy/">プライバシーポリシー</a>をご覧ください。</p>
     </form>
