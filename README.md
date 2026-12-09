@@ -1,16 +1,61 @@
-# 幹事ワリカン
+# 幹事ワリカン(Kanji Warikan)
 
-幹事の割引率・目標利益を考慮して、飲み会・BBQ・イベントの会費を100円単位で自動計算する静的Webサービス。登録不要・無料。計算はすべてブラウザ内。
+## アプリ概要
 
-目的: 一般公開 → 検索流入 → 利用者増 → 広告/アフィリエイトで少額収益。
+飲み会・BBQ・イベントの**幹事向けの割り勘計算**Webアプリです。  
+費用の合計・人数・幹事の人数を入れ、幹事の割引や利益(費用より多く集める分)を選ぶと、参加者と幹事が1人いくら払えばよいかを100円単位で計算します。  
+登録なし・無料で使えます。無料登録すると、計算結果を記録して集計できます。
 
-## 開発（macOS/Ubuntu共通、Node 22.23.4+）
-```bash
-npm install
-npm run dev        # 開発サーバ
-npm run verify     # lint・型・単体・ビルド・E2E
-```
-スタック: Astro 7 + TypeScript/ Vitest / Playwright / GitHub Actions / Cloudflare Pages。
+公開URL: https://kanji-warikan.pages.dev
 
-## 引き継ぎ（AI向け）
-まず [docs/HANDOFF.md](docs/HANDOFF.md)(現状・日付ごとの記録・方針)、次に [AGENTS.md](AGENTS.md) と `docs/` を読む。記事は [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md)。未完了の人手作業は [docs/MANUAL_ACTIONS.md](docs/MANUAL_ACTIONS.md)。
+</br>
+
+主な機能
+- 幹事の割引(半額・7割引など)と利益を入れた割り勘計算
+- お釣りが出にくい金額のきざみ(100円単位など)で自動で切り上げ
+- 参加者に送る連絡用の文章をコピー(LINE などに貼れる)
+- 計算結果の記録・「集金した」チェック・月ごとの利益などの集計(無料登録)
+- 幹事に役立つ解説記事20本(図・計算例・出典つき)とよくある質問
+- 日本語・English・한국어・简体中文 と、円以外の通貨にも対応
+
+---
+
+## 主な画面
+
+- `計算画面` : 金額・人数・幹事の割引を入れて計算(結果は下に表示)
+
+<kbd><img width="400" alt="計算画面" src="docs/images/calc-input.png" /></kbd>
+</br></br>
+
+- `マイページ` : 記録した飲み会の一覧。実際に集金したものにチェック
+
+<kbd><img width="400" alt="記録した飲み会" src="docs/images/mypage-list.png" /></kbd>
+</br></br>
+
+- `マイページ(集計)` : チェックした記録だけで、利益の合計・月ごとの利益・利益率を表示
+
+<kbd><img width="400" alt="集計" src="docs/images/mypage-analysis.png" /></kbd>
+</br></br>
+
+- `解説記事一覧` : 割り勘・飲み会代・お店の会計などの記事
+
+<kbd><img width="830" alt="解説記事一覧" src="docs/images/column-list.png" /></kbd>
+</br></br>
+
+- `解説記事` : 計算例の図と、知っておきたい豆知識・よくある質問
+
+<kbd><img width="830" alt="解説記事" src="docs/images/column-article.png" /></kbd>
+</br></br>
+
+- `英語版` : 4言語で同じ機能を使えます
+
+<kbd><img width="830" alt="英語版" src="docs/images/lang-en.png" /></kbd>
+</br></br>
+
+---
+
+## 使用技術
+Astro 7 / TypeScript / Cloudflare Pages・Pages Functions・D1 / Vitest / Playwright / GitHub Actions
+
+## 開発者向け
+動かし方・資料の一覧は [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) を見てください。

@@ -1,5 +1,5 @@
 # AIエージェント共通ルール
-1. 最初に docs/HANDOFF.md(現状・日付ごとの記録・方針・次にやること)を読み、次にREADMEと関連docsを読む。既存設計を理解してから変更する。
+1. 最初に docs/HANDOFF.md(現状・日付ごとの記録・方針・次にやること)を読み、次にdocs/DEVELOPMENT.mdと関連docsを読む。既存設計を理解してから変更する。
 2. `src/features/calculator/calc.ts` の計算仕様（docs/CALCULATION_SPEC.md）を勝手に変更しない。変更時は仕様・テストも更新。
 3. 変更後は `npm run verify` を実行し、結果を報告する。
 4. 秘密情報（APIキー・トークン）をコミット/出力しない。環境変数名のみ記録（docs/ENVIRONMENT_VARIABLES.md）。
