@@ -19,6 +19,9 @@ export interface Env {
   MAIL_KEY_EXPIRES?: string;
   /** 要対応のお知らせを毎日送る先(管理者の個人アドレス)。Cloudflare のシークレット */
   ALERT_EMAIL?: string;
+  /** Googleログイン(Google Cloud の OAuth クライアント)。Cloudflareのシークレット。未設定ならボタンを出さない */
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
 }
 export interface Ctx { request: Request; env: Env; params: Record<string, string | string[]> }
 export type Handler = (c: Ctx) => Promise<Response> | Response;

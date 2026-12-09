@@ -12,6 +12,10 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
       <button type="button" class="chip" role="tab" data-mode="login" aria-pressed="true">ログイン</button>
       <button type="button" class="chip" role="tab" data-mode="register" aria-pressed="false">新規登録(無料)</button>
     </div>
+    <div class="card gbox" id="g-box" hidden>
+      <a id="g-login" class="btn2" href="/api/auth/google">Googleアカウントでログイン・登録</a>
+      <p class="note">クリックだけで登録・ログインできます(受け取るのはメールアドレスのみ)。または下のメールアドレスで。</p>
+    </div>
     <form id="auth-form" class="card" novalidate>
       <label for="a-email">メールアドレス</label>
       <input id="a-email" type="text" inputmode="email" autocomplete="username" maxlength="254" />
