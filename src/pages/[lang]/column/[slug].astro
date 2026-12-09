@@ -1,9 +1,10 @@
 ---
 import ColumnArticle from '../../../components/ColumnArticle.astro';
-import { SLUGS } from '../../../features/column';
+import { slugsFor } from '../../../features/column';
+import { ARTICLE_LANGS, type Lang } from '../../../i18n';
 export function getStaticPaths() {
-  return ['en', 'ko', 'zh'].flatMap((lang) => SLUGS.map((slug) => ({ params: { lang, slug } })));
+  return ARTICLE_LANGS.filter((l) => l !== 'ja').flatMap((lang) => slugsFor(lang).map((slug) => ({ params: { lang, slug } })));
 }
 const { lang, slug } = Astro.params;
 ---
-<ColumnArticle lang={lang as 'en' | 'ko' | 'zh'} slug={slug as string} />
+<ColumnArticle lang={lang as Lang} slug={slug as string} />

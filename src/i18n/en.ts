@@ -29,7 +29,7 @@ export const en: Dict = {
   },
   nav: { guide: 'How to use', calc: 'How it works', tips: '', about: 'About', privacy: 'Privacy', terms: 'Terms', contact: 'Contact', jaOnly: '(Japanese)' },
   intro: { h: '', p: '' },
-  menu: { lang: "Language", cur: "Currency", nearby: "Languages near you", all: "All languages (17)", moreCur: "More currencies" },
+  menu: { lang: "Language", cur: "Currency", nearby: "Languages near you", all: "All languages (20)", moreCur: "More currencies" },
   guidePage: {
     title: 'How to Use | Kanji Warikan', description: 'A step-by-step guide to the organizer split-bill calculator, shown on the real screen.',
     h1: 'How to use', lead: 'The red box shows where each step applies. Tap any area or press "Next" to go through them.',

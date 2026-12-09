@@ -332,3 +332,5 @@ b,strong,h1,h2,h3{font-weight:600}
 .lang details.more>summary::after{content:' ▾'}
 .lang details.more .curs{margin-top:4px}
 .lang .lall{max-height:11rem;overflow:auto}
+[dir=rtl] .lang>div{right:auto;left:0}
+[dir=rtl] .lang .curs button,[dir=rtl] .lang>div a{text-align:right}

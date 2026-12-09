@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import { DICTS } from '../i18n/dicts';
-import { ARTICLE_LANGS, CORE_LANGS, HTML_LANG, LANGS, LANG_NAME, langsFor, localePath, type Lang } from '../i18n';
+import { uiOf } from '../features/column';
+import { ARTICLE_LANGS, CORE_LANGS, HTML_LANG, LANGS, LANG_NAME, RTL, langsFor, localePath, type Lang } from '../i18n';
 import { CURRENCIES, LANG_CUR, LANG_CURS, sym } from '../features/calculator/currency';
 
 interface Props {
@@ -12,7 +13,6 @@ const { title, description, path, lang = 'ja', jsonLd = [], noindex = false, wid
 const t = DICTS[lang];
 const site = (Astro.site ?? new URL('https://kanji-warikan.pages.dev')).toString().replace(/\/$/, '');
 const url = site + localePath(lang, path);
-const colFooter = { ja: '解説記事・よくある質問', en: 'Articles & FAQ', ko: '해설 기사·자주 묻는 질문', zh: '解说文章·常见问题' } as const;
 const alts = onlyJa ? [] : langsFor(path);
 const hasCol = (ARTICLE_LANGS as readonly string[]).includes(lang);
 // 言語切替の先: そのページがない言語(記事・FAQ)は、その言語のトップへ
@@ -29,7 +29,7 @@ const popCur = LANG_CURS[lang] ?? [cur0];
 const moreCur = CURRENCIES.filter((c) => !popCur.includes(c));
 ---
 <!doctype html>
-<html lang={HTML_LANG[lang]} data-l={lang}>
+<html lang={HTML_LANG[lang]} dir={RTL.includes(lang) ? 'rtl' : 'ltr'} data-l={lang}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -74,7 +74,7 @@ const moreCur = CURRENCIES.filter((c) => !popCur.includes(c));
 <footer class="site">
   <p class="langs">{LANGS.map((l) => <a href={onlyJa ? localePath(l, '/') : hrefOf(l)} hreflang={HTML_LANG[l]}>{LANG_NAME[l]}</a>)}</p>
   <p><a href="/about/">{t.nav.about}{t.nav.jaOnly}</a><a href="/privacy/">{t.nav.privacy}{t.nav.jaOnly}</a><a href="/terms/">{t.nav.terms}{t.nav.jaOnly}</a><a href="/contact/">{t.nav.contact}{t.nav.jaOnly}</a></p>
-  <p>{lang === 'ja' && <a href="/guide/tips/">{t.nav.tips}</a>}{hasCol && <a href={localePath(lang, '/column/')}>{colFooter[lang as keyof typeof colFooter]}</a>}</p>
+  <p>{lang === 'ja' && <a href="/guide/tips/">{t.nav.tips}</a>}{hasCol && <a href={localePath(lang, '/column/')}>{uiOf(lang).footer}</a>}</p>
 </footer>
 </body>
 </html>

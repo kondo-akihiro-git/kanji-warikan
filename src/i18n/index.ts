@@ -1,21 +1,33 @@
-/** 解説記事(と図)がある言語 */
+/** 元から全記事(21本)がある言語 */
+export const CORE_ART = ['ja', 'en', 'ko', 'zh'] as const;
+/** 解説記事(と図・使い方・FAQ)がある言語。追加の言語は、記事・図・FAQがそろい自己レビューを終えたものから足す */
 export const ARTICLE_LANGS = ['ja', 'en', 'ko', 'zh'] as const;
-export type ArtLang = (typeof ARTICLE_LANGS)[number];
+/** 追加の言語に載せる記事: 日本の制度や硬貨に依存せず、どの国の読者にも役立つ12本 */
+export const GLOBAL_SLUGS = ['keisha-warikan', 'joshi-futan', 'sekai-warikan', 'going-dutch', 'warikan-rekishi', 'nomanai-hito', 'jun-arukoru', 'kanji-shukin-tips', 'enkai-cancel', 'drive-warikan', 'kousei-haibun', 'kaihi-takasugi'] as const;
+export const hasSlug = (lang: Lang, slug: string) => (CORE_ART as readonly string[]).includes(lang) || (GLOBAL_SLUGS as readonly string[]).includes(slug);
+
 /** 画面(計算・使い方・計算方法)がある言語。URLは ja が `/`、ほかは `/<lang>/` */
-export const LANGS = [...ARTICLE_LANGS, 'zh-tw', 'id', 'vi', 'th', 'ms', 'fil', 'hi', 'es', 'pt', 'fr', 'de', 'ru', 'tr'] as const;
+export const LANGS = [...ARTICLE_LANGS, 'zh-tw', 'id', 'vi', 'th', 'ms', 'fil', 'hi', 'es', 'pt', 'fr', 'de', 'ru', 'tr', 'it', 'pl', 'ar'] as const;
 export type Lang = (typeof LANGS)[number];
+export type ArtLang = Lang;
 export const NEW_LANGS = LANGS.filter((l) => !(ARTICLE_LANGS as readonly string[]).includes(l));
 
 export const HTML_LANG: Record<Lang, string> = {
-  ja: 'ja', en: 'en', ko: 'ko', zh: 'zh-Hans', 'zh-tw': 'zh-Hant', id: 'id', vi: 'vi', th: 'th', ms: 'ms', fil: 'fil', hi: 'hi', es: 'es', pt: 'pt', fr: 'fr', de: 'de', ru: 'ru', tr: 'tr',
+  ja: 'ja', en: 'en', ko: 'ko', zh: 'zh-Hans', 'zh-tw': 'zh-Hant', id: 'id', vi: 'vi', th: 'th', ms: 'ms', fil: 'fil', hi: 'hi', es: 'es', pt: 'pt', fr: 'fr', de: 'de', ru: 'ru', tr: 'tr', it: 'it', pl: 'pl', ar: 'ar',
 };
 export const LANG_NAME: Record<Lang, string> = {
-  ja: '日本語', en: 'English', ko: '한국어', zh: '简体中文', 'zh-tw': '繁體中文', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', th: 'ไทย', ms: 'Bahasa Melayu', fil: 'Filipino', hi: 'हिन्दी', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', tr: 'Türkçe',
+  ja: '日本語', en: 'English', ko: '한국어', zh: '简体中文', 'zh-tw': '繁體中文', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', th: 'ไทย', ms: 'Bahasa Melayu', fil: 'Filipino', hi: 'हिन्दी', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', tr: 'Türkçe', it: 'Italiano', pl: 'Polski', ar: 'العربية',
 };
 /** 切替の先頭に常に出す言語(固定) */
+/** 右から左に書く言語 */
+export const RTL: readonly Lang[] = ['ar'];
 export const CORE_LANGS: readonly Lang[] = ['en', 'ja', 'zh', 'ko'];
 /** そのパスのページがある言語(解説記事・FAQは記事のある言語だけ) */
-export const langsFor = (path: string): readonly Lang[] => (/^\/(column|faq|guide)\//.test(path) ? ARTICLE_LANGS : LANGS);
+export const langsFor = (path: string): readonly Lang[] => {
+  const m = /^\/column\/([^/]+)\/$/.exec(path);
+  if (m) return (ARTICLE_LANGS as readonly Lang[]).filter((l) => hasSlug(l, m[1]!));
+  return /^\/(column|faq|guide)\//.test(path) ? ARTICLE_LANGS : LANGS;
+};
 
 export interface Dict {
   brand: string;
@@ -50,6 +62,8 @@ export interface GuideText {
   title: string; description: string; h1: string; lead: string;
   pins: [string, string, string, string, string, string];
   tryIt: string; done: string;
+  /** 吹き出しの [手順, 前へ, 次へ]。省略時は組み込みの4言語 */
+  nav?: [string, string, string];
 }
 export interface CalcPageText {
   title: string; description: string; h1: string; lead: string;

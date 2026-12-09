@@ -1,5 +1,8 @@
 /** 記事の図(すべてこのサイト用に作ったオリジナルのSVG。写真や他サイトの画像は使わない)。4言語対応。 */
-import type { ArtLang as Lang } from '../../i18n';
+import type { Lang } from '../../i18n';
+import { PACKS } from './packs';
+
+type Core = 'ja' | 'en' | 'ko' | 'zh';
 
 const P = '#0f766e';
 const L = '#e6f2f0';
@@ -119,7 +122,7 @@ const BUILD: Record<FigId, Build> = {
 };
 
 /** 図ごとの文字: [alt, caption, ...本文] を言語別に持つ。 */
-const TEXT: Record<FigId, Record<Lang, S>> = {
+const TEXT: Record<FigId, Record<Core, S>> = {
   keisha: {
     ja: ['10人の棒グラフ。幹事2人は1,700円、ほかの8人は3,400円。', '30,000円・10人・幹事2人が半額のとき(100円単位に切り上げ)。', '1人あたりの金額(30,000円・10人)', '幹事', '幹事2人=半額 / ほかの8人=同額'],
     en: ['Bar chart of 10 people: 2 organizers pay ¥1,700 each, the other 8 pay ¥3,400 each.', '¥30,000 for 10 people, 2 organizers at half price (rounded up to ¥100).', 'Amount per person (¥30,000 / 10 people)', 'Org.', '2 organizers = half / other 8 = equal'],
@@ -207,7 +210,7 @@ const TEXT: Record<FigId, Record<Lang, S>> = {
 };
 
 /** 記事内の追加図(計算例・流れ・棒グラフ)。文字は4言語、数値は共通。 */
-export interface Extra { kind: 'calc' | 'flow' | 'bars'; values?: number[]; unit?: string; hi?: number; text: Record<Lang, S> }
+export interface Extra { kind: 'calc' | 'flow' | 'bars'; values?: number[]; unit?: string; hi?: number; text: Record<Core, S> }
 
 const calc = (s: S, hi: number) => {
   const rows = s.slice(1);
@@ -236,14 +239,20 @@ const bars = (s: S, v: number[], unit: string, hi: number) => {
   }).join(''));
 };
 
-export function extraFigure(e: Extra, lang: Lang): Figure {
-  const t = e.text[lang];
+const pick = (core: Partial<Record<Core, S>> | undefined, lang: Lang, key: string, kind: 'fig' | 'extra'): S => {
+  const t = (core as Partial<Record<string, S>> | undefined)?.[lang] ?? PACKS[lang]?.[kind][key];
+  if (!t) throw new Error(`figure text missing: ${key} (${lang})`);
+  return t;
+};
+
+export function extraFigure(e: Extra, lang: Lang, key = ''): Figure {
+  const t = pick(e.text, lang, key, 'extra');
   const s = t.slice(2);
   const svg = e.kind === 'calc' ? calc(s, e.hi ?? 99) : e.kind === 'flow' ? flow(s) : bars(s, e.values ?? [], e.unit ?? '', e.hi ?? -1);
   return { alt: t[0]!, caption: t[1]!, svg };
 }
 
 export function figure(id: FigId, lang: Lang): Figure {
-  const t = TEXT[id][lang];
+  const t = pick(TEXT[id], lang, id, 'fig');
   return { alt: t[0]!, caption: t[1]!, svg: BUILD[id](t.slice(2)) };
 }

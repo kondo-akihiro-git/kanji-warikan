@@ -1,6 +1,6 @@
 // 通貨ごとの設定。計算はすべて1つの通貨の整数(補助単位なし)で行い、通貨を混ぜない。
 // きざみ・利益のボタンは、その通貨でよく使う区切りのよい金額にしている。
-export const CURRENCIES = ['JPY', 'USD', 'EUR', 'GBP', 'KRW', 'CNY', 'AUD', 'CAD', 'TWD', 'IDR', 'VND', 'THB', 'MYR', 'PHP', 'INR', 'BRL', 'TRY', 'RUB'] as const;
+export const CURRENCIES = ['JPY', 'USD', 'EUR', 'GBP', 'KRW', 'CNY', 'AUD', 'CAD', 'TWD', 'IDR', 'VND', 'THB', 'MYR', 'PHP', 'INR', 'BRL', 'TRY', 'RUB', 'PLN', 'SAR'] as const;
 export type Cur = (typeof CURRENCIES)[number];
 
 interface CurInfo { sym: string; units: number[]; unit: number; chips: number[]; ex: number }
@@ -22,18 +22,20 @@ export const CUR: Record<Cur, CurInfo> = {
   INR: { sym: '₹', units: [1, 5, 10, 50, 100], unit: 10, chips: [0, 100, 200, 500], ex: 6000 },
   BRL: { sym: 'R$', units: [1, 5, 10], unit: 1, chips: [0, 10, 20, 50], ex: 800 },
   TRY: { sym: '₺', units: [1, 5, 10, 50, 100], unit: 10, chips: [0, 50, 100, 200], ex: 3000 },
+  PLN: { sym: 'zł', units: [1, 5, 10, 50], unit: 5, chips: [0, 20, 50, 100], ex: 1200 },
+  SAR: { sym: 'SAR', units: [1, 5, 10, 50, 100], unit: 10, chips: [0, 20, 50, 100], ex: 1000 },
   RUB: { sym: '₽', units: [10, 50, 100, 500, 1000], unit: 100, chips: [0, 500, 1000, 2000], ex: 12000 },
 };
 /** 言語ごとの最初の通貨 */
 export const LANG_CUR: Record<string, Cur> = {
-  ja: 'JPY', en: 'USD', ko: 'KRW', zh: 'CNY', 'zh-tw': 'TWD', id: 'IDR', vi: 'VND', th: 'THB', ms: 'MYR', fil: 'PHP', hi: 'INR', es: 'EUR', pt: 'BRL', fr: 'EUR', de: 'EUR', ru: 'RUB', tr: 'TRY',
+  ja: 'JPY', en: 'USD', ko: 'KRW', zh: 'CNY', 'zh-tw': 'TWD', id: 'IDR', vi: 'VND', th: 'THB', ms: 'MYR', fil: 'PHP', hi: 'INR', es: 'EUR', pt: 'BRL', fr: 'EUR', de: 'EUR', ru: 'RUB', tr: 'TRY', it: 'EUR', pl: 'PLN', ar: 'SAR',
 };
 /** 通貨の切替で、言語ごとに最初に見せる通貨(残りは「ほかの通貨」に畳む) */
 export const LANG_CURS: Record<string, Cur[]> = {
   ja: ['JPY', 'USD', 'EUR', 'KRW', 'CNY'], en: ['USD', 'EUR', 'GBP', 'JPY', 'AUD'], ko: ['KRW', 'JPY', 'USD', 'EUR', 'CNY'], zh: ['CNY', 'USD', 'JPY', 'EUR', 'TWD'],
   'zh-tw': ['TWD', 'JPY', 'USD', 'CNY', 'KRW'], id: ['IDR', 'MYR', 'USD', 'JPY', 'EUR'], vi: ['VND', 'USD', 'JPY', 'THB', 'EUR'], th: ['THB', 'USD', 'JPY', 'VND', 'MYR'],
   ms: ['MYR', 'IDR', 'USD', 'JPY', 'THB'], fil: ['PHP', 'USD', 'JPY', 'EUR', 'KRW'], hi: ['INR', 'USD', 'EUR', 'GBP', 'JPY'],
-  fr: ['EUR', 'USD', 'GBP', 'JPY', 'CAD'], de: ['EUR', 'USD', 'GBP', 'JPY', 'TRY'], ru: ['RUB', 'USD', 'EUR', 'JPY', 'CNY'], tr: ['TRY', 'EUR', 'USD', 'GBP', 'JPY'],
+  fr: ['EUR', 'USD', 'GBP', 'JPY', 'CAD'], de: ['EUR', 'USD', 'GBP', 'JPY', 'TRY'], ru: ['RUB', 'USD', 'EUR', 'JPY', 'CNY'], tr: ['TRY', 'EUR', 'USD', 'GBP', 'JPY'], it: ['EUR', 'USD', 'GBP', 'JPY', 'CAD'], pl: ['PLN', 'EUR', 'USD', 'GBP', 'JPY'], ar: ['SAR', 'USD', 'EUR', 'GBP', 'JPY'],
 };
 export const isCur = (v: unknown): v is Cur => typeof v === 'string' && (CURRENCIES as readonly string[]).includes(v);
 

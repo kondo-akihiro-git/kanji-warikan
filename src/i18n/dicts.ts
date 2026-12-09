@@ -5,6 +5,12 @@ import { ko } from './ko';
 import { zh } from './zh';
 import { build } from './more';
 import { LANGS } from './index';
+import { PACKS } from '../features/column/packs';
 
 const base: Partial<Record<Lang, Dict>> = { ja, en, ko, zh };
-export const DICTS = Object.fromEntries(LANGS.map((l) => [l, base[l] ?? build(l)])) as Record<Lang, Dict>;
+function make(l: Lang): Dict {
+  const d = base[l] ?? build(l);
+  const p = PACKS[l]?.dict;
+  return p ? { ...d, ...p, nav: { ...d.nav, ...p.nav } } : d;
+}
+export const DICTS = Object.fromEntries(LANGS.map((l) => [l, make(l)])) as Record<Lang, Dict>;
