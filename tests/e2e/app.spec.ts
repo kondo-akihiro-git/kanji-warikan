@@ -346,3 +346,16 @@ test('スマホ: 入力欄はすべて16px以上(iPhoneがフォーカス時に�
     els.filter((e) => (e as HTMLElement).offsetParent).map((e) => [e.id, parseFloat(getComputedStyle(e).fontSize)]).filter((x) => (x[1] as number) < 16));
   expect(small).toEqual([]);
 });
+
+test('スマホ: 枠の見出しと選択肢が重ならず6px以上あく', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'スマホのみ');
+  await page.goto('/');
+  for (const g of ['#g-profit', '#g-disc']) {
+    const gap = await page.$eval(g, (el) => {
+      const lg = el.querySelector('legend')!.getBoundingClientRect().bottom;
+      const top = Math.min(...[...el.querySelectorAll('.chip,.ctl')].map((c) => c.getBoundingClientRect().top));
+      return top - lg;
+    });
+    expect(gap).toBeGreaterThanOrEqual(6);
+  }
+});
