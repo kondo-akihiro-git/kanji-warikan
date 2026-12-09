@@ -335,8 +335,8 @@ if (saveBtn) {
   };
   fetch('/api/me', { credentials: 'same-origin' })
     .then((r) => (r.ok ? r.json() : null))
-    .then((me: { hasSettings?: boolean; settings?: Defaults } | null) => {
-      if (!me) {
+    .then((me: { email?: string | null; hasSettings?: boolean; settings?: Defaults } | null) => {
+      if (!me?.email) {
         $('save-signup').hidden = false;
         return;
       }

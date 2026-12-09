@@ -359,3 +359,17 @@ test('スマホ: 枠の見出しと選択肢が重ならず6px以上あく', asy
     expect(gap).toBeGreaterThanOrEqual(6);
   }
 });
+
+test('主要ページを開いてもブラウザにエラーが出ない(未ログイン)', async ({ page }) => {
+  const errs: string[] = [];
+  page.on('pageerror', (e) => errs.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  for (const p of ['/', '/en/', '/ar/', '/guide/', '/column/', '/account/', '/admin/', '/faq/', '/en/column/']) {
+    await page.goto(p);
+    await page.waitForTimeout(600);
+  }
+  await page.goto('/');
+  await page.fill('#expense', '30000');
+  await page.click('#go');
+  expect(errs).toEqual([]);
+});

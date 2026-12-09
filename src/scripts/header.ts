@@ -5,7 +5,8 @@ async function refresh(known?: boolean) {
   let on = known;
   if (on === undefined) {
     try {
-      on = (await fetch('/api/me', { credentials: 'same-origin' })).ok;
+      const r = await fetch('/api/me', { credentials: 'same-origin' });
+      on = r.ok && !!((await r.json()) as { email?: string | null }).email;
     } catch {
       on = false;
     }
