@@ -13,8 +13,10 @@ async function adminLogin(p: import('@playwright/test').Page) {
   await p.fill('#a-email', ADMIN);
   await p.fill('#a-pw', PW);
   await p.click('#auth-form button[type=submit]');
-  const ok = await p.locator('#dash').isVisible({ timeout: 3000 }).catch(() => false);
-  if (!ok) {
+  // 登録の結果(成功=マイページ / 登録済み=エラー表示)が出るまで待つ。isVisible は待たないため、
+  // 以前は応答前に「失敗」と判定して、隠れたログインタブを押し続け90秒止まっていた
+  await expect(p.locator('#dash').or(p.locator('#a-err:not(:empty)')).first()).toBeVisible();
+  if (!(await p.locator('#dash').isVisible())) {
     await p.click('[data-mode="login"]');
     await p.click('#auth-form button[type=submit]');
     await expect(p.locator('#dash')).toBeVisible();
