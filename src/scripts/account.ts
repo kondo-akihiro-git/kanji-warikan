@@ -167,7 +167,8 @@ async function savePending() {
 }
 
 async function start() {
-  const me = await api<Me>('GET', '/api/me');
+  const res = await api<Me>('GET', '/api/me');
+  const me = { ...res, ok: res.ok && !!res.body.email };
   window.dispatchEvent(new CustomEvent('kw-auth', { detail: me.ok }));
   $('auth').hidden = me.ok;
   if (!me.ok) {

@@ -6,7 +6,8 @@ import { logEvent } from '../_lib/log';
 
 export const onRequestGet: Handler = async (c) => {
   const u = await currentUser(c);
-  if (!u) return fail(401, 'unauthorized');
+  // 未ログインは正常な状態なので200で返す(401だとブラウザの開発者画面に毎ページ赤いエラーが出るため)
+  if (!u) return json({ email: null });
   const row = await c.env.DB.prepare('SELECT json FROM user_settings WHERE user_id = ?').bind(u.id).first<{ json: string }>();
   let settings = null;
   try { settings = row ? parseSettings(JSON.parse(row.json)) : null; } catch { settings = null; }

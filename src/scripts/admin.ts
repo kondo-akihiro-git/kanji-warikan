@@ -182,8 +182,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) =>
 );
 
 async function start() {
-  const me = await api<{ email: string; admin: boolean }>('GET', '/api/me');
-  const ok = me.ok && me.body.admin;
+  const res = await api<{ email: string | null; admin?: boolean }>('GET', '/api/me');
+  const me = { ...res, ok: res.ok && !!res.body.email };
+  const ok = me.ok && !!me.body.admin;
   $('ad-main').hidden = !ok;
   $('ad-login').hidden = ok;
   if (me.ok && !me.body.admin) $('ad-err').textContent = 'このアカウントには管理者権限がありません。';
