@@ -67,7 +67,6 @@ const moreCur = CURRENCIES.filter((c) => !popCur.includes(c));
   </nav>
 </div></header>
 <main class={wide ? 'wrap wide' : 'wrap'}><slot /></main>
-<script>import '../scripts/logo.ts';</script>
 {lang === 'ja' && <script>import '../scripts/header.ts';</script>}
 {!onlyJa && <script>import '../scripts/cur.ts';</script>}
 {!onlyJa && <script>import '../scripts/lang.ts';</script>}

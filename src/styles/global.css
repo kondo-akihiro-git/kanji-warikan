@@ -441,6 +441,7 @@ body:has(.acct[data-loading]) footer.site{visibility:hidden}
 .stat b.mk{width:fit-content}
 .bar>.seg-profit,.bar>.seg-org{flex:none;min-width:max-content;padding:0 6px}
 .flowsvg{min-width:900px}
-/* ロゴ: ジョッキの底を文字の下端にそろえる(--logo-drop は文字の下端が基準線より下に出る分) */
-.brand{display:inline-flex;align-items:baseline;gap:3px}
-.brand .logo{height:1.25em;width:auto;transform:translateY(var(--logo-drop,.086em))}
+/* ロゴ: 「幹事ワリカン」の下にジョッキと同じ黄色のマーカー。ジョッキの底はマーカーの下端にそろえる */
+.brand{display:inline-flex;align-items:flex-end;gap:3px}
+.brand span{line-height:1.02;padding:0 2px;background:linear-gradient(transparent 66%,#fde68a 66%)}
+.brand .logo{height:1.3em;width:auto;display:block}
