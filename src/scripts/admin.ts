@@ -13,7 +13,7 @@ const TYPES: Record<string, string> = {
 };
 const label = (t: string) => TYPES[t] ?? t;
 /** ページ送り(前へ・次へ)。一覧APIは ?page= で取得する */
-function pager(el: HTMLElement, page: number, hasMore: boolean, go: (p: number) => void) {
+function pager(el: HTMLElement, page: number, pages: number, hasMore: boolean, go: (p: number) => void) {
   el.textContent = '';
   if (page === 1 && !hasMore) return;
   const b = (t: string, p: number, on: boolean) => {
@@ -23,7 +23,7 @@ function pager(el: HTMLElement, page: number, hasMore: boolean, go: (p: number) 
     x.addEventListener('click', () => go(p));
     return x;
   };
-  el.append(b('← 前へ', page - 1, page > 1), h('span', 'note nw', `${page}ページ`), b('次へ →', page + 1, hasMore));
+  el.append(b('← 前へ', page - 1, page > 1), h('span', 'note nw', `${page} / ${pages}ページ`), b('次へ →', page + 1, hasMore));
 }
 
 function table(el: HTMLElement, head: string[], rows: Array<Array<string | HTMLElement>>) {
@@ -77,7 +77,7 @@ async function loadOverview() {
 
 interface UserRow { id: string; email: string; createdAt: number; lastLogin: number | null; loginCount: number; events: number; profits?: Array<{ currency: string; profit: number }> }
 async function loadUsers(page = 1) {
-  const r = await api<{ users: UserRow[]; page: number; hasMore: boolean }>('GET', `/api/admin/users?page=${page}`);
+  const r = await api<{ users: UserRow[]; page: number; pages: number; hasMore: boolean }>('GET', `/api/admin/users?page=${page}`);
   if (!r.ok) return;
   table($('users-table'), ['メール', '登録日', '最終ログイン', 'ログイン回数', '保存数', '利益合計(集金済み)', ''],
     r.body.users.map((u) => {
@@ -86,7 +86,7 @@ async function loadUsers(page = 1) {
       b.addEventListener('click', () => void showUser(u.id));
       return [u.email, fmtDate(u.createdAt), fmtDate(u.lastLogin), String(u.loginCount), String(u.events), sums(u.profits), b];
     }));
-  pager($('users-pager'), r.body.page, r.body.hasMore, (p) => void loadUsers(p));
+  pager($('users-pager'), r.body.page, r.body.pages, r.body.hasMore, (p) => void loadUsers(p));
 }
 async function showUser(id: string) {
   const r = await api<{ user: UserRow; events: Ev[]; logs: Array<{ at: number; type: string; path: string | null; meta: string | null }> }>('GET', `/api/admin/users/${id}`);
@@ -102,11 +102,11 @@ async function showUser(id: string) {
 
 async function loadLogs(page = 1) {
   const t = $<HTMLSelectElement>('log-type').value;
-  const r = await api<{ page: number; hasMore: boolean; logs: Array<{ at: number; type: string; email: string | null; anon: string | null; path: string | null; lang: string | null; meta: string | null }> }>('GET', `/api/admin/logs?page=${page}${t ? `&type=${encodeURIComponent(t)}` : ''}`);
+  const r = await api<{ page: number; pages: number; hasMore: boolean; logs: Array<{ at: number; type: string; email: string | null; anon: string | null; path: string | null; lang: string | null; meta: string | null }> }>('GET', `/api/admin/logs?page=${page}${t ? `&type=${encodeURIComponent(t)}` : ''}`);
   if (!r.ok) return;
   table($('logs-table'), ['日時', '種類', '利用者/端末', 'ページ', '詳細'],
     r.body.logs.map((l) => [fmtDate(l.at), label(l.type), l.email ?? (l.anon ? `端末 ${l.anon}` : '—'), l.path ?? '', l.type === 'mail' ? '(テスト送信)' : (l.meta ?? '')]));
-  pager($('logs-pager'), r.body.page, r.body.hasMore, (p) => void loadLogs(p));
+  pager($('logs-pager'), r.body.page, r.body.pages, r.body.hasMore, (p) => void loadLogs(p));
 }
 const sel = $<HTMLSelectElement>('log-type');
 for (const [k, v] of Object.entries(TYPES)) if (k !== 'mail') sel.append(new Option(v, k));
@@ -118,10 +118,10 @@ interface Acc {
   paths: Array<{ method: string; path: string; n: number; bad: number; ms: number }>;
   errors: Array<{ at: number; method: string; path: string; status: number; country: string | null; err: string | null }>;
   recent: Array<{ at: number; method: string; path: string; status: number; ms: number; country: string | null }>;
-  page: number; hasMore: boolean;
+  page: number; pages: number; hasMore: boolean; pathsPage: number; pathsPages: number; pathsMore: boolean;
 }
-async function loadAccess(page = 1) {
-  const r = await api<Acc>('GET', `/api/admin/requests?page=${page}`);
+async function loadAccess(page = 1, ppage = 1) {
+  const r = await api<Acc>('GET', `/api/admin/requests?page=${page}&ppage=${ppage}`);
   if (!r.ok) return;
   const a = r.body;
   const n = (span: string | null, test: (c: number) => boolean) => a.cls.filter((x) => (span ? x.span === span : true) && test(x.cls)).reduce((s, x) => s + x.n, 0);
@@ -146,7 +146,8 @@ async function loadAccess(page = 1) {
   for (const x of a.countries) co.append(h('div', 'an-row', h('span', 'an-l', x.country), bar((x.n / cm) * 100, 'var(--c-guest)'), h('span', 'an-v', `${x.n}回`)));
   table($('ac-paths'), ['API', '回数', 'うち失敗', '平均(ミリ秒)'], a.paths.map((x) => [`${x.method} ${x.path}`, String(x.n), String(x.bad), String(x.ms)]));
   table($('ac-recent'), ['日時', 'API', '状態', '時間', '国'], a.recent.map((x) => [fmtDate(x.at), `${x.method} ${x.path}`, String(x.status), `${x.ms}ms`, x.country ?? '不明']));
-  pager($('ac-pager'), a.page, a.hasMore, (p) => void loadAccess(p));
+  pager($('ac-ppager'), a.pathsPage, a.pathsPages, a.pathsMore, (p) => void loadAccess(a.page, p));
+  pager($('ac-pager'), a.page, a.pages, a.hasMore, (p) => void loadAccess(p, a.pathsPage));
 }
 
 // ---- 直近7日のまとめ(まず見る数字は黄色で強調) ----
@@ -165,7 +166,7 @@ async function loadReport() {
   const hi = $('rp-hints');
   hi.textContent = '';
   hi.append(h('p', 'rp-h', h('b', '', 'まず確認すること')));
-  o.hints.forEach((t, i) => hi.append(h('p', i === 0 ? 'rp-h mk' : 'rp-h', `・${t}`)));
+  o.hints.forEach((t, i) => hi.append(h('p', 'rp-h', i === 0 ? h('span', 'mk', `・${t}`) : `・${t}`)));
   const ls = $('rp-lists');
   ls.textContent = '';
   for (const l of o.lists) {

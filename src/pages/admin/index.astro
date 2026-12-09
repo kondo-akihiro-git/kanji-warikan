@@ -17,7 +17,7 @@ import AdminScreens from '../../components/AdminScreens.astro';
   </section>
   <section id="ad-main" hidden>
     <p class="who-line"><span class="who-id">ログイン中: <b id="ad-who"></b></span><span class="who-act"><a href="/account/">マイページ</a> <button type="button" id="ad-logout" class="linkbtn">ログアウト</button></span></p>
-    <nav class="tabs" role="tablist" aria-label="管理メニュー">
+    <nav class="tabs one" role="tablist" aria-label="管理メニュー">
       <button type="button" class="chip" data-tab="overview" aria-pressed="true">概要</button>
       <button type="button" class="chip" data-tab="users" aria-pressed="false">登録者</button>
       <button type="button" class="chip" data-tab="logs" aria-pressed="false">操作の記録</button>
@@ -71,7 +71,8 @@ import AdminScreens from '../../components/AdminScreens.astro';
       <section class="sec"><h2>サイトのエラー(直近7日)</h2><div id="ac-errors" class="an" style="overflow:auto"></div></section>
       <div class="cards">
         <section class="sec"><h2>国・地域(直近7日)</h2><div id="ac-countries" class="an"></div></section>
-        <section class="sec"><h2>よく使われた通信(直近7日)</h2><div class="an" style="overflow:auto"><table id="ac-paths" class="tbl"></table></div></section>
+        <section class="sec"><h2>よく使われた通信(直近7日)</h2><div class="an" style="overflow:auto"><table id="ac-paths" class="tbl"></table></div>
+          <div class="pager" id="ac-ppager"></div></section>
       </div>
       <section class="sec"><h2>最近の通信</h2><div class="an" style="overflow:auto"><table id="ac-recent" class="tbl"></table></div>
         <div class="pager" id="ac-pager"></div></section>

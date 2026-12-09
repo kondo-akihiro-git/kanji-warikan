@@ -33,6 +33,13 @@ if (menu && near && head) {
   byTz.forEach(add);
   if (picks.length) {
     for (const l of picks.slice(0, 4)) near.append(links.get(l)!.cloneNode(true));
+    // フッター: よく使う言語に加えて、住んでいる地域に近い言語を2つまで
+    const foot = document.getElementById('foot-near');
+    for (const l of picks.slice(0, 2)) {
+      const a = links.get(l)!.cloneNode(true) as HTMLAnchorElement;
+      a.removeAttribute('aria-current');
+      foot?.append(a);
+    }
     near.hidden = false;
     head.hidden = false;
   }
