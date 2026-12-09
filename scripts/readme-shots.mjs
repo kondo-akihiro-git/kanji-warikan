@@ -38,6 +38,7 @@ await p.fill('#profit', '3000');
 await p.click('#disc [data-v="100"]');
 await p.click('#go');
 await wait();
+await p.evaluate(() => document.querySelectorAll('.toast').forEach((e) => e.remove()));
 await p.screenshot({ path: `${OUT}/calc-input.png`, fullPage: true });
 
 // 仮アカウントで記録を作り、マイページを撮る

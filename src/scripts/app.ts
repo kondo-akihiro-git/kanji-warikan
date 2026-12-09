@@ -132,6 +132,8 @@ copyBtn?.addEventListener('click', async () => {
     ta.remove();
   }
   $('copy-done').textContent = ok ? 'コピーしました' : 'コピーできませんでした';
+  copyBtn.classList.toggle('done', ok);
+  setTimeout(() => { $('copy-done').textContent = ''; copyBtn.classList.remove('done'); }, 2000);
 });
 
 function show(input: CalcInput, r: CalcResult) {

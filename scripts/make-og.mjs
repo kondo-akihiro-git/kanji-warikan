@@ -4,9 +4,9 @@
 import { chromium } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 
-// ロゴ: ジョッキ + 「幹事ワリカン」(下にジョッキと同じ黄色のマーカー。ジョッキの底はマーカーの下端にそろえる)
+// ロゴ: ジョッキ + 「幹事ワリ÷カン」(ヘッダーと同じ。ジョッキは底を文字の下端より気持ち下に)
 const logoSrc = `data:image/svg+xml;base64,${readFileSync('public/logo.svg').toString('base64')}`;
-const brand = (extra = '') => `<span style="display:inline-flex;align-items:flex-end;gap:0.22em"><img src="${logoSrc}" style="height:1.3em;width:1.12em;flex:none;display:block"><span style="line-height:1.02;padding:0 0.08em;color:#fff;background:linear-gradient(transparent 66%,#fde68a 66%)">幹事ワリカン</span>${extra}</span>`;
+const brand = () => `<span style="display:inline-flex;align-items:baseline;gap:0.04em;color:#fff"><img src="${logoSrc}" style="height:1.25em;width:1.08em;flex:none;transform:translateY(.13em)"><span>幹事ワリ<b style="color:#fde68a;font-weight:800;margin:0 -.12em;display:inline-block">÷</b>カン</span></span>`;
 
 const slugs = readdirSync('dist/column', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 const b = await chromium.launch();

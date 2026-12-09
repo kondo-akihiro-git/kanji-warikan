@@ -66,12 +66,15 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
     <div><span class="who">{t.guest}</span><span class="n" id="r-guest">{res ? f(res.guestPrice) : '…'}</span></div>
     <div><span class="who">{t.organizer}</span><span class="n org" id="r-org">{res ? f(res.organizerPrice) : '…'}</span></div>
   </div>
-  <div class="warns" id="warns"><div class="wl"><span class="msg" id="err" role="alert"></span><span class="w" id="w-price">{w && w.level > 0 ? t.w[w.level - 1]!.replace('{r}', w.ratio) : ''}</span><span class="w" id="w-profit"></span></div>{lang === 'ja' && !demo && <div class="copyrow"><button type="button" id="copy-msg" class="copybtn" title="LINEなどに貼れる連絡用の文章をコピーします" hidden>連絡文をコピー</button><span id="copy-done" role="status"></span></div>}</div>
+  <div class="warns" id="warns"><div class="wl"><span class="msg" id="err" role="alert"></span><span class="w" id="w-price">{w && w.level > 0 ? t.w[w.level - 1]!.replace('{r}', w.ratio) : ''}</span><span class="w" id="w-profit"></span></div></div>
+  <div class="sumrow">
   <dl class="sum">
     <dt>{t.base}</dt><dd id="r-base">{res ? f(res.basePrice) : '…'}</dd>
     <dt>{t.collected}</dt><dd id="r-col">{res ? f(res.collected) : '…'}</dd>
     <dt>{t.profitAll}</dt><dd><span id="r-ap">{res ? f(res.actualProfit) : '…'}</span> <small id="r-apt">{res ? t.target.replace('{v}', f(res.targetProfitTotal)) : ''}</small></dd>
   </dl>
+  {lang === 'ja' && !demo && <div class="copyrow"><span id="copy-done" role="status"></span><button type="button" id="copy-msg" class="copyicon" title="結果をコピー(LINEなどに貼れます)" aria-label="結果をコピー(LINEなどに貼れます)" hidden><svg class="cp" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="ok" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></div>}
+  </div>
 </section>
 {!demo && (
 <div class="after">
