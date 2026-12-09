@@ -109,6 +109,15 @@ export function clearHistory(store: Partial<Store> | undefined = safeStore()): v
   }
 }
 
+/** 履歴を丸ごと置き換える(ログイン中に、ほかの端末と同じ履歴にそろえるとき) */
+export function replaceHistory(list: Saved[], store: Partial<Store> | undefined = safeStore()): void {
+  try {
+    store?.setItem?.(HISTORY_KEY, JSON.stringify(list.slice(0, MAX_HISTORY)));
+  } catch {
+    /* 無視 */
+  }
+}
+
 function safeStore(): Storage | undefined {
   try {
     return typeof localStorage === 'undefined' ? undefined : localStorage;

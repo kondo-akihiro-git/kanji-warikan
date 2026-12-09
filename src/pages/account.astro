@@ -7,7 +7,7 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
   <h1>マイページ</h1>
   <section id="auth" hidden>
     <p class="note ok" id="pending-note" hidden>登録(またはログイン)すると、さっきの計算結果が自動で記録されます。</p>
-    <p class="sub-lead">登録すると、計算した飲み会を保存して、月ごと・年ごとの利益をまとめて確認できます。計算ページを開いたときの人数や割引も、自分用に決めておけます。</p>
+    <p class="sub-lead">登録すると、計算した飲み会を保存して、<b class="mk">月ごと・年ごとの利益をまとめて確認</b>できます。スマホ・PCなど、どの端末からでも同じ記録を見られ、CSVファイルでも保存できます。計算ページを開いたときの人数や割引も、自分用に決めておけます。</p>
     <div class="seg" role="tablist" aria-label="ログインと新規登録">
       <button type="button" class="chip" role="tab" data-mode="login" aria-pressed="true">ログイン</button>
       <button type="button" class="chip" role="tab" data-mode="register" aria-pressed="false">新規登録(無料)</button>
@@ -40,7 +40,7 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
     </div>
   </section>
   <section id="dash" hidden>
-    <p class="who-line"><span id="d-email"></span> <span><a id="admin-link" href="/admin/" hidden>管理画面</a> <button type="button" id="d-logout" class="linkbtn">ログアウト</button></span></p>
+    <p class="who-line"><span>ログイン中のアカウント: <b id="d-email"></b></span> <span class="who-act"><a id="admin-link" href="/admin/" hidden>管理画面</a> <button type="button" id="d-logout" class="linkbtn">ログアウト</button></span></p>
     <nav class="tabs" role="tablist" aria-label="マイページのメニュー">
       <button type="button" class="chip" data-p="saved" aria-pressed="true">記録した飲み会</button>
       <button type="button" class="chip" data-p="analysis" aria-pressed="false">集計</button>
@@ -48,8 +48,9 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
       <button type="button" class="chip" data-p="account" aria-pressed="false">アカウント</button>
     </nav>
     <div id="p-saved" class="panel">
-      <p class="note">計算ページの「この結果をマイページに記録」で追加できます。計算し直して何度記録してもかまいません。<b>実際に集金した記録</b>に「集金した」のチェックを入れると、「集計」に反映されます。記録は5年で自動削除されます。</p>
+      <p class="note">名前を押すと、計算に使った設定を確認でき、同じ設定で計算し直せます。計算ページの「この結果をマイページに記録」で追加できます。計算し直して何度記録してもかまいません。<b class="mk">実際に集金した記録</b>に「集金した」のチェックを入れると、「集計」に反映されます。記録は5年で自動削除されます。</p>
       <p class="note ok" id="pending-msg" role="status"></p>
+      <p class="ev-tools"><button type="button" id="csv-dl" class="chip" hidden>記録をCSVファイルで保存(Excelなどで開けます)</button></p>
       <ul id="ev-list" class="evl"></ul>
       <p class="note" id="ev-empty" hidden>まだ記録がありません。<a href="/">計算ページ</a>で計算して記録してください。</p>
     </div>

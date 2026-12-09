@@ -24,6 +24,7 @@ export const onRequestDelete: Handler = async (c) => {
     c.env.DB.prepare('DELETE FROM events WHERE user_id = ?').bind(u.id),
     c.env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
     c.env.DB.prepare('DELETE FROM user_settings WHERE user_id = ?').bind(u.id),
+    c.env.DB.prepare('DELETE FROM calc_history WHERE user_id = ?').bind(u.id),
     c.env.DB.prepare('DELETE FROM password_resets WHERE user_id = ?').bind(u.id),
     c.env.DB.prepare('UPDATE logs SET user_id = NULL WHERE user_id = ?').bind(u.id),
     c.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id),
