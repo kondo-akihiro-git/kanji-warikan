@@ -341,7 +341,7 @@ b,strong,h1,h2,h3{font-weight:600}
   .card{margin:4px 0}
   .r-top,.row.pr{margin-bottom:6px}
   label,.lbl{margin-bottom:2px}
-  .grp{margin:0 0 6px;padding:2px 8px 6px}
+  .grp{margin:0 0 6px;padding:6px 8px 6px}
   .sub{gap:6px}
   .opts{gap:6px}
   .btn{height:42px}
@@ -360,7 +360,7 @@ b,strong,h1,h2,h3{font-weight:600}
   :root{--h:34px}
   #f.card{padding:6px 8px 4px}
   .card{margin:3px 0}
-  .grp{padding:0 8px 5px;margin-bottom:5px}
+  .grp{padding:6px 8px 5px;margin-bottom:5px}
   .sub,.opts{gap:5px}
   .msg{line-height:1.2;min-height:1.2em;margin:0}
   .btn{height:40px}
@@ -394,11 +394,13 @@ b,strong,h1,h2,h3{font-weight:600}
 }
 /* さらに背の低い画面(高さ660px以下): 入力欄・ボタンの高さだけもう一段詰める(文字は小さくしない) */
 @media (max-width:559px) and (max-height:660px){
-  :root{--h:32px}
-  header.site .wrap{min-height:34px}
+  :root{--h:31px}
+  header.site .wrap{min-height:32px}
   h1.lead{margin:2px 0 1px}
-  .btn,.btn2{height:38px}
-  .grp{padding:0 8px 4px;margin-bottom:4px}
+  .btn,.btn2{height:36px}
+  .grp{padding:6px 8px 4px;margin-bottom:3px}
   .r-top,.row.pr{margin-bottom:4px}
 }
 .warns .w{white-space:nowrap}
+/* 濃い色の見出し(legend)と選択中の選択肢がくっつかないよう、選択肢同士も含め最低6pxあける */
+.opts,.sub{row-gap:6px}
