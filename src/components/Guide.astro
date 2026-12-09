@@ -19,7 +19,7 @@ const g = t.guidePage;
   <p><a class="cta" href={localePath(lang, '/')}>{g.tryIt}</a></p>
   <section class="card feat" aria-labelledby="feat-h">
     <h2 id="feat-h">{t.feat.h}</h2>
-    <ul>{t.feat.items.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+    <ul>{t.feat.items.map(([a, b]) => <li><b class="mk">{a}</b><span>{b}</span></li>)}</ul>
     {t.feat.sampleH && (
     <div class="feat-sample" role="img" aria-label={t.feat.sampleH}>
       <p class="note">{t.feat.sampleH}</p>

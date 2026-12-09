@@ -33,7 +33,7 @@ const f = (n: number) => t.cur + n.toLocaleString('en-US');
   <ul class="keys"><li class="k-cost">{c.legend.cost}</li><li class="k-profit">{c.legend.profit}</li><li class="k-guest">{c.legend.guest}</li><li class="k-org">{c.legend.org}</li></ul>
   <ol class="ex">{c.exRows.map((x) => <li>{x}</li>)}</ol>
   </section>
-  <section class="sec"><h2>{c.noteH}</h2><ul class="notes">{c.notes.map((x, i) => <li>{i === 0 ? <b>{x}</b> : x}</li>)}</ul></section>
+  <section class="sec"><h2>{c.noteH}</h2><ul class="notes">{c.notes.map((x, i) => <li>{i === 0 ? <b class="mk">{x}</b> : x}</li>)}</ul></section>
   </div>
   <p><a class="cta" href={localePath(lang, '/')}>{t.guidePage.tryIt}</a></p>
   <ColumnLinks lang={lang} />

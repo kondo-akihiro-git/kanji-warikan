@@ -1,7 +1,7 @@
 import { maybeIn } from './common';
 import { calculate, LIMITS, type CalcInput, type CalcResult, type ErrItem, type ProfitMode } from '../features/calculator/calc';
 import { priceWarning, profitWarning } from '../features/calculator/warnings';
-import { addHistory, clearHistory, loadHistory, type Saved } from '../features/calculator/storage';
+import { addHistory, clearHistory, loadHistory, MAX_HISTORY, parseEntry, replaceHistory, type Saved } from '../features/calculator/storage';
 import { track as mtrack } from './measure';
 import { CUR, CUR_KEY, getCur, isCur, LANG_CUR, money, type Cur } from '../features/calculator/currency';
 
@@ -224,7 +224,51 @@ $('hist-close').addEventListener('click', () => dlg.close());
 $('hist-clear').addEventListener('click', () => {
   clearHistory();
   renderHistory();
+  pushHistory();
 });
+
+// ---- ログイン中は、計算履歴をサーバーにも保存し、スマホ・PCなど、どの端末でも同じ履歴にする ----
+const SYNC_KEY = 'kw_hist_user';
+let syncOn = false;
+function pushHistory() {
+  if (!syncOn) return;
+  void fetch('/api/history', {
+    method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ history: loadHistory() }),
+  }).catch(() => undefined);
+}
+async function syncHistory(email: string) {
+  const r = await fetch('/api/history', { credentials: 'same-origin' });
+  if (!r.ok) return;
+  const server = ((await r.json()) as { history?: unknown[] }).history?.map(parseEntry).filter((x): x is Saved => !!x) ?? [];
+  const key = (s: Saved) => `${s.at}|${s.cur ?? ''}|${JSON.stringify(s.input)}`;
+  let seen: string | null = null;
+  try { seen = localStorage.getItem(SYNC_KEY); } catch { /* 無視 */ }
+  // この端末で初めてログインしたときだけ、端末の履歴とサーバーの履歴を合わせる。2回目からはサーバーの履歴に合わせる
+  let list = server;
+  if (seen !== email) {
+    const m = new Map<string, Saved>();
+    for (const x of [...server, ...loadHistory()]) m.set(key(x), x);
+    list = [...m.values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, MAX_HISTORY);
+    try { localStorage.setItem(SYNC_KEY, email); } catch { /* 無視 */ }
+  }
+  replaceHistory(list);
+  syncOn = true;
+  renderHistory();
+  const t = document.getElementById('hist-t');
+  if (t && cfg.lang === 'ja') t.textContent = '計算履歴(ログイン中は、スマホ・PCなど、どの端末でも同じ履歴・最大20件)';
+  if (list.length !== server.length || list.some((x, i) => key(x) !== key(server[i]!))) pushHistory();
+}
+
+// ---- マイページの「この設定で計算する」から来たとき、その設定で計算する ----
+try {
+  const raw = localStorage.getItem('kw_restore');
+  if (raw) {
+    localStorage.removeItem('kw_restore');
+    const s = parseEntry(JSON.parse(raw));
+    if (s) queueMicrotask(() => { restore(s); $<HTMLFormElement>('f').requestSubmit(); });
+  }
+} catch { /* 無視 */ }
 dlg.addEventListener('click', (e) => {
   if (e.target === dlg) dlg.close();
 });
@@ -279,6 +323,7 @@ $('f').addEventListener('submit', (e) => {
       show(input, r);
       addHistory({ input, cur, guestPrice: r.guestPrice, organizerPrice: r.organizerPrice, collected: r.collected, at: new Date().toISOString() });
       renderHistory();
+      pushHistory();
     } else {
       err.textContent = msg(r.errors[0]);
     }
@@ -341,6 +386,8 @@ if (saveBtn) {
         return;
       }
       saveBtn.hidden = false;
+      document.getElementById('save-note')?.remove();
+      void syncHistory(me.email).catch(() => undefined);
       if (me.settings?.warnFrom !== undefined) state.warnFrom = me.settings.warnFrom;
       if (me.hasSettings && me.settings && !expense.value && !last) applyDefaults(me.settings);
     })

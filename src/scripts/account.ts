@@ -51,6 +51,42 @@ $('forgot-form').addEventListener('submit', async (e) => {
 });
 
 // ---- ダッシュボード ----
+const modeName = (m?: string) => (m === 'total' ? '幹事全員の合計' : '幹事1人あたり');
+/** 記録した飲み会の、計算に使った設定と結果 */
+function detailRows(e: Ev): [string, string][] {
+  const c = curOf(e);
+  const y = (n: number) => money(c, n);
+  return [
+    ['開催日', e.date], ['通貨', c], ['費用の合計', y(e.expense)], ['金額のきざみ', y(e.unit)],
+    ['総人数(幹事を含む)', `${e.people}人`], ['幹事の人数', `${e.organizers}人`],
+    ['幹事の利益', e.profitTarget === undefined ? '…' : `${modeName(e.profitMode)} ${y(e.profitTarget)}`],
+    ['幹事1人の割引', `${e.discount}%`], ['基本料金(費用÷人数)', y(e.basePrice)],
+    ['参加者1人の金額', y(e.guestPrice)], ['幹事1人の金額', y(e.organizerPrice)],
+    ['集まるお金の合計', y(e.collected)], ['利益の合計', y(e.profit)], ['集金した', e.paid === 1 ? 'はい' : 'いいえ'],
+  ];
+}
+/** 表計算ソフト(Excelなど)で開けるCSV。数式として動かないよう、記号で始まる値は ' を付ける */
+function toCsv(list: Ev[]): string {
+  const cell = (v: string | number) => {
+    let t = String(v);
+    if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`;
+    return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+  };
+  const head = ['名前', '開催日', '通貨', '費用の合計', '金額のきざみ', '総人数(幹事を含む)', '幹事の人数', '幹事の利益の指定', '幹事の利益(指定額)',
+    '幹事1人の割引(%)', '基本料金', '参加者1人の金額', '幹事1人の金額', '集まるお金の合計', '利益の合計', '集金した'];
+  const rows = list.map((e) => [e.name, e.date, curOf(e), e.expense, e.unit, e.people, e.organizers, modeName(e.profitMode), e.profitTarget ?? '',
+    e.discount, e.basePrice, e.guestPrice, e.organizerPrice, e.collected, e.profit, e.paid === 1 ? 'はい' : 'いいえ']);
+  return '\ufeff' + [head, ...rows].map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
+}
+$('csv-dl').addEventListener('click', () => {
+  if (!evs.length) return;
+  const d = new Date();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([toCsv(evs)], { type: 'text/csv;charset=utf-8' }));
+  a.download = `幹事ワリカン_記録_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 const els = () => ({ stats: $('stats'), month: $('an-month'), rate: $('an-rate'), price: $('an-price'), cur: document.getElementById('an-cur') });
 let evs: Ev[] = [];
 function renderList() {
@@ -78,12 +114,30 @@ function renderList() {
       void renderAnalysis(evs, els());
     });
     const paid = h('label', 'paidbox', cb, '集金した');
-    const li = h('li', e.paid === 1 ? 'ev paid' : 'ev', h('div', 'ev-m', h('b', '', e.name), h('small', '', ` ${e.date}`),
-      h('div', 'ev-s', `費用${yen(e.expense)}・${e.people}人(幹事${e.organizers}人)`),
-      h('div', 'ev-s', `参加者${yen(e.guestPrice)}・幹事${yen(e.organizerPrice)}・利益${yen(e.profit)}`)), h('div', 'ev-a', paid, del));
+    const reuse = h('button', 'chip', 'この設定で計算ページを開く') as HTMLButtonElement;
+    reuse.type = 'button';
+    reuse.addEventListener('click', () => {
+      try {
+        localStorage.setItem('kw_restore', JSON.stringify({
+          input: { expense: e.expense, people: e.people, organizers: e.organizers, discount: e.discount, profitMode: e.profitMode ?? 'perOrganizer', profit: e.profitTarget ?? 0, unit: e.unit },
+          cur: curOf(e), guestPrice: e.guestPrice, organizerPrice: e.organizerPrice, collected: e.collected, at: new Date().toISOString(),
+        }));
+      } catch { /* 保存できなくても移動はする */ }
+      location.href = '/';
+    });
+    const dl = h('dl', 'ev-dl');
+    for (const [k, v] of detailRows(e)) dl.append(h('dt', '', k), h('dd', '', v));
+    const det = h('details', 'ev-d',
+      h('summary', '', h('b', '', e.name), h('small', '', ` ${e.date}`),
+        h('div', 'ev-s', `費用${yen(e.expense)}・${e.people}人(幹事${e.organizers}人)`),
+        h('div', 'ev-s', `参加者${yen(e.guestPrice)}・幹事${yen(e.organizerPrice)}・利益${yen(e.profit)}`),
+        h('span', 'ev-open', '設定を見る')),
+      dl, reuse);
+    const li = h('li', e.paid === 1 ? 'ev paid' : 'ev', h('div', 'ev-m', det), h('div', 'ev-a', paid, del));
     ul.append(li);
   }
   $('ev-empty').hidden = evs.length > 0;
+  $<HTMLButtonElement>('csv-dl').hidden = evs.length === 0;
 }
 async function load() {
   const r = await api<{ events?: Ev[] }>('GET', '/api/events');

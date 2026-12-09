@@ -4,6 +4,7 @@ import { isCur, money, sym, type Cur } from '../features/calculator/currency';
 export interface Ev {
   id: string; name: string; date: string; expense: number; people: number; organizers: number; discount: number; unit: number;
   guestPrice: number; organizerPrice: number; basePrice: number; collected: number; profit: number; paid?: number; currency?: string;
+  profitMode?: 'perOrganizer' | 'total'; profitTarget?: number;
 }
 export interface AnEls { stats: HTMLElement; month: HTMLElement; rate: HTMLElement; price: HTMLElement; cur?: HTMLElement | null }
 

@@ -10,7 +10,7 @@ export const onRequestGet: Handler = async (c) => {
   const u = await currentUser(c);
   if (!u) return fail(401, 'unauthorized');
   const r = await c.env.DB.prepare(
-    `SELECT id, name, event_date AS date, expense, people, organizers, discount, unit,
+    `SELECT id, name, event_date AS date, expense, people, organizers, discount, unit, profit_mode AS profitMode, profit_target AS profitTarget,
             guest_price AS guestPrice, organizer_price AS organizerPrice, base_price AS basePrice, collected, profit, paid, currency
      FROM events WHERE user_id = ? ORDER BY event_date DESC, created_at DESC LIMIT ?`,
   ).bind(u.id, MAX_EVENTS).all();

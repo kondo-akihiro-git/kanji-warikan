@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { completeVerify } from './verify-helper';
 
@@ -46,6 +47,34 @@ test('登録→計算→保存→分析表示→ログアウト→ログイン�
   await page.reload();
   await expect(page.locator('.paidbox input')).toBeChecked();
   await expect(page.locator('#an-cur')).toBeHidden(); // 通貨が1つなら切替は出さない
+
+  // 名前を押すと設定が見え、CSVで保存でき、同じ設定で計算し直せる
+  await page.click('[data-p=saved]');
+  await page.locator('.ev-d summary').first().click();
+  await expect(page.locator('.ev-dl').first()).toContainText('幹事全員の合計 ¥3,000');
+  await expect(page.locator('.ev-dl').first()).toContainText('100%');
+  const dlp = page.waitForEvent('download');
+  await page.click('#csv-dl');
+  const csv = readFileSync((await (await dlp).path())!, 'utf8');
+  expect(csv).toContain('忘年会<b>x</b>');
+  expect(csv).toContain(',3700,');
+  await page.locator('.ev-d[open] .chip').click();
+  await expect(page.locator('#r-guest')).toHaveText('¥3,700');
+
+  // 別の端末(別のブラウザ)でログインしても、同じ計算履歴が見られる
+  const ctx2 = await page.context().browser()!.newContext({ baseURL: info.project.use.baseURL, extraHTTPHeaders: { 'CF-Connecting-IP': `10.2.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` } });
+  const p2 = await ctx2.newPage();
+  await p2.goto('/account/');
+  await p2.fill('#a-email', email);
+  await p2.fill('#a-pw', 'password1234');
+  await p2.click('#auth-form button[type=submit]');
+  await expect(p2.locator('#d-email')).toHaveText(email);
+  await p2.goto('/');
+  await expect(p2.locator('#save-open')).toBeVisible();
+  await expect(p2.locator('#hist-n')).toHaveText(/\(\d+\)/);
+  await p2.click('#hist-open');
+  await expect(p2.locator('#hist-list')).toContainText('¥3,700');
+  await ctx2.close();
 
   // ドルで計算して記録 → 一覧はドル表記、集計は通貨ごとに分かれる
   await page.goto('/');

@@ -10,6 +10,9 @@ const fig = anyFigure(a.fig, lang);
 const sfig = (k?: string) => (k ? anyFigure(k, lang) : null);
 const rel = (RELATED[slug] ?? []).map((s) => list.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => !!x);
 const base = 'https://kanji-warikan.pages.dev';
+// 冒頭の1文(記事の要点)は黄色の線で目立たせる
+const lm = a.lead.match(/^(.+?[。．.!?！？])(\s*)([\s\S]*)$/);
+const [leadKey, leadRest] = lm ? [lm[1]!, (lm[2] ?? '') + (lm[3] ?? '')] : [a.lead, ''];
 const path = `/column/${slug}/`;
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: a.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
@@ -21,11 +24,11 @@ const jsonLd = [
 <article class="doc column">
 <nav class="crumb" aria-label={u.crumbLabel}><a href={localePath(lang, '/')}>{u.crumbHome}</a> › <a href={localePath(lang, '/column/')}>{u.crumbCol}</a></nav>
 <h1>{a.title}</h1>
-<p class="sub-lead">{a.lead}</p>
+<p class="sub-lead"><span class="mk">{leadKey}</span>{leadRest}</p>
 <figure class="fig"><div role="img" aria-label={fig.alt} set:html={fig.svg} /><figcaption>{fig.caption}</figcaption></figure>
 <div class="cards">
 {a.sections.map((s) => { const f = sfig(s.fig); return <section class="sec"><h2>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}{f && <figure class="fig"><div role="img" aria-label={f.alt} set:html={f.svg} /><figcaption>{f.caption}</figcaption></figure>}</section>; })}
-<section class="sec tip"><h2>{u.tips}</h2>{a.tips.map((t) => <p><strong>{t.h}</strong><br />{t.p}</p>)}</section>
+<section class="sec tip"><h2>{u.tips}</h2>{a.tips.map((t) => <p><strong class="mk">{t.h}</strong><br />{t.p}</p>)}</section>
 <section class="sec"><h2>{u.faq}</h2>{a.faq.map((f) => <p><strong>{f.q}</strong><br />{f.a}</p>)}</section>
 </div>
 <section class="src"><h2>{u.src}</h2><ul>{a.sources.map((s) => <li><a href={s.u} rel="noopener nofollow" target="_blank">{s.t}</a></li>)}</ul>
