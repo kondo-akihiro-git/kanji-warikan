@@ -80,6 +80,15 @@ export async function renderAnalysis(all: Ev[], el: AnEls): Promise<void> {
     card('集金済みの記録', `${evs.length}件 / 全${all.length}件`), card('利益の合計', yen(total)),
     card('集まったお金の合計', yen(col)), card('1回あたりの利益', evs.length ? yen(total / evs.length) : '…'),
   );
+  if (evs.length) {
+    const yr = new Date().getFullYear();
+    const yearSum = (y: number) => evs.filter((e) => e.date.startsWith(String(y))).reduce((a, e) => a + e.profit, 0);
+    const prev = yearSum(yr - 1);
+    el.stats.append(
+      card(`${yr}年の利益`, yen(yearSum(yr))), card(prev > 0 ? `${yr - 1}年の利益` : '1回の平均人数', prev > 0 ? yen(prev) : `${(evs.reduce((a, e) => a + e.people, 0) / evs.length).toFixed(1)}人`),
+      card('1回の平均費用', yen(evs.reduce((a, e) => a + e.expense, 0) / evs.length)),
+    );
+  }
   if (convNote) el.cur?.append(h('p', 'note an-conv', convNote));
 
   const m = new Map<string, number>();

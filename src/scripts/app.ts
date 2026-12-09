@@ -135,7 +135,13 @@ copyBtn?.addEventListener('click', async () => {
 
 function show(input: CalcInput, r: CalcResult) {
   if (copyBtn) {
-    notice = ['【飲み会代のお知らせ】', `参加者: 1人 ${yen(r.guestPrice)}`, `幹事: 1人 ${yen(r.organizerPrice)}`, `(総人数${input.people}人・幹事${input.organizers}人)`, 'よろしくお願いします。', '', `(幹事ワリカンで計算 ${location.origin}/)`].join('\n');
+    notice = [
+      '【飲み会代のお知らせ】', `参加者: 1人 ${yen(r.guestPrice)}`, `幹事: 1人 ${yen(r.organizerPrice)}`, `(総人数${input.people}人・幹事${input.organizers}人)`,
+      ...(input.discount > 0 ? [`※幹事は${input.discount}%割引です。`] : []),
+      `※お釣りが出にくいよう、${yen(input.unit ?? 100)}単位にしています。`,
+      ...(r.actualProfit > 0 ? [`※費用より${yen(r.actualProfit)}多く集まります。余りの使い道は幹事からお知らせします。`] : []),
+      'よろしくお願いします。', '', `(幹事ワリカンで計算 ${location.origin}/)`,
+    ].join('\n');
     copyBtn.hidden = false;
     $('copy-done').textContent = '';
   }
@@ -150,6 +156,8 @@ function show(input: CalcInput, r: CalcResult) {
   $('r-ppt').textContent = cfg.target.replace('{v}', yen(r.targetProfitPerOrganizer));
   const w = priceWarning(r, state.warnFrom);
   $('w-price').textContent = w.level > 0 ? (cfg.w[w.level - 1] ?? '').replace('{r}', w.ratio) : '';
+  const more = document.getElementById('w-more');
+  if (more) more.hidden = w.level === 0;
   $('w-profit').textContent = profitWarning(r, input.expense) ? cfg.w3x : '';
 }
 

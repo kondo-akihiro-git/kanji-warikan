@@ -18,7 +18,7 @@ export const SLUGS = ARTICLES_JA.map((a) => a.slug);
 
 /** 関連記事(slugのみ。見出しは各言語の記事から取る) */
 export const RELATED: Record<string, string[]> = {
-  'keisha-warikan': ['joshi-futan', 'kanji-shukin-tips', 'warikan-rekishi'],
+  'keisha-warikan': ['joshi-futan', 'kaihi-takasugi', 'warikan-rekishi'],
   'bonenkai-kaihi': ['bonenkai-zeikin', 'otoshi-seki-ryo', 'nomanai-hito'],
   'kanji-shukin-tips': ['keisha-warikan', 'cashless-hiritsu', 'nomanai-hito'],
   'joshi-futan': ['keisha-warikan', 'sekai-warikan', 'nomanai-hito'],
@@ -38,6 +38,7 @@ export const RELATED: Record<string, string[]> = {
   'drive-warikan': ['keisha-warikan', 'kanji-shukin-tips', 'tatekae-jikou'],
   'tatekae-jikou': ['kanji-shukin-tips', 'enkai-cancel', 'drive-warikan'],
   'seinen-20sai': ['nomanai-hito', 'jun-arukoru', 'bonenkai-kaihi'],
+  'kaihi-takasugi': ['joshi-futan', 'keisha-warikan', 'bonenkai-kaihi'],
 };
 
 const TR: Record<Exclude<Lang, 'ja'>, Translation[]> = { en: ARTICLES_EN, ko: ARTICLES_KO, zh: ARTICLES_ZH };

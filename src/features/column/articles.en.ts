@@ -569,4 +569,34 @@ export const ARTICLES_EN: Translation[] = [
     ],
     sources: ['Ministry of Justice: Lowering the age of majority (public relations magazine, Japanese)', 'Hiroshima Prefecture: Lowering the age of majority (Japanese)'],
   },
+  {
+    slug: 'kaihi-takasugi',
+    title: 'How to Check Whether Your Party Fee Is Too High｜Multiples of the Base Price, Survey Figures, and What to Write in the Invitation',
+    description: 'A way to check whether a party fee is too high by asking “how many times the base price is it?”, with worked examples. Also a company-party survey and what to put in your invitation.',
+    lead: 'When an organizer adds a profit or a discount, everyone else’s amount creeps up a little. Here is how to check, with numbers, whether it has gone too far.',
+    sections: [
+      { h: 'Judge “too high” by the ratio to the base price', p: [
+        'Here, the total cost divided by the total number of people is called the “base price”. Looking at how many times the base price each guest pays shows the size of the markup at a glance.',
+        'Kanji Warikan shows a notice when this multiple reaches 1.2 or more. This is a guideline we set ourselves, not a legal or survey standard.' ] },
+      { h: 'Example: ¥30,000, 10 people, changing the profit', p: [
+        'For ¥30,000 and 10 people (1 organizer), the base price is ¥30,000 ÷ 10 = ¥3,000. If the organizer is free and the profit is ¥0, ¥3,000 or ¥6,000, each guest pays ¥3,400, ¥3,700 or ¥4,000 (rounded up to ¥100).',
+        'The multiples are 3,400 ÷ 3,000 ≈ 1.13, 3,700 ÷ 3,000 ≈ 1.23 and 4,000 ÷ 3,000 ≈ 1.33. Even with zero profit, making the organizer free raises everyone else’s amount to about 1.13 times.' ] },
+      { h: 'Survey figures help too', p: [
+        'In a 2018 survey by pring, the average “desirable” fee for a company party was reported as ¥2,636 for regular employees and ¥16,186 for department heads and above. The survey also pointed out a large gap from what people actually paid.',
+        'It was also reported that over 30% of people were dissatisfied with the payment at company parties. However, the survey is about eight years old and varies by type of party. It is not today’s going rate, so treat it as one reference.' ] },
+      { h: 'Write the breakdown in the invitation', p: [
+        'Hearing only the amount makes it feel expensive. Adding one line about the organizer’s discount or what the surplus will be used for makes people more likely to accept it.',
+        'The “message for participants” in Kanji Warikan (Japanese version) automatically writes in the organizer discount, the rounding unit and how much more than the cost is collected.' ] },
+    ],
+    tips: [
+      { h: 'The same profit weighs more with fewer people', p: 'Splitting a ¥3,000 profit among 9 guests is about ¥333 each, but among 4 it is ¥750. In small parties the same profit gives a larger multiple, so check the multiple first.' },
+      { h: 'The multiple is a “watch out” guide, not a ban', p: 'Going over 1.2 times does not mean you cannot do it. If you explained the reason beforehand and everyone agrees, it is fine. What matters is explaining before you collect.' },
+    ],
+    faq: [
+      { q: 'Up to what multiple is acceptable?', a: 'There is no fixed standard. Kanji Warikan shows a notice at 1.2 or more, but that is a guideline. Explaining the reason beforehand is what matters.' },
+      { q: 'What is the base price?', a: 'The total cost divided by the total number of people. Kanji Warikan rounds it up to a unit such as ¥100 and uses it to work out the multiple.' },
+      { q: 'How much profit is normal?', a: 'There is no set figure. Calculate with ¥0 profit first, then check how many times the base price the markup makes.' },
+    ],
+    sources: ['Survey report on company drinking parties (pring, 2018, via @Press, Japanese)'],
+  },
 ];
