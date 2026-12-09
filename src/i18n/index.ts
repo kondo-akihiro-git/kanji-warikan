@@ -1,13 +1,13 @@
 /** 元から全記事(21本)がある言語 */
 export const CORE_ART = ['ja', 'en', 'ko', 'zh'] as const;
 /** 解説記事(と図・使い方・FAQ)がある言語。追加の言語は、記事・図・FAQがそろい自己レビューを終えたものから足す */
-export const ARTICLE_LANGS = ['ja', 'en', 'ko', 'zh'] as const;
+export const ARTICLE_LANGS = ['ja', 'en', 'ko', 'zh', 'es'] as const;
 /** 追加の言語に載せる記事: 日本の制度や硬貨に依存せず、どの国の読者にも役立つ12本 */
-export const GLOBAL_SLUGS = ['keisha-warikan', 'joshi-futan', 'sekai-warikan', 'going-dutch', 'warikan-rekishi', 'nomanai-hito', 'jun-arukoru', 'kanji-shukin-tips', 'enkai-cancel', 'drive-warikan', 'kousei-haibun', 'kaihi-takasugi'] as const;
+export const GLOBAL_SLUGS = ['keisha-warikan', 'joshi-futan', 'sekai-warikan', 'going-dutch', 'warikan-rekishi', 'nomanai-hito', 'jun-arukoru', 'kanji-shukin-tips', 'kousei-haibun', 'kaihi-takasugi'] as const;
 export const hasSlug = (lang: Lang, slug: string) => (CORE_ART as readonly string[]).includes(lang) || (GLOBAL_SLUGS as readonly string[]).includes(slug);
 
 /** 画面(計算・使い方・計算方法)がある言語。URLは ja が `/`、ほかは `/<lang>/` */
-export const LANGS = [...ARTICLE_LANGS, 'zh-tw', 'id', 'vi', 'th', 'ms', 'fil', 'hi', 'es', 'pt', 'fr', 'de', 'ru', 'tr', 'it', 'pl', 'ar'] as const;
+export const LANGS = [...CORE_ART, 'zh-tw', 'id', 'vi', 'th', 'ms', 'fil', 'hi', 'es', 'pt', 'fr', 'de', 'ru', 'tr', 'it', 'pl', 'ar'] as const;
 export type Lang = (typeof LANGS)[number];
 export type ArtLang = Lang;
 export const NEW_LANGS = LANGS.filter((l) => !(ARTICLE_LANGS as readonly string[]).includes(l));
