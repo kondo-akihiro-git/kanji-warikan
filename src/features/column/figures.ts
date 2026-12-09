@@ -245,10 +245,14 @@ const pick = (core: Partial<Record<Core, S>> | undefined, lang: Lang, key: strin
   return t;
 };
 
+/** 棒グラフの単位は日本語で持っているので、言語ごとの表記に直す */
+const UNIT: Partial<Record<Lang, Record<string, string>>> = { ko: { 倍: '배', 円: '엔', 年: '년' }, zh: { 倍: '倍', 円: '日元', 年: '年' } };
+const unitOf = (u: string, lang: Lang) => (lang === 'ja' || u === '%' ? u : (UNIT[lang]?.[u] ?? ({ 倍: '×', 円: ' JPY', 年: ' y' } as Record<string, string>)[u] ?? u));
+
 export function extraFigure(e: Extra, lang: Lang, key = ''): Figure {
   const t = pick(e.text, lang, key, 'extra');
   const s = t.slice(2);
-  const svg = e.kind === 'calc' ? calc(s, e.hi ?? 99) : e.kind === 'flow' ? flow(s) : bars(s, e.values ?? [], e.unit ?? '', e.hi ?? -1);
+  const svg = e.kind === 'calc' ? calc(s, e.hi ?? 99) : e.kind === 'flow' ? flow(s) : bars(s, e.values ?? [], unitOf(e.unit ?? '', lang), e.hi ?? -1);
   return { alt: t[0]!, caption: t[1]!, svg };
 }
 

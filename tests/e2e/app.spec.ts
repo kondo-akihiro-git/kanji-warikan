@@ -306,3 +306,20 @@ test('追加言語: 20言語の切替・通貨が使え、記事のない言語�
   await expect(page.locator('link[rel="alternate"][hreflang="zh-Hant"]')).toHaveCount(1);
   await expect(page.locator('link[rel="alternate"][hreflang="th"]')).toHaveCount(1);
 });
+
+test('追加言語の記事(es): 日本の制度に依存しない記事だけがあり、ない記事へはリンクしない', async ({ page, request }) => {
+  await page.goto('/es/column/');
+  await expect(page.locator('h1')).toContainText('Guías');
+  await expect(page.locator('main section.sec, .sec')).toHaveCount(10);
+  await page.goto('/es/column/keisha-warikan/');
+  await expect(page.locator('h1')).toContainText('escalonada');
+  await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveCount(1);
+  expect((await request.get('/es/column/bonenkai-zeikin/')).status()).toBe(404);
+  await page.goto('/column/bonenkai-zeikin/');
+  await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveCount(0);
+  const sm = await (await request.get('/sitemap.xml')).text();
+  expect(sm).toContain('/es/column/keisha-warikan/');
+  expect(sm).not.toContain('/es/column/bonenkai-zeikin/');
+  await page.goto('/es/guide/');
+  await expect(page.locator('.bubble .bub-n')).toContainText('Paso');
+});
