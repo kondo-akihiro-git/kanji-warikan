@@ -1,7 +1,7 @@
 // ヘッダーの通貨切替。選んだ通貨はこの端末に保存し、計算機へ kw-cur イベントで知らせる
 import { CUR_KEY, getCur, isCur, sym, type Cur } from '../features/calculator/currency';
 
-const lang = document.documentElement.lang.slice(0, 2);
+const lang = document.documentElement.dataset.l ?? 'ja';
 const menu = document.getElementById('lang-menu') as HTMLDetailsElement | null;
 function paint(c: Cur) {
   const now = document.getElementById('cur-now');

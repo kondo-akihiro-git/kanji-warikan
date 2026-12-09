@@ -66,9 +66,11 @@ export async function renderAnalysis(all: Ev[], el: AnEls): Promise<void> {
       evs = [];
     } else {
       // rates は「1円 = いくら」。円に直すには割る
+      const has = (e: Ev) => r.rates[curOf(e)] !== undefined;
       const k = (e: Ev) => 1 / (r.rates[curOf(e)] ?? 1);
-      evs = paidAll.map((e) => ({ ...e, profit: e.profit * k(e), collected: e.collected * k(e), guestPrice: e.guestPrice * k(e), basePrice: e.basePrice * k(e), expense: e.expense * k(e) }));
-      convNote = `欧州中央銀行の基準レート(${r.date})で円に換算した参考の金額です。`;
+      const skipped = paidAll.filter((e) => !has(e)).length;
+      evs = paidAll.filter(has).map((e) => ({ ...e, profit: e.profit * k(e), collected: e.collected * k(e), guestPrice: e.guestPrice * k(e), basePrice: e.basePrice * k(e), expense: e.expense * k(e) }));
+      convNote = `欧州中央銀行の基準レート(${r.date})で円に換算した参考の金額です。` + (skipped ? `基準レートのない通貨の${skipped}件は含めていません。` : '');
     }
   } else evs = paidAll.filter((e) => curOf(e) === sel);
   const c = sel;

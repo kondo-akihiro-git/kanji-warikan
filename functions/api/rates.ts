@@ -4,7 +4,9 @@ import { CURRENCIES } from '../../src/features/calculator/currency';
 
 // マイページの「円にまとめる(参考)」用の為替レート。欧州中央銀行の基準レートを Frankfurter(無料・キー不要)から取得する。
 // 利用者の情報は送らない。取得結果は Cloudflare のキャッシュに6時間置く。
-const OTHERS = CURRENCIES.filter((c) => c !== 'JPY');
+// 欧州中央銀行の基準レートにある通貨だけ(ない通貨は為替でまとめず、通貨ごとの表示にする)
+const ECB = ['USD', 'EUR', 'GBP', 'KRW', 'CNY', 'AUD', 'CAD', 'IDR', 'THB', 'MYR', 'PHP', 'INR', 'BRL', 'TRY'];
+const OTHERS = CURRENCIES.filter((c) => c !== 'JPY' && ECB.includes(c));
 const SRC = `https://api.frankfurter.dev/v1/latest?base=JPY&symbols=${OTHERS.join(',')}`;
 
 export const onRequestGet: Handler = async (c) => {

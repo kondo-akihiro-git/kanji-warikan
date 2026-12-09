@@ -1,5 +1,5 @@
 /** 記事の図(すべてこのサイト用に作ったオリジナルのSVG。写真や他サイトの画像は使わない)。4言語対応。 */
-import type { Lang } from '../../i18n';
+import type { ArtLang as Lang } from '../../i18n';
 
 const P = '#0f766e';
 const L = '#e6f2f0';

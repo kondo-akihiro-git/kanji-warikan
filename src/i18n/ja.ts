@@ -29,6 +29,7 @@ export const ja: Dict = {
   },
   nav: { guide: '使い方', calc: '計算方法', tips: '飲み会代の決め方', about: '運営者情報', privacy: 'プライバシー', terms: '利用規約', contact: 'お問い合わせ', jaOnly: '' },
   intro: { h: '', p: '' },
+  menu: { lang: "言語", cur: "通貨", nearby: "お住まいの地域に近い言語", all: "すべての言語(20)", moreCur: "ほかの通貨" },
   guidePage: {
     title: '使い方｜幹事ワリカン', description: '幹事ワリカンの使い方を、実際の画面で1ステップずつ説明します。',
     h1: '使い方', lead: '赤枠で囲んだ場所の説明が出ます。知りたい場所を押すか、「次へ」で順番に進みます。',

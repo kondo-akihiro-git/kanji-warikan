@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { anyFigure, getArticles, RELATED, UPDATED, UI, shortTitle } from '../features/column';
-import { HTML_LANG, localePath, type Lang } from '../i18n';
+import { HTML_LANG, localePath, type ArtLang as Lang } from '../i18n';
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
 const list = getArticles(lang);
 const a = list.find((x) => x.slug === slug)!;

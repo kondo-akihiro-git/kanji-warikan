@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import { DICTS } from '../i18n/dicts';
-import { HTML_LANG, LANGS, LANG_NAME, localePath, type Lang } from '../i18n';
-import { CURRENCIES, LANG_CUR, sym } from '../features/calculator/currency';
+import { ARTICLE_LANGS, CORE_LANGS, HTML_LANG, LANGS, LANG_NAME, langsFor, localePath, type Lang } from '../i18n';
+import { CURRENCIES, LANG_CUR, LANG_CURS, sym } from '../features/calculator/currency';
 
 interface Props {
   title: string; description: string; path: string; lang?: Lang; jsonLd?: object[];
@@ -13,17 +13,23 @@ const t = DICTS[lang];
 const site = (Astro.site ?? new URL('https://kanji-warikan.pages.dev')).toString().replace(/\/$/, '');
 const url = site + localePath(lang, path);
 const colFooter = { ja: '解説記事・よくある質問', en: 'Articles & FAQ', ko: '해설 기사·자주 묻는 질문', zh: '解说文章·常见问题' } as const;
-const alts = onlyJa ? [] : LANGS;
+const alts = onlyJa ? [] : langsFor(path);
+const hasCol = (ARTICLE_LANGS as readonly string[]).includes(lang);
+// 言語切替の先: そのページがない言語(記事・FAQ)は、その言語のトップへ
+const hrefOf = (l: Lang) => localePath(l, alts.includes(l) ? path : '/');
+const quick = [...(CORE_LANGS.includes(lang) ? [] : [lang]), ...CORE_LANGS] as Lang[];
 const cf = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const ads = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const gv = ['AoEmsKFsAd-FHkbbAF0NOKjwHImCEhoqSzOSyYuX-44', 'SVH0kY5G6MOikMpagynBOEPFOHKHAMN6uJ37GvBDyRU'];
 const guideHref = localePath(lang, '/guide/');
 const calcHref = localePath(lang, '/guide/calculation/');
-const curL = ({ ja: ['言語', '通貨'], en: ['Language', 'Currency'], ko: ['언어', '통화'], zh: ['语言', '货币'] } as Record<string, string[]>)[lang]!;
+const m = t.menu;
 const cur0 = LANG_CUR[lang]!;
+const popCur = LANG_CURS[lang] ?? [cur0];
+const moreCur = CURRENCIES.filter((c) => !popCur.includes(c));
 ---
 <!doctype html>
-<html lang={HTML_LANG[lang]}>
+<html lang={HTML_LANG[lang]} data-l={lang}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,20 +57,24 @@ const cur0 = LANG_CUR[lang]!;
 <body class={fit ? 'fit' : ''}>
 <header class="site"><div class="wrap">
   <a class="brand" href={localePath(lang, '/')}>{t.brand}</a>
-  <nav>{lang === 'ja' && <a id="nav-me" href="/account/"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>マイページ<span class="badge"></span></a>}<a href={guideHref}>{t.nav.guide}</a><a href={calcHref}>{t.nav.calc}</a>
-    {!onlyJa && <details class="lang" id="lang-menu"><summary aria-label={`${curL[0]} / ${curL[1]}`}>{lang.toUpperCase()} <span id="cur-now">{sym(cur0, lang)}</span></summary>
-      <div><p>{curL[0]}</p>{LANGS.map((l) => <a href={localePath(l, path)} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a>)}
-        <p>{curL[1]}</p><div class="curs">{CURRENCIES.map((c) => <button type="button" data-cur={c} aria-pressed={c === cur0 ? 'true' : 'false'}>{sym(c, lang)} {c}</button>)}</div></div></details>}
+  <nav>{lang === 'ja' && <a id="nav-me" href="/account/"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>マイページ<span class="badge"></span></a>}{hasCol && <a href={guideHref}>{t.nav.guide}</a>}{hasCol && <a href={calcHref}>{t.nav.calc}</a>}
+    {!onlyJa && <details class="lang" id="lang-menu"><summary aria-label={`${m.lang} / ${m.cur}`}>{lang.toUpperCase()} <span id="cur-now">{sym(cur0, lang)}</span></summary>
+      <div><p>{m.lang}</p><div class="lq">{quick.map((l) => <a href={hrefOf(l)} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} data-l={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a>)}</div>
+        <p id="lang-near-h" hidden>{m.nearby}</p><div class="lq" id="lang-near" hidden></div>
+        <details class="more"><summary>{m.all}</summary><div class="lq lall">{LANGS.map((l) => <a href={hrefOf(l)} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} data-l={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a>)}</div></details>
+        <p>{m.cur}</p><div class="curs">{popCur.map((c) => <button type="button" data-cur={c} aria-pressed={c === cur0 ? 'true' : 'false'}>{sym(c, lang)} {c}</button>)}</div>
+        <details class="more"><summary>{m.moreCur}</summary><div class="curs">{moreCur.map((c) => <button type="button" data-cur={c} aria-pressed={c === cur0 ? 'true' : 'false'}>{sym(c, lang)} {c}</button>)}</div></details></div></details>}
   </nav>
 </div></header>
 <main class={wide ? 'wrap wide' : 'wrap'}><slot /></main>
 {lang === 'ja' && <script>import '../scripts/header.ts';</script>}
 {!onlyJa && <script>import '../scripts/cur.ts';</script>}
+{!onlyJa && <script>import '../scripts/lang.ts';</script>}
 <script>import '../scripts/measure.ts';</script>
 <footer class="site">
-  <p class="langs">{LANGS.map((l) => <a href={localePath(l, onlyJa ? '/' : path)} hreflang={HTML_LANG[l]}>{LANG_NAME[l]}</a>)}</p>
+  <p class="langs">{LANGS.map((l) => <a href={onlyJa ? localePath(l, '/') : hrefOf(l)} hreflang={HTML_LANG[l]}>{LANG_NAME[l]}</a>)}</p>
   <p><a href="/about/">{t.nav.about}{t.nav.jaOnly}</a><a href="/privacy/">{t.nav.privacy}{t.nav.jaOnly}</a><a href="/terms/">{t.nav.terms}{t.nav.jaOnly}</a><a href="/contact/">{t.nav.contact}{t.nav.jaOnly}</a></p>
-  <p>{lang === 'ja' && <a href="/guide/tips/">{t.nav.tips}</a>}<a href={localePath(lang, '/column/')}>{colFooter[lang]}</a></p>
+  <p>{lang === 'ja' && <a href="/guide/tips/">{t.nav.tips}</a>}{hasCol && <a href={localePath(lang, '/column/')}>{colFooter[lang as keyof typeof colFooter]}</a>}</p>
 </footer>
 </body>
 </html>
