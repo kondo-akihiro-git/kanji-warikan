@@ -1,4 +1,3 @@
-/* eslint-disable no-irregular-whitespace -- русская типографика: неразрывный пробел в числах и перед единицами */
 import type { LangPack } from '../types';
 import { demoNums } from './util';
 

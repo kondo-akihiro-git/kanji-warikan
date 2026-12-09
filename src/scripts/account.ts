@@ -122,7 +122,7 @@ $('settings-form').addEventListener('submit', async (e) => {
 });
 $('s-reset').addEventListener('click', async () => {
   await api('DELETE', '/api/settings');
-  fillSettings({ currency: 'JPY', people: 10, organizers: 1, discount: 0, profitMode: 'perOrganizer', profit: 0, unit: 100, warnFrom: 12, expense: 0 });
+  fillSettings({ currency: 'JPY', people: 5, organizers: 1, discount: 0, profitMode: 'perOrganizer', profit: 0, unit: 100, warnFrom: 12, expense: 0 });
   $('s-msg').textContent = '初期設定に戻しました。';
 });
 

@@ -334,3 +334,20 @@ b,strong,h1,h2,h3{font-weight:600}
 .lang .lall{max-height:11rem;overflow:auto}
 [dir=rtl] .lang>div{right:auto;left:0}
 [dir=rtl] .lang .curs button,[dir=rtl] .lang>div a{text-align:right}
+/* スマホ: 計算結果と「無料登録して記録」までを1画面に収めるため、入力欄と余白を少しずつ詰める */
+@media (max-width:559px){
+  :root{--h:36px}
+  h1.lead{font-size:.8rem;margin:4px 0 2px;padding:4px 8px;line-height:1.4}
+  #f.card{padding:8px 8px 6px}
+  .card{margin:4px 0}
+  .r-top,.row.pr{margin-bottom:6px}
+  label,.lbl{margin-bottom:2px}
+  .grp{margin:0 0 6px;padding:2px 8px 6px}
+  .sub{gap:6px}
+  .opts{gap:6px}
+  .btn{height:42px}
+  .warns{min-height:1.5em;margin:1px 0}
+  dl.sum{line-height:1.4}
+  .copyrow{margin-top:4px}
+  .savebox{padding:6px}
+}

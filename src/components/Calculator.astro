@@ -34,7 +34,7 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
   </div>
   <div class="row pr" data-gstep={demo ? '2' : undefined}>
     <div><span class="lbl" id="l-people">{t.people}</span>
-      <div class="stepper" role="group" aria-labelledby="l-people"><button type="button" data-step="people" data-d="-1" aria-label={t.peopleDec}>−</button><input id="people" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-labelledby="l-people" value={demo ? d.people : 10} /><button type="button" data-step="people" data-d="1" aria-label={t.peopleInc}>＋</button></div></div>
+      <div class="stepper" role="group" aria-labelledby="l-people"><button type="button" data-step="people" data-d="-1" aria-label={t.peopleDec}>−</button><input id="people" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" aria-labelledby="l-people" value={demo ? d.people : 5} /><button type="button" data-step="people" data-d="1" aria-label={t.peopleInc}>＋</button></div></div>
     <div class="pr"><span class="lbl" id="l-org">{t.org}</span>
       <div class="stepper" role="group" aria-labelledby="l-org"><button type="button" data-step="org" data-d="-1" aria-label={t.orgDec}>−</button><input id="org" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-labelledby="l-org" value={demo ? d.organizers : 1} /><button type="button" data-step="org" data-d="1" aria-label={t.orgInc}>＋</button></div></div>
     

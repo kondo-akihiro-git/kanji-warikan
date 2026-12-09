@@ -15,6 +15,7 @@ test('登録→計算→保存→分析表示→ログアウト→ログイン�
 
   await page.goto('/');
   await expect(page.locator('#save-open')).toBeVisible();
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '30000');
   await page.click('#mode [data-v="total"]');
   await page.fill('#profit', '3000');
@@ -52,6 +53,7 @@ test('登録→計算→保存→分析表示→ログアウト→ログイン�
   await expect(page.locator('#cur-now')).toHaveText('$');
   await expect(page.locator('#unit')).toHaveValue('1');
   await expect(page.locator('#pchips [data-v="20"]')).toBeVisible();
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '300');
   await page.click('#go');
   await expect(page.locator('#r-guest')).toHaveText('$30');
@@ -104,6 +106,7 @@ test('未登録で「無料登録して記録」→登録すると計算結果�
   const email = `pend${Date.now()}@example.com`;
   await page.context().setExtraHTTPHeaders({ 'CF-Connecting-IP': `10.2.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` });
   await page.goto('/');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '30000');
   await page.click('#mode [data-v="total"]');
   await page.fill('#profit', '3000');
@@ -128,6 +131,7 @@ test('未登録で「無料登録して記録」→登録すると計算結果�
   await page.click('#settings-form button[type=submit]');
   await expect(page.locator('#s-msg')).toContainText('保存しました');
   await page.goto('/');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '30000');
   await page.click('#mode [data-v="total"]');
   await page.fill('#profit', '3000');
