@@ -10,6 +10,9 @@ import { PACK as th } from './th';
 import { PACK as hi } from './hi';
 import { PACK as ru } from './ru';
 import { PACK as tr } from './tr';
+import { PACK as it } from './it';
+import { PACK as pl } from './pl';
+import { PACK as ms } from './ms';
 
 /** 追加言語の記事パック(言語を足すときはここに登録し、src/i18n/index.ts の ARTICLE_LANGS にも足す) */
-export const PACKS: Partial<Record<Lang, LangPack>> = { es, pt, fr, de, id, vi, th, hi, ru, tr };
+export const PACKS: Partial<Record<Lang, LangPack>> = { es, pt, fr, de, id, vi, th, hi, ru, tr, it, pl, ms };
