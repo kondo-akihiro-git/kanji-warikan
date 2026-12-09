@@ -404,3 +404,4 @@ b,strong,h1,h2,h3{font-weight:600}
 .warns .w{white-space:nowrap}
 /* 濃い色の見出し(legend)と選択中の選択肢がくっつかないよう、選択肢同士も含め最低6pxあける */
 .opts,.sub{row-gap:6px}
+.gbox .note{margin:6px 0 0}

@@ -194,8 +194,16 @@ $('d-delete').addEventListener('click', async () => {
   await api('DELETE', '/api/me');
   await start();
 });
-void api<{ mail?: boolean }>('GET', '/api/config').then((c) => {
+void api<{ mail?: boolean; google?: boolean }>('GET', '/api/config').then((c) => {
   mailOn = !!c.body.mail;
+  $('g-box').hidden = !c.body.google;
   $('forgot-wrap').hidden = !mailOn || mode !== 'login';
 });
+// Googleログインから戻ってきたときのエラー表示
+{
+  const e = new URLSearchParams(location.search).get('e');
+  const msg: Record<string, string> = { google: 'Googleでのログインに失敗しました。もう一度お試しください。', google_off: 'Googleでのログインは準備中です。', too_many: '回数が多すぎます。しばらく待ってください。' };
+  if (e && msg[e]) $('a-err').textContent = msg[e]!;
+  if (e) history.replaceState(null, '', location.pathname);
+}
 void start();

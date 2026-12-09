@@ -373,3 +373,15 @@ test('主要ページを開いてもブラウザにエラーが出ない(未ロ�
   await page.click('#go');
   expect(errs).toEqual([]);
 });
+
+test('Googleログイン: 未設定ならボタンを出さず、直接開いても安全に戻る', async ({ page, request }) => {
+  const r = await request.get('/api/auth/google', { maxRedirects: 0 });
+  expect(r.status()).toBe(302);
+  expect(r.headers()['location']).toContain('/account/?e=google_off');
+  const cb = await request.get('/api/auth/google/callback?code=x&state=y', { maxRedirects: 0 });
+  expect(cb.headers()['location']).toContain('/account/');
+  expect(cb.headers()['set-cookie'] ?? '').not.toContain('kw_session=');
+  await page.goto('/account/');
+  await expect(page.locator('#auth-form')).toBeVisible();
+  await expect(page.locator('#g-box')).toBeHidden();
+});
