@@ -338,3 +338,11 @@ test('追加言語の記事(es): 日本の制度に依存しない記事だけ�
   await page.goto('/es/guide/');
   await expect(page.locator('.bubble .bub-n')).toContainText('Paso');
 });
+
+test('スマホ: 入力欄はすべて16px以上(iPhoneがフォーカス時に勝手に拡大しない)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'スマホのみ');
+  await page.goto('/');
+  const small = await page.$$eval('input:not([type=checkbox]):not([type=hidden]),select,textarea', (els) =>
+    els.filter((e) => (e as HTMLElement).offsetParent).map((e) => [e.id, parseFloat(getComputedStyle(e).fontSize)]).filter((x) => (x[1] as number) < 16));
+  expect(small).toEqual([]);
+});

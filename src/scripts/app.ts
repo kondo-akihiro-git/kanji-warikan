@@ -149,15 +149,10 @@ function show(input: CalcInput, r: CalcResult) {
   $('r-org').textContent = yen(r.organizerPrice);
   $('r-base').textContent = yen(r.basePrice);
   $('r-col').textContent = yen(r.collected);
-  $('r-exp').textContent = yen(input.expense);
   $('r-ap').textContent = yen(r.actualProfit);
   $('r-apt').textContent = cfg.target.replace('{v}', yen(r.targetProfitTotal));
-  $('r-pp').textContent = yen(r.actualProfitPerOrganizer);
-  $('r-ppt').textContent = cfg.target.replace('{v}', yen(r.targetProfitPerOrganizer));
   const w = priceWarning(r, state.warnFrom);
   $('w-price').textContent = w.level > 0 ? (cfg.w[w.level - 1] ?? '').replace('{r}', w.ratio) : '';
-  const more = document.getElementById('w-more');
-  if (more) more.hidden = w.level === 0;
   $('w-profit').textContent = profitWarning(r, input.expense) ? cfg.w3x : '';
 }
 
@@ -317,8 +312,8 @@ function setCur(c: Cur, keepInputs = false) {
     profit.value = '';
     last = null;
     err.textContent = '';
-    for (const id of ['r-guest', 'r-org', 'r-base', 'r-col', 'r-exp', 'r-ap', 'r-pp']) $(id).textContent = '…';
-    for (const id of ['r-apt', 'r-ppt', 'w-price', 'w-profit']) $(id).textContent = '';
+    for (const id of ['r-guest', 'r-org', 'r-base', 'r-col', 'r-ap']) $(id).textContent = '…';
+    for (const id of ['r-apt', 'w-price', 'w-profit']) $(id).textContent = '';
     if (copyBtn) copyBtn.hidden = true;
   }
   press(pc, profit.value === '' ? '0' : String(num(raw(profit))));
