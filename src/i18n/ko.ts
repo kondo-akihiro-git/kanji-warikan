@@ -29,7 +29,7 @@ export const ko: Dict = {
   },
   nav: { guide: '사용법', calc: '계산 방법', tips: '', about: '운영자 정보', privacy: '개인정보', terms: '이용약관', contact: '문의', jaOnly: '(일본어)' },
   intro: { h: '', p: '' },
-  menu: { lang: "언어", cur: "통화", nearby: "가까운 지역의 언어", all: "모든 언어(20)", moreCur: "다른 통화" },
+  menu: { lang: "언어", cur: "통화", nearby: "가까운 지역의 언어", all: "모든 언어(17)", moreCur: "다른 통화" },
   guidePage: {
     title: '사용법 | 간사 더치페이', description: '실제 화면으로 보는 간사용 더치페이 계산기 사용법.',
     h1: '사용법', lead: '빨간 테두리로 각 단계의 위치를 보여 줍니다. 원하는 곳을 누르거나 "다음"을 눌러 진행하세요.',

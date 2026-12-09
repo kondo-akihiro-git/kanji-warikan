@@ -29,7 +29,7 @@ export const zh: Dict = {
   },
   nav: { guide: '使用方法', calc: '计算方法', tips: '', about: '运营者信息', privacy: '隐私', terms: '条款', contact: '联系', jaOnly: '(日语)' },
   intro: { h: '', p: '' },
-  menu: { lang: "语言", cur: "货币", nearby: "您所在地区附近的语言", all: "全部语言(20)", moreCur: "其他货币" },
+  menu: { lang: "语言", cur: "货币", nearby: "您所在地区附近的语言", all: "全部语言(17)", moreCur: "其他货币" },
   guidePage: {
     title: '使用方法 | 组织者AA计算器', description: '用真实界面一步步说明组织者AA计算器的使用方法。',
     h1: '使用方法', lead: '红框标出每一步对应的位置。点击想了解的位置，或点击"下一步"依次查看。',
