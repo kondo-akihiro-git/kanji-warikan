@@ -12,6 +12,9 @@ document.querySelectorAll<HTMLButtonElement>('#auth [data-mode]').forEach((b) =>
     mode = b.dataset.mode as typeof mode;
     document.querySelectorAll('#auth [data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     $('a-go').textContent = mode === 'login' ? 'ログイン' : '登録する';
+    $('a-h').textContent = mode === 'login' ? 'メールアドレスでログイン' : 'メールアドレスで登録';
+    $('g-login').textContent = mode === 'login' ? 'Googleアカウントでログイン' : 'Googleアカウントで登録';
+    $('g-note').textContent = mode === 'login' ? 'Googleのアカウントを選ぶだけでログインできます。' : 'Googleのアカウントを選ぶだけで登録できます。パスワードを決める必要はありません。当サービスが受け取るのは、メールアドレスだけです。';
     $<HTMLInputElement>('a-pw').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     $('a-err').textContent = '';
     $('forgot-wrap').hidden = mode !== 'login' || !mailOn;

@@ -7,16 +7,17 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
   <h1>マイページ</h1>
   <section id="auth" hidden>
     <p class="note ok" id="pending-note" hidden>登録(またはログイン)すると、さっきの計算結果が自動で記録されます。</p>
-    <p class="sub-lead">無料で登録すると、計算結果を記録して、実際に集金した飲み会を集計できます。</p>
+    <p class="sub-lead">登録すると、計算した飲み会を保存して、月ごと・年ごとの利益をまとめて確認できます。計算ページを開いたときの人数や割引も、自分用に決めておけます。</p>
     <div class="seg" role="tablist" aria-label="ログインと新規登録">
       <button type="button" class="chip" role="tab" data-mode="login" aria-pressed="true">ログイン</button>
       <button type="button" class="chip" role="tab" data-mode="register" aria-pressed="false">新規登録(無料)</button>
     </div>
     <div class="card gbox" id="g-box" hidden>
-      <a id="g-login" class="btn2" href="/api/auth/google">Googleアカウントでログイン・登録</a>
-      <p class="note">クリックだけで登録・ログインできます(受け取るのはメールアドレスのみ)。または下のメールアドレスで。</p>
+      <a id="g-login" class="btn2" href="/api/auth/google">Googleアカウントでログイン</a>
+      <p class="note" id="g-note">Googleのアカウントを選ぶだけでログインできます。</p>
     </div>
     <form id="auth-form" class="card" novalidate>
+      <h2 class="form-h" id="a-h">メールアドレスでログイン</h2>
       <label for="a-email">メールアドレス</label>
       <input id="a-email" type="text" inputmode="email" autocomplete="username" maxlength="254" />
       <label for="a-pw" style="margin-top:8px">パスワード(8文字以上)</label>
@@ -24,7 +25,7 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
       <p class="msg" id="a-err" role="alert"></p>
       <p class="note ok" id="a-sent" role="status"></p>
       <button class="btn" type="submit"><span id="a-go">ログイン</span></button>
-      <p class="note">記録した計算結果は、サーバー(Cloudflare)に保存されます。くわしくは<a href="/privacy/">プライバシーポリシー</a>をご覧ください。</p>
+      <p class="note">記録した計算結果は、当サービスのサーバーに保存されます。詳しくは<a href="/privacy/">プライバシーポリシー</a>をご覧ください。</p>
     </form>
     <div class="card" id="forgot-wrap" hidden>
       <p class="note" style="margin:0"><button type="button" id="forgot-link" class="linkbtn">パスワードをお忘れの方</button></p>
