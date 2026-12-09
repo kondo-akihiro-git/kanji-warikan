@@ -11,7 +11,7 @@ const g = DICTS[lang].guidePage;
 <article class="doc">
   <h1>{g.h1}</h1>
   <p class="sub-lead">{g.lead}</p>
-  <div class="guide" id="guide" data-pins={JSON.stringify(g.pins)} data-done={g.done}>
+  <div class="guide" id="guide" data-pins={JSON.stringify(g.pins)} data-done={g.done} data-nav={JSON.stringify(g.nav ?? null)}>
     <div class="demo-wrap" id="demo-wrap"><Calculator lang={lang} demo /></div>
   </div>
   <noscript><ol class="legend">{g.pins.map((p) => <li><span>{p}</span></li>)}</ol></noscript>

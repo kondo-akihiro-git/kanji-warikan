@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { anyFigure, getArticles, RELATED, UPDATED, UI, shortTitle } from '../features/column';
-import { HTML_LANG, localePath, type ArtLang as Lang } from '../i18n';
+import { anyFigure, getArticles, RELATED, UPDATED, uiOf, shortTitle } from '../features/column';
+import { HTML_LANG, localePath, type Lang } from '../i18n';
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
 const list = getArticles(lang);
 const a = list.find((x) => x.slug === slug)!;
-const u = UI[lang];
+const u = uiOf(lang);
 const fig = anyFigure(a.fig, lang);
 const sfig = (k?: string) => (k ? anyFigure(k, lang) : null);
-const rel = (RELATED[slug] ?? []).map((s) => list.find((x) => x.slug === s)!);
+const rel = (RELATED[slug] ?? []).map((s) => list.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => !!x);
 const base = 'https://kanji-warikan.pages.dev';
 const path = `/column/${slug}/`;
 const jsonLd = [

@@ -7,6 +7,7 @@ const NEAR: Record<string, string[]> = {
   'Asia/Kolkata': ['hi', 'bn'], 'Asia/Calcutta': ['hi', 'bn'], 'Asia/Dhaka': ['bn', 'hi', 'my'], 'Asia/Taipei': ['zh-tw', 'ja', 'ko'], 'Asia/Hong_Kong': ['zh-tw', 'vi', 'th'], 'Asia/Macau': ['zh-tw'],
   'Europe/Madrid': ['es', 'pt', 'fr', 'de'], 'Europe/Paris': ['fr', 'de', 'es', 'pt'], 'Europe/Brussels': ['fr', 'de', 'es'], 'Europe/Berlin': ['de', 'fr', 'es', 'tr'], 'Europe/Vienna': ['de', 'fr', 'tr'], 'Europe/Zurich': ['de', 'fr'],
   'Europe/Lisbon': ['pt', 'es', 'fr'], 'Europe/Moscow': ['ru', 'tr'], 'Europe/Kiev': ['ru'], 'Europe/Kyiv': ['ru'], 'Europe/Minsk': ['ru'], 'Europe/Istanbul': ['tr', 'ru', 'de'],
+  'Europe/Rome': ['it', 'fr', 'de', 'es'], 'Europe/Warsaw': ['pl', 'de', 'ru'], 'Asia/Riyadh': ['ar', 'tr', 'hi'], 'Asia/Dubai': ['ar', 'hi', 'ru'], 'Africa/Cairo': ['ar', 'fr'], 'Asia/Baghdad': ['ar', 'tr'], 'Africa/Casablanca': ['ar', 'fr', 'es'], 'Africa/Algiers': ['ar', 'fr'], 'Asia/Kuwait': ['ar', 'hi'], 'Asia/Qatar': ['ar', 'hi'],
   'America/Sao_Paulo': ['pt', 'es'], 'America/Mexico_City': ['es', 'pt'], 'America/Bogota': ['es', 'pt'], 'America/Lima': ['es', 'pt'], 'America/Argentina/Buenos_Aires': ['es', 'pt'], 'America/Santiago': ['es', 'pt'],
 };
 const PREFIX: Array<[string, string[]]> = [['Europe/', ['de', 'fr', 'es', 'ru']], ['America/', ['es', 'pt', 'fr']], ['Asia/', ['id', 'vi', 'th', 'hi']], ['Africa/', ['fr', 'pt', 'es']]];

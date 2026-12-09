@@ -292,7 +292,7 @@ test('追加言語: 20言語の切替・通貨が使え、記事のない言語�
   await page.fill('#expense', '3000'); await page.fill('#people', '10'); await page.click('#go');
   await expect(page.locator('#r-guest')).toContainText('฿');
   await page.click('#lang-menu summary');
-  await expect(page.locator('#lang-menu .lall a')).toHaveCount(17);
+  await expect(page.locator('#lang-menu .lall a')).toHaveCount(20);
   await page.click('#lang-menu details.more:last-of-type summary');
   await page.click('#lang-menu [data-cur="VND"]');
   await expect(page.locator('#cur-now')).toHaveText('₫');

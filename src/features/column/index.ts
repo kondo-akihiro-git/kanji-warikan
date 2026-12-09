@@ -1,20 +1,22 @@
-import type { ArtLang as Lang } from '../../i18n';
+import { GLOBAL_SLUGS, hasSlug, type Lang } from '../../i18n';
+import { PACKS } from './packs';
 import { ARTICLES_JA } from './articles.ja';
 import { ARTICLES_EN } from './articles.en';
 import { ARTICLES_KO } from './articles.ko';
 import { ARTICLES_ZH } from './articles.zh';
-import type { Article, Translation } from './types';
+import type { Article, ColUI, Translation } from './types';
 import { EXTRA } from './extras';
 import { extraFigure, figure, type FigId, type Figure } from './figures';
 
 /** 図のキー: 既存の図(FigId)か、extras.ts の追加図 */
 export function anyFigure(key: string, lang: Lang): Figure {
   const e = EXTRA[key];
-  return e ? extraFigure(e, lang) : figure(key as FigId, lang);
+  return e ? extraFigure(e, lang, key) : figure(key as FigId, lang);
 }
 
 export const UPDATED = '2026-12-09';
 export const SLUGS = ARTICLES_JA.map((a) => a.slug);
+export { GLOBAL_SLUGS };
 
 /** 関連記事(slugのみ。見出しは各言語の記事から取る) */
 export const RELATED: Record<string, string[]> = {
@@ -41,34 +43,35 @@ export const RELATED: Record<string, string[]> = {
   'kaihi-takasugi': ['joshi-futan', 'keisha-warikan', 'bonenkai-kaihi'],
 };
 
-const TR: Record<Exclude<Lang, 'ja'>, Translation[]> = { en: ARTICLES_EN, ko: ARTICLES_KO, zh: ARTICLES_ZH };
+const TR: Partial<Record<Lang, Translation[]>> = { en: ARTICLES_EN, ko: ARTICLES_KO, zh: ARTICLES_ZH };
+
+const need = <T,>(v: T | undefined, lang: Lang, what: string): T => { if (v === undefined) throw new Error(`column: ${what} がありません(${lang})`); return v; };
+export const uiOf = (lang: Lang): ColUI => (lang in UI_CORE ? UI_CORE[lang as Core] : need(PACKS[lang]?.ui, lang, 'ui'));
+export const toolFaqOf = (lang: Lang) => (lang in TOOL_FAQ_CORE ? TOOL_FAQ_CORE[lang as Core] : need(PACKS[lang]?.toolFaq, lang, 'toolFaq'));
+/** その言語にある記事のslug(元の4言語は全部、追加言語は GLOBAL_SLUGS) */
+export const slugsFor = (lang: Lang) => SLUGS.filter((s) => hasSlug(lang, s));
 /** 英語で書かれた出典に付ける注記(日本語以外のページでは日本語の出典に付けるのは各訳の題名側) */
 const SRC_NOTE_JA = '(英語)';
 
 export function getArticles(lang: Lang): Article[] {
   if (lang === 'ja') return ARTICLES_JA.map((a) => ({ ...a, sources: a.sources.map((s) => (s.en ? { ...s, t: s.t + SRC_NOTE_JA } : s)) }));
-  const tr = TR[lang];
-  return ARTICLES_JA.map((ja, i) => {
+  const tr = TR[lang] ?? need(PACKS[lang], lang, 'pack').articles;
+  const want = slugsFor(lang);
+  if (tr.length !== want.length) throw new Error(`column ${lang}: 記事の数が ${tr.length} 本(必要 ${want.length} 本)`);
+  return want.map((slug, i) => {
+    const ja = ARTICLES_JA.find((a) => a.slug === slug)!;
     const t = tr[i];
-    if (!t || t.slug !== ja.slug) throw new Error(`column ${lang}: slug mismatch at ${i} (${ja.slug})`);
-    if (t.sources.length !== ja.sources.length) throw new Error(`column ${lang}/${ja.slug}: sources count`);
-    if (t.sections.length !== ja.sections.length) throw new Error(`column ${lang}/${ja.slug}: sections count`);
-    return { ...t, fig: ja.fig, sections: t.sections.map((s, k) => ({ ...s, fig: ja.sections[k]!.fig })), sources: ja.sources.map((s, k) => ({ t: t.sources[k], u: s.u, en: s.en })) };
+    if (!t || t.slug !== slug) throw new Error(`column ${lang}: slug mismatch at ${i} (${slug})`);
+    if (t.sources.length !== ja.sources.length) throw new Error(`column ${lang}/${slug}: sources count`);
+    if (t.sections.length !== ja.sections.length) throw new Error(`column ${lang}/${slug}: sections count`);
+    return { ...t, fig: ja.fig, sections: t.sections.map((s, k) => ({ ...s, fig: ja.sections[k]!.fig })), sources: ja.sources.map((s, k) => ({ t: t.sources[k]!, u: s.u, en: s.en })) };
   });
 }
 
 export const shortTitle = (t: string) => t.split('｜')[0];
 
-export interface ColUI {
-  brand: string; crumbHome: string; crumbCol: string; crumbLabel: string;
-  tips: string; faq: string; src: string; more: string; use: string; all: string; read: string;
-  checked: (d: string) => string;
-  idxTitle: string; idxDesc: string; idxLead: string;
-  faqTitle: string; faqDesc: string; faqLead: string; faqLink: string; faqTool: string; faqBy: string;
-  related: string; footer: string;
-}
-
-export const UI: Record<Lang, ColUI> = {
+type Core = 'ja' | 'en' | 'ko' | 'zh';
+const UI_CORE: Record<Core, ColUI> = {
   ja: {
     brand: '幹事ワリカン', crumbHome: '幹事ワリカン', crumbCol: '解説記事', crumbLabel: 'パンくず',
     tips: '知っておきたいこと', faq: 'よくある質問', src: '出典・参考', more: 'あわせて読みたい', use: '計算ツールを使う', all: '記事の一覧', read: '記事を読む',
@@ -112,7 +115,7 @@ export const UI: Record<Lang, ColUI> = {
 };
 
 /** ツールについてのよくある質問(全言語) */
-export const TOOL_FAQ: Record<Lang, { q: string; a: string }[]> = {
+const TOOL_FAQ_CORE: Record<Core, { q: string; a: string }[]> = {
   ja: [
     { q: '幹事ワリカンは無料で使えますか？', a: 'はい、無料で使えます。' },
     { q: 'どんな計算ができますか？', a: '参加者ごとに払う金額を変える「傾斜割り勘」の計算ができます。幹事の割引や、100円単位の切り上げなどに対応しています。' },

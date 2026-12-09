@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getArticles, UI, shortTitle } from '../features/column';
-import { localePath, type ArtLang as Lang } from '../i18n';
+import { getArticles, uiOf, shortTitle } from '../features/column';
+import { localePath, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
-const u = UI[lang];
+const u = uiOf(lang);
 ---
 <Base title={`${u.idxTitle}｜${u.brand}`} description={u.idxDesc} path="/column/" lang={lang} wide>
 <article class="doc column">
