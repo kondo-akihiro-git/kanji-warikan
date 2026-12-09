@@ -51,14 +51,14 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
     <div id="p-saved" class="panel">
       <p class="note nw step-note"><b class="mk">☑集金した</b> にチェックした分が「集計」に入ります</p>
       <p class="note ok" id="pending-msg" role="status"></p>
-      <p class="ev-tools"><button type="button" id="csv-dl" class="chip" hidden>CSVで保存<small>Excelで開けます</small></button></p>
       <ul id="ev-list" class="evl"></ul>
+      <p class="ev-tools"><button type="button" id="csv-dl" class="chip" hidden>CSVで保存<small>Excelで開けます</small></button></p>
       <p class="note" id="ev-empty" hidden>まだ記録がありません。<a href="/">計算ページ</a>で計算して記録してください。</p>
     </div>
     <div id="p-analysis" class="panel" hidden>
       <p class="note nw">集金が済んだ飲み会だけを数えています。</p>
       <div class="seg an-cur" id="an-cur" hidden></div>
-      <div class="stats" id="stats"></div>
+      <section class="sec"><h2>まとめ</h2><div class="stats" id="stats"></div></section>
       <div class="cards">
         <section class="sec"><h2>月ごとの利益</h2><div id="an-month" class="an"></div></section>
         <section class="sec"><h2>利益率の高い順</h2><div id="an-rate" class="an"></div></section>

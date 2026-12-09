@@ -1,0 +1,72 @@
+---
+// 管理画面の「画面一覧」タブ: 遷移図(PC用は横長、スマホ用は縦長)と、各画面の見本
+import { EDGES, GAP, GROUPS, NODE_H, NODE_W, PAD, SCREENS, type Group } from '../features/admin/screens';
+const IN = 14;
+const sized = (g: Group) => {
+  const cols = g.cols ?? 1;
+  const items = SCREENS.filter((s) => s.group === g.id);
+  const rows = Math.ceil(items.length / cols);
+  return { cols, items, w: cols * NODE_W + (cols - 1) * GAP + IN * 2, h: PAD + rows * (NODE_H + GAP) - GAP + IN };
+};
+const place = (g: Group, x: number, y: number, cols: number) => {
+  const z = sized({ ...g, cols });
+  return { ...g, x, y, w: z.w, h: z.h, nodes: z.items.map((s, i) => ({ ...s, x: x + IN + (i % cols) * (NODE_W + GAP), y: y + PAD + Math.floor(i / cols) * (NODE_H + GAP) })) };
+};
+// PC用: GROUPS の位置どおり
+const wide = GROUPS.map((g) => place(g, g.x, g.y, g.cols ?? 1));
+// スマホ用: 上から順に1列で並べる
+let yy = 10;
+const LM = 40;
+const narrow = GROUPS.map((g) => { const b = place(g, LM, yy, 1); yy += b.h + 26; return b; });
+type Box = (typeof wide)[number];
+const view = (boxes: Box[], vertical: boolean) => {
+  const by = Object.fromEntries(boxes.map((b) => [b.id, b]));
+  const W = Math.max(...boxes.map((b) => b.x + b.w)) + 12;
+  const H = Math.max(...boxes.map((b) => b.y + b.h)) + 12;
+  const edges = EDGES.map((e, i) => {
+    const a = by[e.a]!, b = by[e.b]!;
+    if (vertical) {
+      // 左の余白を通って下の枠へ(線どうしが重ならないよう、少しずつずらす)
+      const x = 8 + i * 7, y1 = a.y + 22 + i * 4, y2 = b.y + 22;
+      return { ...e, d: `M${a.x},${y1} H${x} V${y2} H${b.x - 2}`, lx: b.x + b.w - 10, ly: b.y + 20, anchor: 'end' };
+    }
+    const p1 = { x: a.x + a.w, y: a.y + a.h / 2 }, p2 = { x: b.x, y: b.y + b.h / 2 };
+    const dx = (p2.x - p1.x) / 2;
+    return { ...e, anchor: 'middle', d: `M${p1.x},${p1.y} C${p1.x + dx},${p1.y} ${p2.x - dx},${p2.y} ${p2.x - 2},${p2.y}`, lx: (p1.x + p2.x) / 2, ly: (p1.y + p2.y) / 2 - 6 };
+  });
+  return { W, H, edges, boxes };
+};
+const views = [{ cls: 'flow-wide', ...view(wide, false) }, { cls: 'flow-narrow', ...view(narrow, true) }];
+const fill = (id: string) => (id === 'admin' ? '#f5f3ff' : id === 'error' ? '#fff7ed' : '#f0fdfa');
+---
+<section class="sec"><h2>遷移図</h2>
+  <p class="note nw">四角を押すと、その画面の見本へ移動します。</p>
+  {views.map((v) => (
+  <div class={`flowbox ${v.cls}`}>
+  <svg viewBox={`0 0 ${v.W} ${v.H}`} role="img" aria-label="画面遷移図" class="flowsvg">
+    <defs><marker id={`ar-${v.cls}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569" /></marker></defs>
+    {v.boxes.map((b) => <g><rect x={b.x} y={b.y} width={b.w} height={b.h} rx="12" fill={fill(b.id)} stroke="#94a3b8" stroke-dasharray={b.id === 'error' ? '5 4' : undefined} /><text x={b.x + IN} y={b.y + 20} font-size="12" font-weight="700" fill="#334155">{b.title}</text></g>)}
+    {v.edges.map((e) => <g><path d={e.d} fill="none" stroke="#475569" stroke-width="1.8" marker-end={`url(#ar-${v.cls})`} />{e.label && <text x={e.lx} y={e.ly} font-size="11" fill="#334155" text-anchor={e.anchor} stroke="#fff" stroke-width="4" paint-order="stroke">{e.label}</text>}</g>)}
+    {v.boxes.flatMap((b) => b.nodes).map((s) => <a href={`#s-${s.id}`}><g><rect x={s.x} y={s.y} width={NODE_W} height={NODE_H} rx="8" fill="#fff" stroke="#0f766e" /><text x={s.x + NODE_W / 2} y={s.y + 18} font-size="12.5" font-weight="700" text-anchor="middle" fill="#12302d">{s.title}</text><text x={s.x + NODE_W / 2} y={s.y + 32} font-size="10" text-anchor="middle" fill="#475569">{s.path}</text></g></a>)}
+  </svg></div>))}
+</section>
+<section class="sec"><h2>各画面の見本</h2>
+  <p class="note nw">見本を押すと拡大します(スマホ幅/PC幅を切替)。</p>
+  <div class="shots">
+    {SCREENS.map((s) => (
+      <figure class="shot" id={`s-${s.id}`}>
+        <button type="button" class="thumb" data-src={s.path} data-title={s.title} aria-label={`${s.title}を拡大`}>
+          <iframe data-src={s.path} title={s.title} tabindex="-1" aria-hidden="true"></iframe>
+        </button>
+        <figcaption><b>{s.title}</b><br /><code>{s.path}</code><br /><small>{s.note}</small></figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<dialog id="zoom" aria-labelledby="zoom-t">
+  <div class="zoom-bar"><b id="zoom-t"></b>
+    <span><button type="button" class="chip" data-w="390" aria-pressed="true">スマホ</button> <button type="button" class="chip" data-w="1000" aria-pressed="false">PC</button>
+    <a id="zoom-open" class="linkbtn" href="/" target="_blank" rel="noopener">別タブ</a> <button type="button" id="zoom-close" class="chip">閉じる</button></span></div>
+  <div class="zoom-body"><iframe id="zoom-frame" title="拡大表示"></iframe></div>
+</dialog>
+<script>import '../scripts/screens.ts';</script>

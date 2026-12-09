@@ -70,7 +70,7 @@ export async function renderAnalysis(all: Ev[], el: AnEls): Promise<void> {
       const has = (e: Ev) => r.rates[curOf(e)] !== undefined;
       const k = (e: Ev) => 1 / (r.rates[curOf(e)] ?? 1);
       const skipped = paidAll.filter((e) => !has(e)).length;
-      evs = paidAll.filter(has).map((e) => ({ ...e, profit: e.profit * k(e), collected: e.collected * k(e), guestPrice: e.guestPrice * k(e), basePrice: e.basePrice * k(e), expense: e.expense * k(e) }));
+      evs = paidAll.filter(has).map((e) => ({ ...e, profit: e.profit * k(e), collected: e.collected * k(e), guestPrice: e.guestPrice * k(e), organizerPrice: e.organizerPrice * k(e), basePrice: e.basePrice * k(e), expense: e.expense * k(e) }));
       convNote = `欧州中央銀行の基準レート(${r.date})で円に換算した参考の金額です。` + (skipped ? `基準レートのない通貨の${skipped}件は含めていません。` : '');
     }
   } else evs = paidAll.filter((e) => curOf(e) === sel);
@@ -84,12 +84,13 @@ export async function renderAnalysis(all: Ev[], el: AnEls): Promise<void> {
     card('集まったお金の合計', yen(col)), card('1回あたりの利益', evs.length ? yen(total / evs.length) : '…'),
   );
   if (evs.length) {
+    // 8枚にそろえる(スマホは2列×4段、PCは4列×2段)
     const yr = new Date().getFullYear();
     const yearSum = (y: number) => evs.filter((e) => e.date.startsWith(String(y))).reduce((a, e) => a + e.profit, 0);
-    const prev = yearSum(yr - 1);
     el.stats.append(
-      card(`${yr}年の利益`, yen(yearSum(yr))), card(prev > 0 ? `${yr - 1}年の利益` : '1回の平均人数', prev > 0 ? yen(prev) : `${(evs.reduce((a, e) => a + e.people, 0) / evs.length).toFixed(1)}人`),
+      card(`${yr}年の利益`, yen(yearSum(yr))), card(`${yr - 1}年の利益`, yen(yearSum(yr - 1))),
       card('1回の平均費用', yen(evs.reduce((a, e) => a + e.expense, 0) / evs.length)),
+      card('1回の平均人数', `${(evs.reduce((a, e) => a + e.people, 0) / evs.length).toFixed(1)}人`),
     );
   }
   if (convNote) el.cur?.append(h('p', 'note an-conv', convNote));
@@ -112,13 +113,20 @@ export async function renderAnalysis(all: Ev[], el: AnEls): Promise<void> {
   el.price.textContent = '';
   if (!evs.length) el.price.append(none());
   else {
+    const n = evs.length;
     const ratios = evs.map((e) => e.guestPrice / e.basePrice);
-    const avgR = ratios.reduce((a, b) => a + b, 0) / ratios.length;
+    const avgR = ratios.reduce((a, b) => a + b, 0) / n;
     const high = ratios.filter((r) => r >= 1.5).length;
-    const avgG = evs.reduce((a, e) => a + e.guestPrice, 0) / evs.length;
+    const avgG = evs.reduce((a, e) => a + e.guestPrice, 0) / n;
+    const avgUp = evs.reduce((a, e) => a + (e.guestPrice - e.basePrice), 0) / n;
+    const maxG = Math.max(...evs.map((e) => e.guestPrice));
+    const avgO = evs.reduce((a, e) => a + e.organizerPrice, 0) / n;
     el.price.append(
-      h('div', 'stats', card('参加者1人の金額(平均)', yen(avgG)), card('基本料金の何倍か(平均)', `${avgR.toFixed(2)}倍`), card('1.5倍以上だった回数', `${high}回`)),
-      h('p', 'note', '基本料金 = 費用 ÷ 総人数。参加者1人の金額が、基本料金の何倍だったかを表示します。'),
+      h('div', 'stats', card('参加者1人の金額(平均)', yen(avgG)), card('いちばん高かった参加者1人の金額', yen(maxG)),
+        card('基本料金より多く払った額(1人・平均)', yen(avgUp)), card('基本料金の何倍か(平均)', `${avgR.toFixed(2)}倍`),
+        card('1.5倍以上だった回数', `${high}回`), card('幹事1人の金額(平均)', yen(avgO))),
+      h('p', 'note', '基本料金 = 費用 ÷ 総人数。参加者に負担をかけすぎていないかの目安です。'),
     );
+    (el.price.querySelector('.stats') as HTMLElement).style.setProperty('--cols', '3');
   }
 }

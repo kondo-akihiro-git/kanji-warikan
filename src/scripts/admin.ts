@@ -23,7 +23,7 @@ function pager(el: HTMLElement, page: number, hasMore: boolean, go: (p: number) 
     x.addEventListener('click', () => go(p));
     return x;
   };
-  el.append(b('← 前へ', page - 1, page > 1), h('span', 'note', `${page}ページ目`), b('次へ →', page + 1, hasMore));
+  el.append(b('← 前へ', page - 1, page > 1), h('span', 'note nw', `${page}ページ`), b('次へ →', page + 1, hasMore));
 }
 
 function table(el: HTMLElement, head: string[], rows: Array<Array<string | HTMLElement>>) {
@@ -128,10 +128,11 @@ async function loadAccess(page = 1) {
   const all24 = n('24h', () => true), ok24 = n('24h', (c) => c < 4), e24 = n('24h', (c) => c >= 5), u24 = n('24h', (c) => c === 4);
   const s = $('ac-stats');
   s.textContent = '';
+  s.style.setProperty('--cols', '3');
   s.append(
-    stat('アクセス(24時間)', `${all24}回`), stat('正常(200番台など)', all24 ? `${Math.round((ok24 / all24) * 100)}%` : '…'),
-    stat('入力ミス・未ログイン(400番台)', `${u24}回`), stat('サイト側のエラー(500番台)', `${e24}回`),
-    stat('アクセス(7日)', `${n(null, () => true)}回`), stat('エラー(7日・500番台)', `${n(null, (c) => c >= 5)}回`),
+    stat('通信(24時間)', `${all24}回`), stat('正常(200番台など)', all24 ? `${Math.round((ok24 / all24) * 100)}%` : '…'),
+    stat('400番台(入力ミス等)', `${u24}回`), stat('500番台(不具合)', `${e24}回`),
+    stat('通信(7日)', `${n(null, () => true)}回`), stat('500番台(7日)', `${n(null, (c) => c >= 5)}回`),
   );
   const er = $('ac-errors');
   er.textContent = '';
@@ -160,7 +161,7 @@ async function loadReport() {
   $('rp-h2').textContent = `直近7日のまとめ(${o.range.replace(/\d{4}-(\d\d)-(\d\d)/g, '$1/$2')})`;
   const k = $('rp-key');
   k.textContent = '';
-  for (const x of o.key) k.append(h('div', 'stat', h('span', '', x.label), h('b', 'mk', x.value + (x.diff ? ` (${x.diff})` : ''))));
+  for (const x of o.key) k.append(h('div', 'stat', h('span', '', x.label), h('b', '', x.value + (x.diff ? ` (${x.diff})` : ''))));
   const hi = $('rp-hints');
   hi.textContent = '';
   hi.append(h('p', 'rp-h', h('b', '', 'まず確認すること')));
@@ -168,7 +169,7 @@ async function loadReport() {
   const ls = $('rp-lists');
   ls.textContent = '';
   for (const l of o.lists) {
-    const box = h('section', 'sec', h('h3', '', l.label));
+    const box = h('div', 'rp-list', h('h3', '', l.label));
     const an = h('div', 'an');
     const mx = Math.max(1, ...l.items.map((x) => x.n));
     if (!l.items.length) an.append(h('p', 'note', 'まだありません'));
@@ -201,14 +202,16 @@ $('mail-test').addEventListener('click', async () => {
   const r = await api('POST', '/api/admin/mail-test', {});
   b.disabled = false;
   $('mail-msg').textContent = r.ok ? '送信しました。受信箱(届かなければ迷惑メール)を確認してください。'
-    : r.status === 429 ? '回数が多すぎます。1時間ほど待ってください。' : '送信できませんでした。「ログ」タブの「メール失敗」で理由を確認してください。';
+    : r.status === 429 ? '回数が多すぎます。1時間ほど待ってください。' : '送信できませんでした。「操作の記録」タブの「メール失敗」で理由を確認してください。';
 });
 
 // ---- タブ ----
 document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) =>
   b.addEventListener('click', () => {
     document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    for (const t of ['overview', 'users', 'logs', 'access']) $(`tab-${t}`).hidden = t !== b.dataset.tab;
+    for (const t of ['overview', 'users', 'logs', 'access', 'screens']) $(`tab-${t}`).hidden = t !== b.dataset.tab;
+    // 画面一覧の見本は、タブを開いたときに読み込む
+    if (b.dataset.tab === 'screens') document.querySelectorAll<HTMLIFrameElement>('#tab-screens iframe[data-src]').forEach((f) => { f.src = f.dataset.src!; f.removeAttribute('data-src'); });
     if (b.dataset.tab === 'users') void loadUsers();
     if (b.dataset.tab === 'logs') void loadLogs();
     if (b.dataset.tab === 'access') void loadAccess();

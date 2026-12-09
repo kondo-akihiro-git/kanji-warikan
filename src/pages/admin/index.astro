@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import AdminScreens from '../../components/AdminScreens.astro';
 ---
 <Base title="管理画面｜幹事ワリカン" description="管理画面" path="/admin/" noindex wide onlyJa>
 <article class="doc acct" data-loading>
@@ -18,54 +19,64 @@ import Base from '../../layouts/Base.astro';
     <p class="who-line"><span class="who-id">ログイン中: <b id="ad-who"></b></span><span class="who-act"><a href="/account/">マイページ</a> <button type="button" id="ad-logout" class="linkbtn">ログアウト</button></span></p>
     <nav class="tabs" role="tablist" aria-label="管理メニュー">
       <button type="button" class="chip" data-tab="overview" aria-pressed="true">概要</button>
-      <button type="button" class="chip" data-tab="users" aria-pressed="false">利用者</button>
-      <button type="button" class="chip" data-tab="logs" aria-pressed="false">ログ</button>
-      <button type="button" class="chip" data-tab="access" aria-pressed="false">アクセス</button>
-      <a class="chip tablink" href="/admin/screens/">画面管理</a>
+      <button type="button" class="chip" data-tab="users" aria-pressed="false">登録者</button>
+      <button type="button" class="chip" data-tab="logs" aria-pressed="false">操作の記録</button>
+      <button type="button" class="chip" data-tab="access" aria-pressed="false">エラー・通信</button>
+      <button type="button" class="chip" data-tab="screens" aria-pressed="false">画面一覧</button>
     </nav>
     <div id="tab-overview">
-      <div class="stats" id="ov-stats"></div>
-      <h2 id="rp-h2">直近7日のまとめ</h2>
-      <p class="note nw">毎週メールでも届きます。( )は前の週との差</p>
-      <div class="stats rp-key" id="rp-key"></div>
-      <div class="an" id="rp-hints"></div>
-      <div class="cards" id="rp-lists"></div>
-      <h2>テストメール</h2>
-      <p class="note nw">自分あてにメールを送って、届くか確認できます。</p>
-      <p class="msg" id="mail-alert" role="alert" hidden></p>
-      <p class="note" id="mail-st" hidden></p>
-      <p><button type="button" id="mail-test" class="chip" hidden>テストメールを送る</button> <span id="mail-msg" role="status" class="note"></span></p>
-      <h2>直近30日の推移(日別)</h2><div id="ov-daily" class="an"></div>
-      <h2>広告・アフィリエイトのクリック</h2><div id="ov-clicks" class="an"></div>
-      <p class="note">※ Google AdSense の広告そのもののクリック・収益は、規約上サイト側では計測できません。<a href="https://www.google.com/adsense/" rel="noopener" target="_blank">AdSenseの管理画面</a>で確認してください。ここに出るのは、サイト内リンクに <code>data-ad="名前"</code> を付けたアフィリエイト等のクリックです。</p>
+      <section class="sec"><h2>全体の数字</h2><div class="stats" id="ov-stats"></div></section>
+      <section class="sec"><h2 id="rp-h2">直近7日のまとめ</h2>
+        <p class="note nw">毎週メールでも届きます。( )は前の週との差</p>
+        <div class="stats rp-key" id="rp-key"></div>
+        <div class="an" id="rp-hints"></div>
+        <div class="cards" id="rp-lists"></div>
+      </section>
+      <section class="sec"><h2>直近30日の推移(日別)</h2><div id="ov-daily" class="an"></div></section>
+      <section class="sec"><h2>広告・アフィリエイトのクリック</h2><div id="ov-clicks" class="an"></div>
+        <p class="note">AdSenseの広告のクリック・収益は<a href="https://www.google.com/adsense/" rel="noopener" target="_blank">AdSenseの管理画面</a>で確認します。</p></section>
+      <section class="sec"><h2>テストメール</h2>
+        <p class="note nw">自分あてに送って、届くか確認できます。</p>
+        <p class="msg" id="mail-alert" role="alert" hidden></p>
+        <p class="note" id="mail-st" hidden></p>
+        <p><button type="button" id="mail-test" class="chip" hidden>テストメールを送る</button> <span id="mail-msg" role="status" class="note"></span></p></section>
     </div>
     <div id="tab-users" hidden>
-      <div class="an" style="overflow:auto"><table id="users-table" class="tbl"></table></div>
-      <div class="pager" id="users-pager"></div>
+      <p class="note nw">登録した人の一覧です。「詳細」で記録と集計を見られます。</p>
+      <section class="sec"><h2>登録者の一覧</h2>
+        <div class="an" style="overflow:auto"><table id="users-table" class="tbl"></table></div>
+        <div class="pager" id="users-pager"></div></section>
       <div id="user-detail" hidden>
         <h2 id="ud-title"></h2>
         <div class="seg an-cur" id="ud-cur" hidden></div>
-        <div class="stats" id="ud-stats"></div>
-        <h3>月ごとの利益(集金済み)</h3><div id="ud-month" class="an"></div>
-        <h3>利益率の高い順</h3><div id="ud-rate" class="an"></div>
-        <h3>金額の高さチェック</h3><div id="ud-price" class="an"></div>
-        <h3>最近の操作ログ</h3><div id="ud-logs" class="an"></div>
+        <section class="sec"><h2>まとめ</h2><div class="stats" id="ud-stats"></div></section>
+        <div class="cards">
+          <section class="sec"><h2>月ごとの利益(集金済み)</h2><div id="ud-month" class="an"></div></section>
+          <section class="sec"><h2>利益率の高い順</h2><div id="ud-rate" class="an"></div></section>
+          <section class="sec"><h2>金額の高さチェック</h2><div id="ud-price" class="an"></div></section>
+          <section class="sec"><h2>最近の操作</h2><div id="ud-logs" class="an"></div></section>
+        </div>
       </div>
     </div>
     <div id="tab-logs" hidden>
-      <div class="sel" style="max-width:240px;margin:6px 0"><select id="log-type" aria-label="ログの種類"><option value="">すべて</option></select></div>
-      <div class="an" style="overflow:auto"><table id="logs-table" class="tbl"></table></div>
-      <div class="pager" id="logs-pager"></div>
+      <p class="note nw">登録・ログイン・保存など、利用者の操作の記録です。</p>
+      <section class="sec"><h2>操作の記録</h2>
+        <div class="sel" style="max-width:240px;margin:6px 0"><select id="log-type" aria-label="操作の種類"><option value="">すべて</option></select></div>
+        <div class="an" style="overflow:auto"><table id="logs-table" class="tbl"></table></div>
+        <div class="pager" id="logs-pager"></div></section>
     </div>
     <div id="tab-access" hidden>
-      <p class="note">APIへのアクセス(計算の記録・ログイン・保存など)の状態です。200番台は正常、400番台は入力ミスや未ログイン、500番台はサイト側のエラーです。IPアドレスなど個人を特定する情報は記録していません(30日で削除)。</p>
-      <div class="stats" id="ac-stats"></div>
-      <h2>サイト側のエラー(500番台・直近7日)</h2><div id="ac-errors" class="an" style="overflow:auto"></div>
-      <h2>国・地域別(直近7日)</h2><div id="ac-countries" class="an"></div>
-      <h2>よく使われたAPI(直近7日)</h2><div class="an" style="overflow:auto"><table id="ac-paths" class="tbl"></table></div>
-      <h2>最近のアクセス</h2><div class="an" style="overflow:auto"><table id="ac-recent" class="tbl"></table></div>
-      <div class="pager" id="ac-pager"></div>
+      <p class="note nw">通信の結果です。500番台はサイトの不具合です。</p>
+      <section class="sec"><h2>通信の数</h2><div class="stats" id="ac-stats"></div></section>
+      <section class="sec"><h2>サイトのエラー(直近7日)</h2><div id="ac-errors" class="an" style="overflow:auto"></div></section>
+      <div class="cards">
+        <section class="sec"><h2>国・地域(直近7日)</h2><div id="ac-countries" class="an"></div></section>
+        <section class="sec"><h2>よく使われた通信(直近7日)</h2><div class="an" style="overflow:auto"><table id="ac-paths" class="tbl"></table></div></section>
+      </div>
+      <section class="sec"><h2>最近の通信</h2><div class="an" style="overflow:auto"><table id="ac-recent" class="tbl"></table></div>
+        <div class="pager" id="ac-pager"></div></section>
     </div>
+    <div id="tab-screens" hidden><AdminScreens /></div>
   </section>
 </article>
 <script>import '../../scripts/admin.ts';</script>
