@@ -1,4 +1,4 @@
-/* global fetch, console */
+/* global fetch, console, document */
 // README の画面画像(docs/images)を撮り直す。画面を変えたら必ず実行する。
 // 使い方: 別のターミナルで `npm run preview` を起動してから `npm run shots`
 // 撮影用の仮アカウントを作り、撮り終えたら削除する(開発用のローカルDBだけを使う)。
