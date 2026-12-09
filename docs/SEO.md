@@ -1,2 +1,6 @@
-# SEO
-狙い: 割り勘計算 / 飲み会 割り勘 / 幹事 会費 計算 / 複数幹事 割り勘 / 会費 計算（検索量は未取得で推測値は記載しない）。実装: title/description/canonical/OGP/JSON-LD(WebApplication)/sitemap.xml/robots.txt/404/静的HTML。解説ページ2本（guide, calculation）。順位は保証されない。
+# SEO(2026-12-09 更新)
+- 各ページ: title / description / canonical / OGP(記事は public/og/<slug>.png)/ hreflang(ja・en・ko・zh・x-default)
+- JSON-LD: トップ=WebApplication、記事=Article・BreadcrumbList・FAQPage、faq=FAQPage
+- sitemap.xml(全公開ページ・hreflang つき)と robots.txt。admin は noindex
+- 記事は20本×4言語。題名に検索語(割り勘・飲み会代・幹事 など)を入れ、記事同士と計算ツールへ内部リンク
+- 順位は保証されない。検索量の推測値は書かない。Search Console の登録依頼は1日数件(docs/HANDOFF.md)

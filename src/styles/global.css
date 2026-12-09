@@ -95,7 +95,7 @@ dl.sum{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin:0;font-size:
 dl.sum dd{margin:0;text-align:right;color:var(--ink);font-weight:600}
 dl.sum small{font-weight:400;color:var(--sub);font-size:.72rem}
 .histbar{text-align:right;min-height:30px}
-.linkbtn{border:0;background:none;color:var(--pri-d);text-decoration:underline;font:inherit;font-size:.78rem;cursor:pointer;padding:0 2px;flex:none;white-space:nowrap}
+.linkbtn{border:0;background:none;color:var(--pri-d);text-decoration:underline;font:inherit;font-size:.78rem;cursor:pointer;padding:3px 2px;flex:none;white-space:nowrap}
 dialog{border:0;border-radius:14px;padding:14px;width:min(92vw,420px);max-height:80vh}
 dialog::backdrop{background:#0006}
 dialog h2{margin:0 0 8px;font-size:.95rem}
@@ -105,7 +105,7 @@ dialog ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:50v
 .dlg-act{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .dlg-act .chip{width:auto;padding:0 18px}
 footer.site{margin:20px 0 18px;font-size:.78rem;color:var(--sub);text-align:center}
-footer.site a{margin:0 6px}
+footer.site a{margin:0 6px;display:inline-block;padding:3px 0}
 footer.site p{margin:4px 0}
 /* 1画面表示を優先(トップ) */
 
@@ -244,6 +244,7 @@ dialog input[type=text]{margin-top:2px}
 .badge{display:none;margin-left:5px;padding:0 7px;border-radius:999px;background:#fff;color:var(--pri-d);font-size:.66rem;font-weight:600;line-height:18px;vertical-align:1px}
 #nav-me.in .badge{display:inline-block}
 header.site nav a,.brand{white-space:nowrap}
+header.site nav a{padding:3px 0}
 @media (max-width:559px){#nav-me.in .badge{width:9px;height:9px;padding:0;font-size:0;line-height:0;background:#86efac;border:1.5px solid #fff;margin-left:3px;vertical-align:6px}}
 /* 計算方法: 手順は色分けせず、例の図(費用・利益・参加者・幹事)だけ色を使う */
 .sec ol.flow{grid-template-columns:1fr;gap:6px}

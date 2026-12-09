@@ -1,16 +1,33 @@
-# 構成
-Astro静的サイト（`dist/`をCDN配信）。サーバー処理・DB・アカウントなし。
-- `src/features/calculator/`: calc(計算) / warnings(警告) / storage(localStorage検証付き) — UI非依存、単体テスト対象
-- `src/scripts/app.ts`: DOM操作のみ。計算ボタン押下で350msのスピナー後に結果表示、二重実行防止
-- `src/pages/`: トップ・guide・about・privacy・terms・contact・404・sitemap.xml
-- `public/_headers`: セキュリティヘッダ+CSP（インラインJS無し: assetsInlineLimit=0）
-- 保存: localStorage `kanji-warikan:last:v1` 直近1件のみ。端末間同期なし
-将来の有料機能(複数保存等)は storage層を差し替え/拡張。決済は未実装。
+# 構成(2026-12-09 更新)
+Astro 7 の静的サイト(`dist/` を Cloudflare Pages で配信)+ Pages Functions(`functions/api/*`)+ D1(SQLite)。すべて無料プラン。
 
-## アカウント機能(2026-12-08追加)
-- Cloudflare Pages Functions(`functions/api/*`)+ D1(`migrations/`、binding=DB、wrangler.toml)。無料プラン(超過時は課金でなく制限)。
-- 認証: メール+パスワード(PBKDF2-SHA256 10万回)、セッションはランダム256bitのハッシュをD1保存、Cookie `kw_session`(HttpOnly/Secure/SameSite=Lax、30日)。
-- CSRF: 変更系は Origin 同一ホスト必須+JSON限定。ログイン失敗/登録はD1でレート制限。
-- 金額は保存時にサーバーで再計算(src/features/calculator/calc.ts を共有)。
-- UI: /account/(日本語のみ)。分析3種=月別利益推移 / 利益率ランキング / 会費の高さチェック。保存はトップの「保存」(ログイン中のみ)。
-- 制約: メール確認・パスワード再設定は未対応(メール送信基盤がないため)。1ユーザー最大500件。
+## 画面(src/pages)
+- 4言語(ja は `/`、en/ko/zh は `/[lang]/`): トップ(計算) / guide(使い方) / guide/calculation(計算方法) / column(記事一覧) / column/[slug](記事20本) / faq
+- 日本語のみ: guide/tips / about / privacy / terms / contact / account(マイページ) / account/reset(再設定) / admin(管理画面・noindex) / admin/screens(画面一覧) / 404
+- sitemap.xml は `src/pages/sitemap.xml.ts` が生成(多言語は hreflang つき)
+
+## コード
+- `src/features/calculator/`: 計算(calc)・警告・通貨。UI非依存でサーバーとも共有し、単体テストの対象
+- `src/features/column/`: 記事・図(詳細は docs/CONTENT_GUIDE.md)
+- `src/features/admin/screens.ts`: 管理画面の画面一覧の元データ(画面を足したら更新)
+- `src/scripts/*.ts`: ブラウザ側の処理。DOM は textContent / DOM API で組み立てる
+- `public/_headers`: セキュリティヘッダと CSP(インラインJSなし)
+
+## API(functions/api)
+| パス | 内容 | 認可 |
+|---|---|---|
+| POST auth/register・login・logout・forgot・reset | 登録・ログイン・ログアウト・再設定メール・再設定 | 同一オリジン+回数制限 |
+| GET/DELETE me、POST me/password | 自分の情報・退会・パスワード変更 | ログイン |
+| GET/POST events、PATCH/DELETE events/:id | 保存した会の一覧・保存・集金済み切替・削除 | ログイン・本人のみ |
+| PUT/DELETE settings | 計算の初期値 | ログイン |
+| GET rates | 為替(Frankfurter、6時間キャッシュ) | ログイン |
+| POST track | 匿名の利用計測 | 同一オリジン+回数制限 |
+| GET config・health | メール有効か・監視 | なし(詳細は返さない) |
+| admin/* | 利用者・ログ・アクセス・週次レポート・テストメール | ADMIN_EMAILS の管理者のみ |
+`_middleware.ts` が全APIの応答を reqlog に記録(IP・本文は記録しない)し、例外は中身を出さず500にする。
+
+## DB(migrations/)
+users / sessions / password_resets / events / user_settings / attempts(回数制限) / logs(90日で削除) / reqlog(30日で削除)。
+
+## 認証
+メール+パスワード(PBKDF2-SHA256 10万回)。セッションは256bit乱数のハッシュをD1に保存し、Cookie `kw_session`(HttpOnly/Secure/SameSite=Lax、30日)。変更系は Origin 同一ホスト必須+JSONのみ。金額は保存時にサーバーで再計算する。1人500件まで。

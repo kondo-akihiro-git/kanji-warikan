@@ -44,7 +44,7 @@ export const ARTICLES_EN: Translation[] = [
         'When the head count changes, the per-person amount changes. Write the RSVP deadline (for example, 3 days before) in the invitation.' ] },
       { h: 'Deciding the amount', p: [
         'The simplest way is for everyone to pay the same. If drinking varies a lot, you can make non-drinkers pay a little less (see the article on non-drinkers).',
-        'Example: 15 people, ¥5,000 course, 2 organizers at half price. The total is ¥75,000. Counting each organizer as 0.5 person, that is 13 + 0.5 × 2 = 14 shares. ¥75,000 ÷ 14 ≈ ¥5,358, so rounded up to ¥100 the participants pay ¥5,400 and the organizers ¥2,700. The total collected is ¥75,600, which is ¥600 extra.' ] },
+        'Example: 15 people, ¥5,000 course, 2 organizers at half price. The total is ¥75,000. Counting each organizer as 0.5 person, that is 13 + 0.5 × 2 = 14 shares. ¥75,000 ÷ 14 ≈ ¥5,357, so rounded up to ¥100 the participants pay ¥5,400 and the organizers ¥2,700. The total collected is ¥75,600, which is ¥600 extra.' ] },
       { h: 'When to collect', p: [
         'Usually at the start or the end of the party. With many guests, collecting beforehand by bank transfer or a payment app makes the day easier.',
         'If you collect on the day, prepare change. For ¥5,400 you need ¥1,000 notes and ¥100 coins.' ] },
@@ -230,7 +230,7 @@ export const ARTICLES_EN: Translation[] = [
     slug: 'warikan-rekishi',
     title: 'History and Origin of "Warikan": From "Kakushutsu" to "Warikan"',
     description: 'How old is the word "warikan"? We trace it through dictionary first-appearance years: "kakushutsu" in the late Muromachi period, "warimae" in the Edo period and "warikan" in the early Showa era.',
-    lead: 'The word "warikan" you use without thinking has a history that goes back through the Edo period.',
+    lead: 'The word "warikan" you use without thinking is the latest form of words that go back to the Muromachi period (before 1573).',
     sections: [
       { h: 'Late Muromachi: "kakushutsu"', p: [
         'In the late Muromachi period (the 16th century), people called each person contributing a little money or goods "kakushutsu". It did not mean dividing equally; each person gave what they could.' ] },
@@ -260,7 +260,7 @@ export const ARTICLES_EN: Translation[] = [
       { h: 'Three ways', p: [
         '(1) Everyone pays the same. The simplest, but non-drinkers tend to feel unhappy. (2) Non-drinkers pay a little less. A discount of ¥500–1,000 is common. (3) Drinks on a separate bill. Fair because people pay for what they drank, but it takes more work.' ] },
       { h: 'Example for (2)', p: [
-        'Example: an all-you-can-drink course at ¥5,000 for 12 people (9 drinkers, 3 non-drinkers). Give the 3 non-drinkers ¥1,000 off. The non-drinkers pay ¥3,000 less in total, and the 9 drinkers share that. ¥3,000 ÷ 9 ≈ ¥334, so the drinkers pay ¥5,334, rounded up to ¥5,400. Non-drinkers pay ¥4,000.',
+        'Example: an all-you-can-drink course at ¥5,000 for 12 people (9 drinkers, 3 non-drinkers). Give the 3 non-drinkers ¥1,000 off. The non-drinkers pay ¥3,000 less in total, and the 9 drinkers share that. ¥3,000 ÷ 9 ≈ ¥333, so the drinkers pay ¥5,333, rounded up to ¥5,400. Non-drinkers pay ¥4,000.',
         'The total is ¥5,400 × 9 + ¥4,000 × 3 = ¥60,600, which is ¥600 more than the ¥60,000 cost.' ] },
       { h: 'Decide beforehand and write it in the invitation', p: [
         'If someone says after the party, "drinkers should pay more", it causes arguments. If the invitation has one line — "non-drinkers get ¥1,000 off" — participants can choose for themselves.' ] },
@@ -294,7 +294,7 @@ export const ARTICLES_EN: Translation[] = [
         'But if another customer takes the vacated seat, or ingredients can be reused the next day, the actual loss is smaller, and it is explained that this must be deducted.' ] },
       { h: 'What the organizer should do', p: [
         'When booking, ask whether a cancellation fee applies and from when. Also write the deadline for confirming the head count in the notice to participants.',
-        'Example: a ¥5,000 course for 15 people (¥75,000 in total), and one person cannot come on the day. If the restaurant charges ¥5,000, decide beforehand whether that person pays or the other 14 share it. If the 14 share it: ¥75,000 ÷ 14 ≈ ¥5,358, so ¥5,400 rounded up to ¥100.' ] },
+        'Example: a ¥5,000 course for 15 people (¥75,000 in total), and one person cannot come on the day. If the restaurant charges ¥5,000, decide beforehand whether that person pays or the other 14 share it. If the 14 share it: ¥75,000 ÷ 14 ≈ ¥5,357, so ¥5,400 rounded up to ¥100.' ] },
     ],
     tips: [
       { h: 'What does the "average loss" include?', p: 'The lost opportunity of holding the seat, the cost of purchased ingredients and the labor for preparation are said to be included. The standard is not everything the shop lost, but the damage that normally arises.' },
@@ -403,7 +403,7 @@ export const ARTICLES_EN: Translation[] = [
         'Legal tender is money that the person being paid cannot refuse. So for any amount beyond 20 times, the person receiving it may refuse. Of course, a shop or person is free to accept it.' ] },
       { h: 'There are six kinds of coins', p: [
         'The same law sets six kinds of coins: ¥500, ¥100, ¥50, ¥10, ¥5 and ¥1.',
-        'With the 20-times rule, ¥100 coins are good for up to ¥2,000, ¥500 coins for up to ¥10,000, and ¥1 coins for only ¥20.' ] },
+        'With the 20-times rule, ¥100 coins are good for up to ¥2,000, ¥500 coins for up to ¥10,000, and ¥1 coins for only ¥20. For coins of one kind, that is exactly 20 coins.' ] },
       { h: 'Why collecting money creates change', p: [
         'If the per-person amount has ¥1 or ¥10 units, people pay in coins and the organizer ends up with a pile of them.',
         'For example, ¥3,375 each needs several coins per person. Rounding up to ¥3,400 needs only four ¥100 coins.' ] },

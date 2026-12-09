@@ -13,7 +13,7 @@ export function anyFigure(key: string, lang: Lang): Figure {
   return e ? extraFigure(e, lang) : figure(key as FigId, lang);
 }
 
-export const UPDATED = '2026-12-08';
+export const UPDATED = '2026-12-09';
 export const SLUGS = ARTICLES_JA.map((a) => a.slug);
 
 /** 関連記事(slugのみ。見出しは各言語の記事から取る) */
