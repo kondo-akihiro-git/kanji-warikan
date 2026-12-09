@@ -237,7 +237,7 @@ export const PACK: LangPack = {
     },
     {
       slug: 'warikan-rekishi',
-      title: 'Sejarah dan asal-usul «warikan»: dari «kakushutsu» ke «warikan»',
+      title: 'Sejarah dan asal usul «warikan»: dari «kakushutsu» hingga «warikan»',
       description: 'Betapa tuanya perkataan «warikan»? Kami menjejakinya melalui tahun kemunculan pertama dalam kamus: «kakushutsu» pada akhir zaman Muromachi, «warimae» pada zaman Edo dan «warikan» pada awal era Showa.',
       lead: 'Perkataan «warikan» yang anda gunakan tanpa berfikir ialah bentuk terbaharu bagi perkataan yang berasal dari zaman Muromachi (sebelum 1573).',
       sections: [

@@ -69,6 +69,12 @@ export function getArticles(lang: Lang): Article[] {
 }
 
 export const shortTitle = (t: string) => t.split('｜')[0];
+/** <title>用。長い題名(検索結果で切れる)は、最初の区切り(｜ : ： —)までに縮める。縮めすぎる(15字未満)ときはそのまま */
+export const seoTitle = (t: string) => {
+  if (t.length <= 60) return t;
+  const head = t.split(/｜|: |：| — /)[0]!.trim();
+  return head.length >= 15 ? head : t;
+};
 
 type Core = 'ja' | 'en' | 'ko' | 'zh';
 const UI_CORE: Record<Core, ColUI> = {
