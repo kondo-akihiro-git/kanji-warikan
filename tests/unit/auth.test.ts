@@ -24,6 +24,8 @@ describe('validate', () => {
     expect(normEmail(' A@B.com ')).toBe('a@b.com');
     expect(normEmail('nope')).toBeNull();
     expect(normEmail(123)).toBeNull();
+    for (const bad of ['<script>@x.com', 'a"b@x.com', "a'b@x.com", 'a@b@c.com', 'a@x', 'a@.com', 'a@x..com', 'a\n@x.com', 'a,b@x.com', '@x.com', `${'a'.repeat(65)}@x.com`]) expect(normEmail(bad)).toBeNull();
+    for (const ok of ['taro.yamada+kanji@example.co.jp', 'a_b-c@sub.example.com']) expect(normEmail(ok)).toBe(ok);
     expect(okPassword('1234567')).toBe(false);
     expect(okPassword('12345678')).toBe(true);
     expect(okPassword('x'.repeat(129))).toBe(false);

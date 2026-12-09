@@ -4,7 +4,10 @@ import { CUR, isCur, type Cur } from '../../src/features/calculator/currency';
 export const normEmail = (s: unknown): string | null => {
   if (typeof s !== 'string') return null;
   const e = s.trim().toLowerCase();
-  return e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : null;
+  // < > " ' ( ) , ; : \ [ ] や制御文字を含むものは、メール送信やログ表示で悪用されうるため拒否する
+  const bad = /[\s<>()[\]\\,;:"'\p{Cc}]/u;
+  const [local, domain, ...rest] = e.split('@');
+  return e.length <= 254 && !rest.length && !!local && !!domain && local.length <= 64 && !bad.test(e) && /^[^.]+(\.[^.]+)+$/.test(domain) ? e : null;
 };
 export const okPassword = (s: unknown): s is string => typeof s === 'string' && s.length >= 8 && s.length <= 128;
 
