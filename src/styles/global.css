@@ -87,7 +87,7 @@ input[type=text],input[type=password]{width:100%;font:inherit;font-size:1.1rem;p
 .big2 .who{font-size:.72rem;font-weight:600;color:var(--sub)}
 .big2 .n{font-size:1.55rem;font-weight:600;color:var(--c-guest);line-height:1.25;overflow-wrap:anywhere}
 .big2 .n.org{color:var(--c-org)}
-.warns{min-height:1.7em;margin:2px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.warns{margin:2px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .wl{min-width:0}
 .w{display:inline-block;font-size:.74rem;background:var(--warnbg);color:var(--warn);border-radius:6px;padding:0 8px;margin:0 4px 2px 0}
 .w:empty{display:none}
@@ -156,7 +156,9 @@ article th,article td{border:1px solid var(--line);padding:4px 8px;text-align:ri
 .stat b{font-size:1.15rem;color:var(--pri-d)}
 .an{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
 .an-row{display:grid;grid-template-columns:minmax(70px,34%) 1fr auto;gap:8px;align-items:center;font-size:.8rem;margin:4px 0}
-.an-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.an-l{overflow-wrap:anywhere}
+.an-row.full{grid-template-columns:1fr auto;row-gap:2px}
+.an-row.full .an-l{grid-column:1/-1}
 .bar-o{background:#eef3f2;border-radius:6px;height:14px}
 .bar-i{height:100%;border-radius:6px}
 .evl{list-style:none;padding:0;margin:0;display:grid;gap:6px}
@@ -254,7 +256,7 @@ header.site nav a{padding:3px 0}
 .sec ol.flow li span{font-size:.88rem;line-height:1.5}
 @media (min-width:820px){.sec ol.flow{grid-template-columns:repeat(2,1fr)}}
 
-h1.lead strong{color:var(--pri-d);background:linear-gradient(transparent 60%,#fde68a 60%)}
+h1.lead strong{display:block;width:fit-content;max-width:100%;white-space:nowrap;font-size:1.08em;color:var(--pri-d);background:linear-gradient(transparent 60%,#fde68a 60%)}
 #f.card{padding:12px 10px}
 .sub{gap:10px}
 .opts{gap:8px}
@@ -345,7 +347,7 @@ b,strong,h1,h2,h3{font-weight:600}
   .sub{gap:6px}
   .opts{gap:6px}
   .btn{height:42px}
-  .warns{min-height:1.5em;margin:1px 0}
+  .warns{margin:1px 0}
   dl.sum{line-height:1.4}
   .copyrow{margin-top:4px}
   .savebox{padding:6px}
@@ -364,7 +366,7 @@ b,strong,h1,h2,h3{font-weight:600}
   .sub,.opts{gap:5px}
   .msg{line-height:1.2;min-height:1.2em;margin:0}
   .btn{height:40px}
-  .warns{min-height:1.4em;margin:0}
+  .warns{margin:0}
   dl.sum{line-height:1.35}
   .copyrow{margin-top:2px}
   .after{margin-top:0}
