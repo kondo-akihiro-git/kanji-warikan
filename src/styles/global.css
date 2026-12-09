@@ -463,3 +463,7 @@ body:has(.acct[data-loading]) footer.site{visibility:hidden}
 .rp-list h3{font-size:.85rem;margin:8px 0 4px}
 #rp-lists{gap:0 12px}
 .cards>*,.sec{min-width:0}
+.ex-if{margin:4px 0 8px}
+.ex-res-h{font-size:.9rem;margin:10px 0 2px}
+.ex-res{--cols:3;grid-template-columns:repeat(3,1fr)}
+.ex-res .stat span{font-size:.68rem}

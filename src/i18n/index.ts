@@ -69,6 +69,7 @@ export interface CalcPageText {
   title: string; description: string; h1: string; lead: string;
   stepsH: string; steps: [string, string, string, string];
   legend: { cost: string; profit: string; guest: string; org: string };
+  resultH?: string; resultLabels?: [string, string, string];
   exH: string; exIntro: string; barCaption: string; exRows: string[];
   noteH: string; notes: string[];
 }
