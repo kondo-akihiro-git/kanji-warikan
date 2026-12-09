@@ -14,7 +14,7 @@ const mid = 'text-anchor="middle"';
 const B = `${mid} font-weight="700"`;
 
 export interface Figure { svg: string; alt: string; caption: string }
-export type FigId = 'keisha' | 'bonenkai' | 'shukin' | 'joshi' | 'zeikin' | 'otoshi' | 'world' | 'dutch' | 'history' | 'nomanai' | 'cancel' | 'sougaku';
+export type FigId = 'keisha' | 'bonenkai' | 'shukin' | 'joshi' | 'zeikin' | 'otoshi' | 'world' | 'dutch' | 'history' | 'nomanai' | 'cancel' | 'sougaku' | 'alcohol' | 'cashless';
 
 type S = string[];
 type Build = (s: S) => string;
@@ -99,6 +99,23 @@ const BUILD: Record<FigId, Build> = {
     tx(155, 52, s[0]!, `${B} fill="${P}"`), tx(155, 90, s[1]!, mid), tx(155, 120, s[2]!, mid), tx(155, 150, s[3]!, `${mid} font-size="15"`),
     tx(445, 52, s[4]!, `${B} fill="#b45309"`), tx(445, 100, s[5]!, mid), tx(445, 134, s[6]!, `${mid} font-size="15" fill="${G}"`),
   ].join('')),
+  // s: [title, l1, l2, l3, l4]  (値は固定: 20 / 19.6 / 28 / 21.6 g)
+  alcohol: (s) => W(250, [
+    tx(300, 28, s[0]!, B),
+    ...[20, 19.6, 28, 21.6].map((v, i) => {
+      const y = 50 + i * 48;
+      return tx(20, y + 28, s[1 + i]!, 'font-size="16"') + `<rect x="250" y="${y}" width="${Math.round(v * 10)}" height="36" rx="6" fill="${i === 2 ? '#b45309' : P}"/>` + tx(250 + Math.round(v * 10) + 8, y + 26, `${v} g`, 'font-size="17" font-weight="700"');
+    }),
+  ].join('')),
+  // s: [title, credit, debit, emoney, code]  (割合は固定: 82.9 / 3.1 / 4.4 / 9.6 %)
+  cashless: (s) => {
+    const parts = [82.9, 3.1, 4.4, 9.6];
+    const cols = [P, '#0891b2', '#b45309', '#7c3aed'];
+    let x = 40;
+    const bars = parts.map((v, i) => { const w = (v / 100) * 520; const r = `<rect x="${x.toFixed(1)}" y="50" width="${w.toFixed(1)}" height="46" fill="${cols[i]}"/>`; x += w; return r; }).join('');
+    const legend = parts.map((v, i) => `<rect x="40" y="${118 + i * 32}" width="18" height="18" rx="3" fill="${cols[i]}"/>` + tx(68, 133 + i * 32, `${s[1 + i]} ${v}%`, 'font-size="17"')).join('');
+    return W(260, tx(300, 28, s[0]!, B) + bars + legend);
+  },
 };
 
 /** 図ごとの文字: [alt, caption, ...本文] を言語別に持つ。 */
@@ -174,6 +191,18 @@ const TEXT: Record<FigId, Record<Lang, S>> = {
     en: ['Showing the tax-included total is fine; writing only the pre-tax price plus "+tax" is not allowed.', 'Examples for a ¥11,000 item. Menus are covered by the total-price rule too.', 'OK', '¥11,000', '¥11,000 (tax incl.)', '¥11,000 (incl. ¥1,000 tax)', 'Not OK', '¥10,000 + tax', 'The total is unclear'],
     ko: ['세금 포함 총액 표기는 괜찮지만, 세전 가격에 「+세금」만 쓰는 것은 인정되지 않음.', '세금 포함 가격 예(11,000엔인 경우). 메뉴도 총액 표시 대상입니다.', '괜찮은 표기', '11,000엔', '11,000엔(세금 포함)', '11,000엔(소비세 1,000엔 포함)', '안 되는 표기', '10,000엔+세금', '총액을 알 수 없음'],
     zh: ['标明含税总价是可以的，只写不含税价格再加“+税”则不被允许。', '含税价格示例(以11,000日元为例)。菜单也属于总价标示的对象。', '可以的写法', '11,000日元', '11,000日元(含税)', '11,000日元(含消费税1,000日元)', '不可以的写法', '10,000日元+税', '看不出总价'],
+  },
+  alcohol: {
+    ja: ['お酒の純アルコール量の例。ビール5%の500mlは20g、缶チューハイ7%の350mlは19.6g、7%の500mlは28g、日本酒1合は21.6g。', '計算式: 量(ml)×度数÷100×0.8。度数は商品で違います。', '純アルコール量の例', 'ビール 5% 500ml', '缶チューハイ 7% 350ml', '缶チューハイ 7% 500ml', '日本酒 15% 1合(180ml)'],
+    en: ['Examples of pure alcohol: 500 ml of 5% beer is 20 g, 350 ml of 7% chuhai is 19.6 g, 500 ml of 7% chuhai is 28 g, one go (180 ml) of 15% sake is 21.6 g.', 'Formula: volume (ml) × ABV ÷ 100 × 0.8. ABV differs by product.', 'Pure alcohol in common drinks', 'Beer 5% 500 ml', 'Chuhai can 7% 350 ml', 'Chuhai can 7% 500 ml', 'Sake 15% 1 go (180 ml)'],
+    ko: ['술의 순수 알코올량 예. 맥주 5% 500ml는 20g, 캔 츄하이 7% 350ml는 19.6g, 7% 500ml는 28g, 사케 1홉은 21.6g.', '계산식: 양(ml)×도수÷100×0.8. 도수는 제품마다 다릅니다.', '순수 알코올량 예', '맥주 5% 500ml', '캔 츄하이 7% 350ml', '캔 츄하이 7% 500ml', '사케 15% 1홉(180ml)'],
+    zh: ['酒的纯酒精量示例。5%啤酒500ml为20g，7%罐装酎嗨350ml为19.6g，7%的500ml为28g，清酒1合为21.6g。', '计算式：量(ml)×度数÷100×0.8。度数因产品而异。', '纯酒精量示例', '啤酒 5% 500ml', '罐装酎嗨 7% 350ml', '罐装酎嗨 7% 500ml', '清酒 15% 1合(180ml)'],
+  },
+  cashless: {
+    ja: ['2024年のキャッシュレス決済の内訳。クレジットカード82.9%、デビットカード3.1%、電子マネー4.4%、コード決済9.6%。', '金額ベースの内訳(経済産業省の発表)。', '2024年のキャッシュレス決済の内訳', 'クレジットカード', 'デビットカード', '電子マネー', 'コード決済'],
+    en: ['Breakdown of cashless payments in 2024: credit cards 82.9%, debit cards 3.1%, e-money 4.4%, QR/code payments 9.6%.', 'Share by value (announced by Japan’s Ministry of Economy, Trade and Industry).', 'Cashless payments in Japan, 2024', 'Credit cards', 'Debit cards', 'E-money', 'QR/code payments'],
+    ko: ['2024년 캐시리스 결제 내역. 신용카드 82.9%, 체크카드 3.1%, 전자화폐 4.4%, 코드 결제 9.6%.', '금액 기준 내역(일본 경제산업성 발표).', '2024년 일본의 캐시리스 결제 내역', '신용카드', '체크카드', '전자화폐', '코드 결제'],
+    zh: ['2024年无现金支付的构成：信用卡82.9%，借记卡3.1%，电子货币4.4%，扫码支付9.6%。', '按金额计算的构成（日本经济产业省发布）。', '2024年日本无现金支付的构成', '信用卡', '借记卡', '电子货币', '扫码支付'],
   },
 };
 

@@ -12,16 +12,18 @@ export const SLUGS = ARTICLES_JA.map((a) => a.slug);
 export const RELATED: Record<string, string[]> = {
   'keisha-warikan': ['joshi-futan', 'kanji-shukin-tips', 'warikan-rekishi'],
   'bonenkai-kaihi': ['bonenkai-zeikin', 'otoshi-seki-ryo', 'nomanai-hito'],
-  'kanji-shukin-tips': ['keisha-warikan', 'nomanai-hito', 'otoshi-seki-ryo'],
+  'kanji-shukin-tips': ['keisha-warikan', 'cashless-hiritsu', 'nomanai-hito'],
   'joshi-futan': ['keisha-warikan', 'sekai-warikan', 'nomanai-hito'],
   'bonenkai-zeikin': ['bonenkai-kaihi', 'otoshi-seki-ryo', 'kanji-shukin-tips'],
   'otoshi-seki-ryo': ['bonenkai-kaihi', 'bonenkai-zeikin', 'kanji-shukin-tips'],
   'sekai-warikan': ['going-dutch', 'warikan-rekishi', 'joshi-futan'],
   'going-dutch': ['sekai-warikan', 'warikan-rekishi', 'keisha-warikan'],
   'warikan-rekishi': ['going-dutch', 'sekai-warikan', 'keisha-warikan'],
-  'nomanai-hito': ['keisha-warikan', 'kanji-shukin-tips', 'bonenkai-kaihi'],
+  'nomanai-hito': ['keisha-warikan', 'jun-arukoru', 'kanji-shukin-tips'],
   'enkai-cancel': ['bonenkai-kaihi', 'otoshi-seki-ryo', 'kanji-shukin-tips'],
   'kakaku-hyoji': ['otoshi-seki-ryo', 'bonenkai-zeikin', 'bonenkai-kaihi'],
+  'jun-arukoru': ['nomanai-hito', 'bonenkai-kaihi', 'sekai-warikan'],
+  'cashless-hiritsu': ['kanji-shukin-tips', 'sekai-warikan', 'keisha-warikan'],
 };
 
 const TR: Record<Exclude<Lang, 'ja'>, Translation[]> = { en: ARTICLES_EN, ko: ARTICLES_KO, zh: ARTICLES_ZH };

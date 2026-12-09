@@ -334,4 +334,62 @@ export const ARTICLES_EN: Translation[] = [
     ],
     sources: ['Government Public Relations Online: Total-price display required from April 2021 (Japanese)', 'Ministry of Finance: Guidelines on the total-price display obligation (Japanese)', 'Small and Medium Enterprise Agency: Consumption tax rate and pass-through guide (Japanese)'],
   },
+  {
+    slug: 'jun-arukoru',
+    title: 'Count Drinks in “Pure Alcohol”｜500 ml of Beer Is About 20 g — and a Can of Chuhai?',
+    description: 'One drink is not always one drink. Japan’s Ministry of Health, Labour and Welfare counts alcohol in grams of pure alcohol. See the formula and worked examples for beer, chuhai and sake.',
+    lead: 'The government does not count drinks by the glass. It counts grams of pure alcohol. Here is the little-known math.',
+    sections: [
+      { h: 'What is “pure alcohol”?', p: [
+        'The Ministry of Health, Labour and Welfare’s guideline on drinking with health in mind says it is important to look at the amount of pure alcohol in a drink and decide your own limit.',
+        'The formula is: volume (ml) × alcohol by volume (%) ÷ 100 × 0.8. The 0.8 is the density of alcohol.' ] },
+      { h: 'Let’s calculate', p: [
+        '500 ml of 5% beer is 500 × 5 ÷ 100 × 0.8 = 20 g. The guideline gives the same figure as its example.',
+        'With the same formula, a 350 ml can of 7% chuhai is about 19.6 g, a 500 ml can at 7% is 28 g, and one go (180 ml) of 15% sake is about 21.6 g. These are values worked out from the formula; ABV varies by product, so check the label.' ] },
+      { h: 'The Ministry’s guide', p: [
+        'The guideline says that average daily intake of 40 g or more of pure alcohol for men, or 20 g or more for women, raises the risk of lifestyle-related diseases.',
+        'This is not a “safe up to here” line, and it does not show anyone’s personal tolerance. The effects differ by age, sex and constitution.' ] },
+      { h: 'What organizers should keep in mind', p: [
+        'Japan’s national basic plan asks that people who do not usually drink are not urged to drink.',
+        'Alcohol harassment can happen even when the person did not mean it, and forced drinking has led to acute alcohol poisoning and even death. Asking about soft drinks first helps non-drinkers feel at ease, and that is part of an organizer’s job.' ] },
+    ],
+    tips: [
+      { h: '“One drink” can contain 1.4 times as much', p: 'At the same 500 ml, 5% beer is 20 g and 7% chuhai is 28 g. Since 28 ÷ 20 = 1.4, that is 1.4 times the alcohol. At an all-you-can-drink party, watching the ABV rather than the number of glasses makes it easier to avoid overdoing it.' },
+      { h: 'The “0.8” is about weight', p: 'The 0.8 in the formula is the density of alcohol (its weight compared with the same volume of water). Grams measure the weight of alcohol, which is a different count from the milliliters you drink.' },
+    ],
+    faq: [
+      { q: 'How do I calculate pure alcohol?', a: 'Volume (ml) × ABV (%) ÷ 100 × 0.8. For example, 500 ml of 5% beer is 20 g.' },
+      { q: 'Are 40 g for men and 20 g for women safe amounts?', a: 'No. They are the daily averages at or above which the risk of lifestyle-related diseases is said to rise. They are neither a safe amount nor a personal tolerance.' },
+      { q: 'What should I do when someone at the party does not drink?', a: 'Do not urge them to drink, and make sure soft drinks are available. Effects differ by constitution, so never force anyone.' },
+    ],
+    sources: ['Ministry of Health, Labour and Welfare: Guidelines on drinking with health in mind (Japanese)'],
+  },
+  {
+    slug: 'cashless-hiritsu',
+    title: 'Cashless Payments Are 42.8% in Japan｜Why Split-Bill Apps Spread, and a Surprising Breakdown',
+    description: 'Japan’s Ministry of Economy, Trade and Industry announced a 42.8% cashless payment ratio for 2024. Most of it is credit cards; QR/code payments are under 10%. Here is how to read the numbers.',
+    lead: 'People say more and more of us split bills on our phones. Seen across all payments in Japan, the picture is a little surprising.',
+    sections: [
+      { h: '42.8% in 2024, reaching the government’s 40% goal', p: [
+        'On March 31, 2025, the Ministry of Economy, Trade and Industry announced that the 2024 cashless payment ratio was 42.8%. That reached the government’s goal of 40%.' ] },
+      { h: 'Most of it is credit cards', p: [
+        'The 2024 breakdown is: credit cards 82.9% (¥116.9 trillion), debit cards 3.1%, e-money 4.4%, and QR/code payments 9.6% (¥13.5 trillion). Together they make 100%.',
+        'Phone-based QR/code payments are under 10% by value. The numbers show that large purchases are mostly made by credit card.' ] },
+      { h: 'E-money is on a downward trend', p: [
+        'E-money has reportedly been falling as a share since the survey began in 2017.' ] },
+      { h: 'The way it is counted was revised', p: [
+        'In December 2025 the Ministry revised the calculation to match how payments are actually used in Japan. Under the proposed new indicator, the 2024 ratio would be 51.7%.',
+        'If you quote a figure, say which indicator it is, or the numbers will look inconsistent.' ] },
+    ],
+    tips: [
+      { h: '“40%” is about money, not people', p: '42.8% is a share of the amount paid (the breakdown is shown in trillions of yen). It is a different number from “the share of people who use it”, so not everyone at a party can necessarily pay that way. When collecting money, it is safer to let people pay in cash too.' },
+      { h: 'The same year can be 42.8% or 51.7%', p: 'Under the proposed new indicator 2024 is 51.7%, 8.9 points above the current 42.8%. This is because the denominator was changed (about ¥57 trillion smaller for 2024). It does not mean payment habits suddenly changed.' },
+    ],
+    faq: [
+      { q: 'What is the cashless payment ratio?', a: 'It is the share of payments, by amount, made by something other than cash: credit cards, debit cards, e-money and QR/code payments.' },
+      { q: 'Are QR/code payments still small?', a: 'In 2024 they were 9.6% by value, compared with 82.9% for credit cards.' },
+      { q: 'Is it okay to collect party fees cashlessly?', a: 'Some people cannot use it, so it is safer to accept cash too. Tell participants in advance how they can pay.' },
+    ],
+    sources: ['Impress Watch: Cashless payment ratio for 2024 (report on the ministry’s announcement, Japanese)', 'Impress Watch: New indicator for the cashless payment ratio (report on the December 2025 revision, Japanese)'],
+  },
 ];
