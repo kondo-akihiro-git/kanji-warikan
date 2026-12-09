@@ -300,8 +300,9 @@ test('追加言語: 20言語の切替・通貨が使え、記事のない言語�
   await expect(page.locator('#r-guest')).toContainText('₫');
   const sm = await (await request.get('/sitemap.xml')).text();
   expect(sm).toContain('/th/</loc>');
-  expect(sm).not.toContain('/th/column/');
-  expect((await request.get('/th/column/')).status()).toBe(404);
+  expect(sm).toContain('/hi/</loc>');
+  expect(sm).not.toContain('/hi/column/');
+  expect((await request.get('/hi/column/')).status()).toBe(404);
   await page.goto('/zh-tw/');
   await expect(page.locator('link[rel="alternate"][hreflang="zh-Hant"]')).toHaveCount(1);
   await expect(page.locator('link[rel="alternate"][hreflang="th"]')).toHaveCount(1);
