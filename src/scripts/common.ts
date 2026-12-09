@@ -8,6 +8,9 @@ export function h(tag: string, cls = '', ...kids: Child[]): HTMLElement {
   return e;
 }
 export interface ApiRes<T = Record<string, unknown>> { ok: boolean; status: number; body: T }
+/** ログイン中の目印Cookie(kw_in=1)があるか。なければ /api/me を呼ばない */
+export const maybeIn = () => document.cookie.split('; ').includes('kw_in=1');
+
 export async function api<T = Record<string, unknown>>(method: string, path: string, data?: unknown): Promise<ApiRes<T>> {
   const r = await fetch(path, {
     method, credentials: 'same-origin',

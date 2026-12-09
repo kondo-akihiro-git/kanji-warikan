@@ -59,9 +59,8 @@ export async function tooMany(env: Env, kind: string, key: string, max: number, 
 }
 export async function noteAttempt(env: Env, kind: string, key: string): Promise<void> {
   const now = Math.floor(Date.now() / 1000);
-  await env.DB.batch([
-    env.DB.prepare('INSERT INTO attempts (kind, key, at) VALUES (?, ?, ?)').bind(kind, key, now),
-    env.DB.prepare('DELETE FROM attempts WHERE at < ?').bind(now - 86400),
-  ]);
+  await env.DB.prepare('INSERT INTO attempts (kind, key, at) VALUES (?, ?, ?)').bind(kind, key, now).run();
+  // 古い記録の掃除は100回に1回(毎回だと書き込みが倍になる。週1の定期掃除もある)
+  if (Math.random() < 0.01) await env.DB.prepare('DELETE FROM attempts WHERE at < ?').bind(now - 86400).run();
 }
 export const clientIp = (req: Request) => req.headers.get('CF-Connecting-IP') || 'local';

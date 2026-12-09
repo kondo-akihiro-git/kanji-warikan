@@ -1,3 +1,4 @@
+import { maybeIn } from './common';
 import { calculate, LIMITS, type CalcInput, type CalcResult, type ErrItem, type ProfitMode } from '../features/calculator/calc';
 import { priceWarning, profitWarning } from '../features/calculator/warnings';
 import { addHistory, clearHistory, loadHistory, type Saved } from '../features/calculator/storage';
@@ -333,8 +334,7 @@ if (saveBtn) {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   };
-  fetch('/api/me', { credentials: 'same-origin' })
-    .then((r) => (r.ok ? r.json() : null))
+  (maybeIn() ? fetch('/api/me', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)) : Promise.resolve(null))
     .then((me: { email?: string | null; hasSettings?: boolean; settings?: Defaults } | null) => {
       if (!me?.email) {
         $('save-signup').hidden = false;

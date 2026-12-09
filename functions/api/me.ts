@@ -7,11 +7,12 @@ import { logEvent } from '../_lib/log';
 export const onRequestGet: Handler = async (c) => {
   const u = await currentUser(c);
   // 未ログインは正常な状態なので200で返す(401だとブラウザの開発者画面に毎ページ赤いエラーが出るため)
-  if (!u) return json({ email: null });
+  if (!u) return json({ email: null }, 200, { 'Set-Cookie': 'kw_in=; Path=/; Secure; SameSite=Lax; Max-Age=0' });
   const row = await c.env.DB.prepare('SELECT json FROM user_settings WHERE user_id = ?').bind(u.id).first<{ json: string }>();
   let settings = null;
   try { settings = row ? parseSettings(JSON.parse(row.json)) : null; } catch { settings = null; }
-  return json({ email: u.email, admin: isAdminEmail(c.env.ADMIN_EMAILS, u.email), settings: settings ?? DEFAULT_SETTINGS, hasSettings: !!settings });
+  return json({ email: u.email, admin: isAdminEmail(c.env.ADMIN_EMAILS, u.email), settings: settings ?? DEFAULT_SETTINGS, hasSettings: !!settings },
+    200, { 'Set-Cookie': 'kw_in=1; Path=/; Secure; SameSite=Lax; Max-Age=2592000' });
 };
 
 /** アカウントと保存データを完全削除 */
