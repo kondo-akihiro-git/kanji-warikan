@@ -392,4 +392,181 @@ export const ARTICLES_EN: Translation[] = [
     ],
     sources: ['Impress Watch: Cashless payment ratio for 2024 (report on the ministry’s announcement, Japanese)', 'Impress Watch: New indicator for the cashless payment ratio (report on the December 2025 revision, Japanese)'],
   },
+  {
+    slug: 'kouka-20mai',
+    title: 'Only 20 Coins at a Time?｜Japan’s Legal Limit on Coins and Tips for Collecting Money',
+    description: 'By law, Japanese coins are legal tender only up to 20 times their face value: ¥2,000 in ¥100 coins. Here is what that means when collected money turns into piles of change.',
+    lead: 'Have you ended up with a pile of ¥1 and ¥10 coins after collecting party money? There is actually a law about how coins can be used.',
+    sections: [
+      { h: 'The rule: up to 20 times face value', p: [
+        'Article 7 of Japan’s Act on Currency Units and Issuance of Coins says that coins are legal tender only up to 20 times their face value.',
+        'Legal tender is money that the person being paid cannot refuse. So for any amount beyond 20 times, the person receiving it may refuse. Of course, a shop or person is free to accept it.' ] },
+      { h: 'There are six kinds of coins', p: [
+        'The same law sets six kinds of coins: ¥500, ¥100, ¥50, ¥10, ¥5 and ¥1.',
+        'With the 20-times rule, ¥100 coins are good for up to ¥2,000, ¥500 coins for up to ¥10,000, and ¥1 coins for only ¥20.' ] },
+      { h: 'Why collecting money creates change', p: [
+        'If the per-person amount has ¥1 or ¥10 units, people pay in coins and the organizer ends up with a pile of them.',
+        'For example, ¥3,375 each needs several coins per person. Rounding up to ¥3,400 needs only four ¥100 coins.' ] },
+      { h: 'What the organizer can do', p: [
+        'Two things work well: round amounts to ¥100, and collect by transfer in advance. If rounding leaves a surplus, decide in advance how to use it.',
+        'If you plan to pay the restaurant with the coins you collected and there will be a lot of them, it is kind to let the restaurant know first.' ] },
+    ],
+    tips: [
+      { h: '“Twenty ¥1 coins” means just ¥20', p: 'Applied to ¥1 coins, the 20-times rule means up to ¥20. Paying ¥1,000 in ¥1 coins would take 1,000 coins, and the payee could refuse.' },
+      { h: 'Banknotes have no limit', p: 'Under Article 46 of the Bank of Japan Act, Bank of Japan notes are legal tender without limit. Only coins have a limit. Collecting in notes and ¥100 coins makes life easier for everyone.' },
+    ],
+    faq: [
+      { q: 'How many coins can I use?', a: 'By law, coins are legal tender up to 20 times their face value: ¥2,000 for ¥100 coins. Beyond that, the payee may refuse.' },
+      { q: 'Are shops forbidden to accept more than 20 coins?', a: 'No. The rule only allows them to refuse; accepting is up to them.' },
+      { q: 'How can I reduce coins when collecting money?', a: 'Round each share up to ¥100, or collect by transfer in advance.' },
+    ],
+    sources: ['House of Representatives: Act on Currency Units and Issuance of Coins (text as enacted, Japanese)', 'hourei.net: Act on Currency Units and Issuance of Coins (Japanese)', 'House of Representatives: Bank of Japan Act (text of the 1997 revision, Japanese)'],
+  },
+  {
+    slug: 'hasuu-shori',
+    title: 'What Happens to Fractions of a Yen in Consumption Tax?｜Shops Decide Whether to Round Up or Down',
+    description: 'How to round fractions of a yen when setting a tax-included price is up to each business. We also show how calculating per item or on the total can change the sum.',
+    lead: 'A ¥98 item plus 10% tax is ¥107.8. Where does the ¥0.8 go?',
+    sections: [
+      { h: 'Shops may decide how to round', p: [
+        'According to the Ministry of Finance’s explanation of total-price display, when the consumption tax added to a pre-tax price creates a fraction under ¥1, each business decides whether to round down, round up or round half up when setting the tax-included price.',
+        'So the same product can differ by ¥1 between shops.' ] },
+      { h: 'Let’s calculate', p: [
+        'A ¥98 item is 98 × 1.1 = ¥107.8. Rounded down it is ¥107; rounded up, ¥108; rounded half up, ¥108.',
+        'The result also changes depending on whether tax is added per item or to the total. Buying three ¥98 items: per item it is ¥107 × 3 = ¥321; on the total it is ¥294 × 1.1 = ¥323.4, or ¥323 rounded down.' ] },
+      { h: 'Invoices have a rule', p: [
+        'The National Tax Agency says that on a qualified invoice, fractions under ¥1 in the consumption tax amount are rounded only once per invoice for each tax rate. Rounding per item is not allowed.',
+        'When a business calculates the tax it reports to the tax office, rounding fractions under ¥1 down is the basic method.' ] },
+      { h: 'For splitting the bill', p: [
+        'The total on the receipt is the amount to split. Once you have it, divide by the head count and round up to ¥100 or similar.',
+        'If it is a company expense, keep the receipt or invoice as it is so the amount can be checked later.' ] },
+    ],
+    tips: [
+      { h: 'The same shopping can differ by ¥2 at different registers', p: 'As above, a shop that adds tax per item (¥321) and one that adds it to the total (¥323) differ by ¥2 for the same three items. Both are within the shop’s discretion.' },
+      { h: 'Rounding down means the shop gets slightly less', p: 'If a shop rounds the fraction down, it receives slightly less than the calculated amount; rounding up is the opposite. Any of these methods is said to be fine under the total-price display rules.' },
+    ],
+    faq: [
+      { q: 'Must fractions of a yen in consumption tax be rounded down?', a: 'When setting a tax-included price, a business may choose to round down, round up or round half up.' },
+      { q: 'Is there a rule for rounding on invoices?', a: 'Yes. The National Tax Agency says rounding is done once per invoice for each tax rate. Rounding per item is not allowed.' },
+    ],
+    sources: ['OBC 360°: Rounding under total-price display (introduces the Ministry of Finance Q&A, Japanese)', 'National Tax Agency Tax Answer No. 6371: Calculating the tax base and tax amount (Japanese)', 'National Tax Agency: Q&A on the invoice system, Q57 (rounding, Japanese)'],
+  },
+  {
+    slug: 'kousei-haibun',
+    title: 'How to Share Out Things That Don’t Divide Evenly｜Using the D’Hondt Election Method for Prizes',
+    description: 'Splitting prizes or money in proportion to group size often doesn’t divide evenly. We tried the D’Hondt and largest-remainder methods used for allocating seats in elections.',
+    lead: 'You want to give 10 bingo prizes to three departments of different sizes. The way election seats are allocated can help.',
+    sections: [
+      { h: 'Elections have the “doesn’t divide” problem too', p: [
+        'In proportional representation, seats are given according to votes, but the numbers almost never divide exactly. So a fixed calculation method is used.',
+        'Japan’s House of Representatives and House of Councillors use the D’Hondt method for proportional seats.' ] },
+      { h: 'How D’Hondt works', p: [
+        'Divide each group’s number by 1, 2, 3 and so on, then hand out seats to the largest results (quotients) until all are given.',
+        'In an election example, giving 6 seats to four parties with 10,000, 4,500, 3,000 and 1,000 votes results in 4, 1, 1 and 0 seats.' ] },
+      { h: 'Sharing 10 prizes', p: [
+        'Say department A has 12 people, B has 7 and C has 3 (22 in total), and there are 10 prizes. With D’Hondt, A gets 6, B gets 3 and C gets 1.',
+        'With the largest-remainder method, divide by the number of people per prize (22 ÷ 10 = 2.2), give out the whole numbers, then hand the rest to the largest remainders. In this example it also gives A 6, B 3 and C 1.' ] },
+      { h: 'The method can change the result', p: [
+        'The largest-remainder method is known for a strange effect: increasing the total can make one group’s share go down (the “Alabama paradox”).',
+        'Decide and announce the method before handing things out, and there will be no arguments later.' ] },
+    ],
+    tips: [
+      { h: 'D’Hondt is named after a Belgian scholar', p: 'The method is named after the Belgian jurist Victor D’Hondt. It is said to have been proposed in 1899 and used in the Belgian lower-house election the following year.' },
+      { h: 'You can use it for leftover money too', p: 'When a few organizers share the surplus from rounding up to ¥100, the same idea works. Treat each person’s share of the burden like “votes” and you have a well-founded way to divide.' },
+    ],
+    faq: [
+      { q: 'What is the D’Hondt method?', a: 'Divide each group’s number by 1, 2, 3… and give out to the largest results. It is used in Japan’s proportional representation elections.' },
+      { q: 'How is it different from the largest-remainder method?', a: 'Largest remainder divides by a standard quota, gives the whole numbers, then gives the rest to the largest remainders. The results may or may not match.' },
+    ],
+    sources: ['Shimane Prefecture Election Commission: Seat allocation by the D’Hondt method (Japanese)', 'Seijiyama: The D’Hondt method for proportional seats (Japanese)', 'All About: How proportional seats are allocated (Japanese)'],
+  },
+  {
+    slug: 'drive-warikan',
+    title: 'Splitting Fuel and Tolls on a Car Trip｜The Formula and ETC Holiday Discount Pitfalls',
+    description: 'Fuel cost is distance ÷ fuel economy × price per liter. The ETC holiday discount on Japanese expressways (30% in rural areas) now has more excluded days. With worked examples.',
+    lead: 'For BBQs, camping or trips by car, splitting fuel and tolls is surprisingly tricky. Here is how to calculate it.',
+    sections: [
+      { h: 'The fuel formula', p: [
+        'Fuel cost = distance (km) ÷ fuel economy (km/L) × price (¥/L).',
+        'For a 300 km round trip at 15 km/L and ¥170 per liter: 300 ÷ 15 = 20 L, and 20 L × ¥170 = ¥3,400 (the price is an example).' ] },
+      { h: 'The ETC holiday discount', p: [
+        'According to NEXCO, the ETC holiday discount covers standard and light vehicles and gives 30% off on rural expressways. Areas around Tokyo and Osaka are excluded.',
+        'A ¥5,000 toll would become ¥3,500 with 30% off (the amount is an example).' ] },
+      { h: 'More days without the discount', p: [
+        'Since fiscal 2022 the holiday discount has not applied nationwide during Golden Week, Obon and the New Year holidays. Central NEXCO announced that Silver Week (three-day weekends in September and similar) was excluded from fiscal 2024, and all three-day weekends from fiscal 2025.',
+        'Once your dates are set, check NEXCO’s announcements to see whether the discount applies.' ] },
+      { h: 'Splitting four ways', p: [
+        'Fuel ¥3,400 plus tolls ¥3,500 is ¥6,900. Divided by four that is ¥1,725, so round up to ¥1,800 each. That collects ¥7,200, ¥300 more than needed.',
+        'To lighten the driver’s load, the driver can pay nothing and the other three split it: ¥6,900 ÷ 3 = ¥2,300.' ] },
+    ],
+    tips: [
+      { h: 'Night discounts are not affected', p: 'Central NEXCO says that on days excluded from the holiday discount, other discounts such as the late-night discount are unchanged.' },
+      { h: 'Real fuel economy is often worse than the catalog', p: 'Use the car’s display or your recent refuelling records for fuel economy. If unsure, calculate with a slightly worse figure and agree to refund any surplus.' },
+    ],
+    faq: [
+      { q: 'How do I calculate the fuel cost?', a: 'Distance ÷ fuel economy × price per liter. Don’t forget to use the round-trip distance.' },
+      { q: 'Can I always use the ETC holiday discount?', a: 'No. Golden Week, Obon and New Year are excluded, as are Silver Week from fiscal 2024 and three-day weekends from fiscal 2025.' },
+      { q: 'Should the driver pay the same amount?', a: 'There is no rule. You can make the driver’s share smaller or free. Decide before you leave.' },
+    ],
+    sources: ['Drive Plaza (East NEXCO): ETC holiday discount (Japanese)', 'Central NEXCO news release: days excluded from the holiday discount (Japanese)', 'Central NEXCO news release: days excluded in fiscal 2025 (Japanese)'],
+  },
+  {
+    slug: 'tatekae-jikou',
+    title: 'How Long Can You Claim Money You Paid for Others?｜5-Year Limitation and Small Claims up to ¥600,000',
+    description: 'The right to be repaid money you covered as organizer has a time limit. Since Japan’s Civil Code reform in April 2020 it is generally 5 years. For up to ¥600,000 there is also small-claims procedure.',
+    lead: 'You paid the party bill for someone and they haven’t paid you back. Here is what to know about how long you can claim it.',
+    sections: [
+      { h: 'Since April 2020: generally 5 years', p: [
+        'According to the Ministry of Justice, under the revised Civil Code in force from 1 April 2020, the right to claim money (a claim) expires 5 years after you knew you could exercise it, or 10 years after you could exercise it.',
+        'Before the reform, general claims expired after 10 years. Claims that arose before 1 April 2020 follow the old rules.' ] },
+      { h: 'The terms changed too', p: [
+        'The reform renamed “interruption” of the limitation period to “renewal”, and “suspension” to “postponement of completion”.',
+        'Counting limitation periods has detailed rules, so consult an expert if a real dispute seems likely.' ] },
+      { h: 'Small claims for up to ¥600,000', p: [
+        'According to the Ministry of Justice and the courts, claims for payment of ¥600,000 or less can use the “small claims” procedure at a summary court. As a rule the hearing finishes in one session and judgment is given the same day.',
+        'Because it finishes in one session, evidence is limited to what can be examined on the spot. The other side may ask to move to an ordinary lawsuit until they state their case at the first hearing.' ] },
+      { h: 'Prevention for organizers', p: [
+        'The best prevention is to cover less. Collect in advance or ask for transfers on the spot.',
+        'If you do pay for others, send a message with the amount, the date and whose share it is, so there is a record that speeds things up later.' ] },
+    ],
+    tips: [
+      { h: 'Small-claims judgments can allow installments', p: 'The Ministry of Justice explains that even when a small claim is accepted, the judgment may allow installment payments or a grace period. Objections to the judgment are limited to filing an objection.' },
+      { h: 'Of “5 years from knowing” and “10 years”, whichever comes first applies', p: 'The claim expires when the earlier of the two periods passes. When you cover for someone you usually know the agreed repayment date, so “5 years” is likely to be the practical guide.' },
+    ],
+    faq: [
+      { q: 'How long can I claim money I paid for others?', a: 'For claims arising on or after 1 April 2020, generally 5 years from when you knew you could claim, or 10 years from when you could claim.' },
+      { q: 'Up to what amount can small claims be used?', a: 'For claims of ¥600,000 or less. It is a summary-court procedure that, as a rule, finishes in one hearing.' },
+    ],
+    sources: ['Ministry of Justice: Explanatory material on the Civil Code (law of obligations) reform (Japanese)', 'Ministry of Justice: About small-claims procedure (Japanese)', 'Courts in Japan: Small claims (Japanese)'],
+  },
+  {
+    slug: 'seinen-20sai',
+    title: 'Adults at 18, Alcohol at 20｜What Organizers Should Know for New-Employee Welcome Parties in Japan',
+    description: 'Since April 2022 the age of majority in Japan is 18, but alcohol and tobacco remain 20. New hires straight from high school are still 18 or 19 at the year-end party. Here is how to prepare.',
+    lead: '“They’re adults now, so they can drink” is wrong. Even with adulthood at 18, the drinking age has not changed.',
+    sections: [
+      { h: 'Adulthood became 18 in April 2022', p: [
+        'Under the Civil Code reform, the age of majority was lowered from 20 to 18 on 1 April 2022. Article 4 of the Civil Code says a person becomes an adult at 18.',
+        'At 18 people can now sign contracts such as a smartphone plan or a loan without parental consent.' ] },
+      { h: 'Alcohol, tobacco and public betting stay at 20', p: [
+        'The Ministry of Justice explains that the age limits for drinking, smoking and public betting (horse racing, keirin and so on) are set by separate rules and remain at 20.',
+        'So 18- and 19-year-olds are adults but cannot drink alcohol.' ] },
+      { h: 'New hires may be 18 or 19', p: [
+        'Most people who finished high school in March 2026 and joined a company in April were born between 2 April 2007 and 1 April 2008. Even at a year-end party in December 2026 they are 18 or 19, and they turn 20 in April 2027 or later.',
+        'Don’t assume “adult” means “can drink”; keep age in mind.' ] },
+      { h: 'Organizer’s preparation', p: [
+        'Add “under-20s: soft drinks please” to the invitation, and when choosing an all-you-can-drink plan, ask whether the restaurant has a soft-drink plan.',
+        'You can also charge non-drinkers a little less (see our article on non-drinkers).' ] },
+    ],
+    tips: [
+      { h: 'What became possible at 18, and what didn’t', p: 'Contracts without parental consent (phones, loans and so on) became possible at 18. Drinking, smoking and public betting remain at 20. Since 2022, “adult” and “old enough to drink” are different things.' },
+      { h: 'Classmates turn 20 on different days', p: 'Even in the same school year, birthdays mean people turn 20 up to about a year apart. At a welcome party or a year-end party, “same intake” does not mean “same age”.' },
+    ],
+    faq: [
+      { q: 'Can an 18-year-old new hire drink alcohol?', a: 'No. The age of majority is 18, but the drinking age remains 20.' },
+      { q: 'When did the age of majority change?', a: 'On 1 April 2022. The Civil Code reform lowered it from 20 to 18.' },
+      { q: 'What should the organizer do for a welcome party?', a: 'Note in the invitation that under-20s should have soft drinks, and check that the restaurant has a soft-drink plan.' },
+    ],
+    sources: ['Ministry of Justice: Lowering the age of majority (public relations magazine, Japanese)', 'Hiroshima Prefecture: Lowering the age of majority (Japanese)'],
+  },
 ];

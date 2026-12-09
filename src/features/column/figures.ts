@@ -128,7 +128,7 @@ const TEXT: Record<FigId, Record<Lang, S>> = {
   },
   bonenkai: {
     ja: ['年表。1430年に「看聞日記」に「としわすれ」の記述。近世から明治に「忘年会」の呼び名が定着。', '「年忘れ」から「忘年会」へ。起源には鎌倉時代説もあり、はっきりしていません。', '1430年', '看聞日記に', '「としわすれ」', '近世〜明治', '「忘年会」の', '呼び名が定着', '今', '社内・仲間内の', '年末の行事'],
-    en: ['Timeline: in 1430 the diary "Kanmon Nikki" mentions "toshiwasure"; the name "bonenkai" settled between the early-modern era and the Meiji era.', 'From "toshiwasure" to "bonenkai". Some say it began in the Kamakura era; the origin is unclear.', '1430', 'Kanmon Nikki', 'has "toshiwasure"', 'Early modern–Meiji', 'The name "bonenkai"', 'takes hold', 'Today', 'Year-end party for', 'coworkers and friends'],
+    en: ['Timeline: in 1430 the diary "Kanmon Nikki" mentions "toshiwasure"; the name "bonenkai" settled between the early-modern era and the Meiji era.', 'From "toshiwasure" to "bonenkai". Some say it began in the Kamakura era; the origin is unclear.', '1430', 'Kanmon Nikki', 'has "toshiwasure"', 'Early modern–Meiji', 'The name "bonenkai"', 'takes hold', 'Today', 'Year-end party for', 'coworkers, friends'],
     ko: ['연표. 1430년 「간몬닛키」에 「도시와스레」 기록. 근세~메이지 시대에 「송년회」라는 이름이 정착.', '「도시와스레」에서 「송년회」로. 가마쿠라 시대 기원설도 있어 확실하지 않습니다.', '1430년', '간몬닛키에', '「도시와스레」', '근세~메이지', '「송년회」라는', '이름이 정착', '오늘날', '회사·친구끼리', '연말 행사'],
     zh: ['年表。1430年《看闻日记》中出现“忘年”的记载；近世到明治时期，“忘年会”这一称呼固定下来。', '从“年忘れ”到“忘年会”。也有镰仓时代起源的说法，尚无定论。', '1430年', '《看闻日记》', '记有“年忘れ”', '近世~明治', '“忘年会”', '称呼固定', '现在', '公司或朋友间的', '年末聚会'],
   },
@@ -170,7 +170,7 @@ const TEXT: Record<FigId, Record<Lang, S>> = {
   },
   history: {
     ja: ['年表。室町時代末期に各出、1737年に割前、1867年に割前勘定、1925年に割勘の記録。', '年は日本国語大辞典で確認できる最も古い例とされ、使われ始めた年そのものとは限りません。', '室町末期', '各出', '1737年', '割前', '1867年', '割前勘定', '1925年', '割勘', '「割勘」は「割前勘定」を縮めた言葉'],
-    en: ['Timeline: "kakushutsu" in the late Muromachi period, "warimae" in 1737, "warimae kanjo" in 1867, "warikan" in 1925.', 'Years are the earliest examples confirmed in a major Japanese dictionary, not necessarily when the word began to be used.', 'Late Muromachi', 'kakushutsu', '1737', 'warimae', '1867', 'warimae kanjo', '1925', 'warikan', '"Warikan" is short for "warimae kanjo"'],
+    en: ['Timeline: "kakushutsu" in the late Muromachi period, "warimae" in 1737, "warimae kanjo" in 1867, "warikan" in 1925.', 'Years are the earliest examples confirmed in a major Japanese dictionary, not necessarily when the word began to be used.', '16th c.', 'kakushutsu', '1737', 'warimae', '1867', 'warimae kanjo', '1925', 'warikan', '"Warikan" is short for "warimae kanjo"'],
     ko: ['연표. 무로마치 말기 가쿠슈쓰, 1737년 와리마에, 1867년 와리마에 간조, 1925년 와리칸의 기록.', '연도는 일본국어대사전에서 확인되는 가장 오래된 예로, 쓰이기 시작한 해와 같다고는 할 수 없습니다.', '무로마치 말기', '가쿠슈쓰', '1737년', '와리마에', '1867년', '와리마에 간조', '1925년', '와리칸', '「와리칸」은 「와리마에 간조」의 줄임말'],
     zh: ['年表。室町时代末期有“各出”，1737年有“割前”，1867年有“割前勘定”，1925年有“割勘”的记录。', '年份是日本国语大辞典中可确认的最早用例，未必是开始使用的年份。', '室町末期', '各出', '1737年', '割前', '1867年', '割前勘定', '1925年', '割勘', '“割勘”是“割前勘定”的缩略'],
   },
@@ -205,6 +205,43 @@ const TEXT: Record<FigId, Record<Lang, S>> = {
     zh: ['2024年无现金支付的构成：信用卡82.9%，借记卡3.1%，电子货币4.4%，扫码支付9.6%。', '按金额计算的构成（日本经济产业省发布）。', '2024年日本无现金支付的构成', '信用卡', '借记卡', '电子货币', '扫码支付'],
   },
 };
+
+/** 記事内の追加図(計算例・流れ・棒グラフ)。文字は4言語、数値は共通。 */
+export interface Extra { kind: 'calc' | 'flow' | 'bars'; values?: number[]; unit?: string; hi?: number; text: Record<Lang, S> }
+
+const calc = (s: S, hi: number) => {
+  const rows = s.slice(1);
+  const h = 58 + rows.length * 40;
+  return W(h, tx(300, 30, s[0]!, B) + rows.map((r, i) => {
+    const y = 50 + i * 40;
+    const on = i === (hi < 0 ? -1 : hi >= rows.length ? rows.length - 1 : hi);
+    return box(20, y, 560, 34, on ? P : i % 2 ? '#fff' : L, P) + tx(36, y + 23, r, `font-size="17"${on ? ' fill="#fff" font-weight="700"' : ''}`);
+  }).join(''));
+};
+const flow = (s: S) => {
+  const rows = s.slice(1);
+  const h = 50 + rows.length * 58;
+  return W(h, tx(300, 30, s[0]!, B) + rows.map((r, i) => {
+    const y = 46 + i * 58;
+    return box(20, y, 560, 42) + `<circle cx="46" cy="${y + 21}" r="14" fill="${P}"/>` + tx(46, y + 27, String(i + 1), `${B} fill="#fff" font-size="16"`) + tx(72, y + 27, r, 'font-size="17"') +
+      (i < rows.length - 1 ? `<path d="M300 ${y + 43} l-7 0 l7 13 l7 -13 z" fill="${P}"/>` : '');
+  }).join(''));
+};
+const bars = (s: S, v: number[], unit: string, hi: number) => {
+  const max = Math.max(...v);
+  return W(50 + v.length * 48, tx(300, 28, s[0]!, B) + v.map((n, i) => {
+    const y = 46 + i * 48;
+    const w = Math.max(4, Math.round((n / max) * 250));
+    return tx(20, y + 26, s[1 + i]!, 'font-size="16"') + `<rect x="250" y="${y}" width="${w}" height="34" rx="6" fill="${i === hi ? '#b45309' : P}"/>` + tx(258 + w, y + 24, `${n}${unit}`, 'font-size="17" font-weight="700"');
+  }).join(''));
+};
+
+export function extraFigure(e: Extra, lang: Lang): Figure {
+  const t = e.text[lang];
+  const s = t.slice(2);
+  const svg = e.kind === 'calc' ? calc(s, e.hi ?? 99) : e.kind === 'flow' ? flow(s) : bars(s, e.values ?? [], e.unit ?? '', e.hi ?? -1);
+  return { alt: t[0]!, caption: t[1]!, svg };
+}
 
 export function figure(id: FigId, lang: Lang): Figure {
   const t = TEXT[id][lang];

@@ -4,6 +4,14 @@ import { ARTICLES_EN } from './articles.en';
 import { ARTICLES_KO } from './articles.ko';
 import { ARTICLES_ZH } from './articles.zh';
 import type { Article, Translation } from './types';
+import { EXTRA } from './extras';
+import { extraFigure, figure, type FigId, type Figure } from './figures';
+
+/** 図のキー: 既存の図(FigId)か、extras.ts の追加図 */
+export function anyFigure(key: string, lang: Lang): Figure {
+  const e = EXTRA[key];
+  return e ? extraFigure(e, lang) : figure(key as FigId, lang);
+}
 
 export const UPDATED = '2026-12-08';
 export const SLUGS = ARTICLES_JA.map((a) => a.slug);
@@ -23,7 +31,13 @@ export const RELATED: Record<string, string[]> = {
   'enkai-cancel': ['bonenkai-kaihi', 'otoshi-seki-ryo', 'kanji-shukin-tips'],
   'kakaku-hyoji': ['otoshi-seki-ryo', 'bonenkai-zeikin', 'bonenkai-kaihi'],
   'jun-arukoru': ['nomanai-hito', 'bonenkai-kaihi', 'sekai-warikan'],
-  'cashless-hiritsu': ['kanji-shukin-tips', 'sekai-warikan', 'keisha-warikan'],
+  'cashless-hiritsu': ['kanji-shukin-tips', 'kouka-20mai', 'sekai-warikan'],
+  'kouka-20mai': ['kanji-shukin-tips', 'cashless-hiritsu', 'hasuu-shori'],
+  'hasuu-shori': ['kakaku-hyoji', 'kouka-20mai', 'kousei-haibun'],
+  'kousei-haibun': ['keisha-warikan', 'hasuu-shori', 'joshi-futan'],
+  'drive-warikan': ['keisha-warikan', 'kanji-shukin-tips', 'tatekae-jikou'],
+  'tatekae-jikou': ['kanji-shukin-tips', 'enkai-cancel', 'drive-warikan'],
+  'seinen-20sai': ['nomanai-hito', 'jun-arukoru', 'bonenkai-kaihi'],
 };
 
 const TR: Record<Exclude<Lang, 'ja'>, Translation[]> = { en: ARTICLES_EN, ko: ARTICLES_KO, zh: ARTICLES_ZH };
@@ -37,7 +51,8 @@ export function getArticles(lang: Lang): Article[] {
     const t = tr[i];
     if (!t || t.slug !== ja.slug) throw new Error(`column ${lang}: slug mismatch at ${i} (${ja.slug})`);
     if (t.sources.length !== ja.sources.length) throw new Error(`column ${lang}/${ja.slug}: sources count`);
-    return { ...t, fig: ja.fig, sources: ja.sources.map((s, k) => ({ t: t.sources[k], u: s.u, en: s.en })) };
+    if (t.sections.length !== ja.sections.length) throw new Error(`column ${lang}/${ja.slug}: sections count`);
+    return { ...t, fig: ja.fig, sections: t.sections.map((s, k) => ({ ...s, fig: ja.sections[k]!.fig })), sources: ja.sources.map((s, k) => ({ t: t.sources[k], u: s.u, en: s.en })) };
   });
 }
 

@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getArticles, RELATED, UPDATED, UI, shortTitle } from '../features/column';
-import { figure } from '../features/column/figures';
+import { anyFigure, getArticles, RELATED, UPDATED, UI, shortTitle } from '../features/column';
 import { HTML_LANG, localePath, type Lang } from '../i18n';
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
 const list = getArticles(lang);
 const a = list.find((x) => x.slug === slug)!;
 const u = UI[lang];
-const fig = figure(a.fig, lang);
+const fig = anyFigure(a.fig, lang);
+const sfig = (k?: string) => (k ? anyFigure(k, lang) : null);
 const rel = (RELATED[slug] ?? []).map((s) => list.find((x) => x.slug === s)!);
 const base = 'https://kanji-warikan.pages.dev';
 const path = `/column/${slug}/`;
@@ -24,7 +24,7 @@ const jsonLd = [
 <p class="sub-lead">{a.lead}</p>
 <figure class="fig"><div role="img" aria-label={fig.alt} set:html={fig.svg} /><figcaption>{fig.caption}</figcaption></figure>
 <div class="cards">
-{a.sections.map((s) => <section class="sec"><h2>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}</section>)}
+{a.sections.map((s) => { const f = sfig(s.fig); return <section class="sec"><h2>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}{f && <figure class="fig"><div role="img" aria-label={f.alt} set:html={f.svg} /><figcaption>{f.caption}</figcaption></figure>}</section>; })}
 <section class="sec tip"><h2>{u.tips}</h2>{a.tips.map((t) => <p><strong>{t.h}</strong><br />{t.p}</p>)}</section>
 <section class="sec"><h2>{u.faq}</h2>{a.faq.map((f) => <p><strong>{f.q}</strong><br />{f.a}</p>)}</section>
 </div>
