@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Beispiel', exIntro: `Kosten ${n.E}, 10 Personen (1 Organisator), Organisator zahlt nichts, Überschuss ${n.P}`,
       barCaption: 'Eingesammelte Summe = Kosten + Überschuss',
       exRows: [`Benötigt: ${n.E} + ${n.P} = ${n.need}`, `9 Gäste × ${n.prev} = ${n.prevSum} → reicht nicht`, `9 Gäste × ${n.g} = ${n.gSum} → reicht!`, `Der Organisator zahlt ${n.f(0)}. Überschuss = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Gut zu wissen', notes: ['Alle Berechnungen laufen mit ganzen Zahlen, es gibt also keine Rundungsfehler.', 'Gäste werden aufgerundet und Organisatoren abgerundet, sodass nie weniger als die Kosten zusammenkommt.', 'Der Überschuss ist mindestens so hoch wie Ihr Ziel. Die Differenz steht im Ergebnis.'],
+      noteH: 'Gut zu wissen', notes: ['Die Kosten sind immer vollständig gedeckt.', 'Weil die Beträge auf die gewählte Einheit gerundet werden, kann der Überschuss etwas höher ausfallen als eingegeben.'],
     },
   },
   fig: {
@@ -115,7 +115,7 @@ export const PACK: LangPack = {
         { q: 'Ab wie vielen Personen kann ich gestaffelt aufteilen?', a: 'Ab 2 Personen. Je mehr Personen es sind, desto kleiner ist der Anteil am Rabatt, den jede Person trägt.' },
         { q: 'Wie hoch sollte der Rabatt für den Organisator sein?', a: 'Dafür gibt es keine Regel. Die Hälfte oder gratis sind übliche Beispiele, aber entscheiden Sie gemeinsam mit den Teilnehmenden.' },
         { q: 'Was mache ich mit dem Geld, das vom Aufrunden übrig bleibt?', a: 'Legen Sie es vor dem Einsammeln fest. Sie können es auf die nächste Veranstaltung übertragen oder dem Organisator lassen.' },
-        { q: 'Kann man eine gestaffelte Aufteilung mit einer App oder einem Online-Tool rechnen?', a: 'Ja. In Kanji Warikan gibst du Kosten, Personenzahl und den Rabatt des Organisators ein und siehst, was Gäste und Organisatoren zahlen, gerundet auf ¥100 oder ähnlich. Ohne Anmeldung.' },
+        { q: 'Kann man eine gestaffelte Aufteilung mit einer App oder einem Online-Tool rechnen?', a: 'Ja. In Kanji Warikan geben Sie Kosten, Personenzahl und den Rabatt des Organisators ein und sehen, was Gäste und Organisatoren zahlen, gerundet auf ¥100 oder ähnlich. Ohne Anmeldung.' },
       ],
       sources: ['MoneyForward: Ursprung von „warikan“ (nennt die Jahre des ersten Auftretens aus dem Nihon Kokugo Daijiten; auf Japanisch)'],
     },
@@ -185,8 +185,8 @@ export const PACK: LangPack = {
           'Bei einem Essen für ¥40.000 mit 10 Personen und 1 Chef liegt die Basis bei ¥4.000 pro Kopf. Bei 1,5× zahlt der Chef ¥5.800 und die anderen ¥3.800; bei 2× sind es ¥7.300 und ¥3.700; bei 3× ¥10.000 und ¥3.400.',
           'Der Chef zahlt ¥1.800 mehr, aber jeder andere spart nur ¥200. Bei 5 Personen sind es ¥300, bei 20 nur ¥100. In großen Gruppen ist das Extra vom Chef eher eine Geste als eine Ersparnis – und so sollte man auch fragen.'
         ] },
-        { h: 'Bedanke dich für das, was es ermöglicht hat, nicht für den Betrag', p: [
-          'Nur „danke, dass du mehr gezahlt hast“ klingt etwas förmlich. Etwas wie „dank dir haben die Neuen nur ¥3.800 gezahlt, und die aus dem zweiten Jahr konnten entspannt mitkommen“ kommt viel besser an.',
+        { h: 'Bedanken Sie sich für das, was es ermöglicht hat, nicht für den Betrag', p: [
+          'Nur „danke, dass Sie mehr gezahlt haben“ klingt etwas förmlich. Etwas wie „dank Ihnen haben die Neuen nur ¥3.800 gezahlt, und die aus dem zweiten Jahr konnten entspannt mitkommen“ kommt viel besser an.',
           'Gut funktioniert es auch in 2 Schritten: ein paar Worte vom Organisator am Ende des Abends und eine Nachricht am nächsten Tag.'
         ] },
       ],
@@ -197,7 +197,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Wie viel mehr zahlt ein Vorgesetzter üblicherweise?', a: 'Eine Standardzahl gibt es nicht. Es gibt Beispiele wie ×1,2–1,5, aber richten Sie sich nach den Gepflogenheiten Ihrer Firma.' },
         { q: 'Unterstützt Kanji Warikan Faktoren?', a: 'Kanji Warikan lässt Sie den Rabatt des Organisators und den Überschuss festlegen. Es zeigt außerdem, das Wievielfache des Basisbetrags die anderen zahlen.' },
-        { q: 'Wie bitte ich den Chef, mehr zu zahlen?', a: 'Üblich ist, dass der Organisator vorher fragt: „Wäre es in Ordnung, wenn du diesmal etwas mehr übernimmst?“ Ein Vorschlag mit Faktor oder Betrag erleichtert die Entscheidung.' },
+        { q: 'Wie bitte ich den Chef, mehr zu zahlen?', a: 'Üblich ist, dass der Organisator vorher fragt: „Wäre es in Ordnung, wenn Sie diesmal etwas mehr übernehmen?“ Ein Vorschlag mit Faktor oder Betrag erleichtert die Entscheidung.' },
       ],
       sources: ['Financial Field: „Mein Untergebener wurde mein Chef …“ (Umfrage von Basement Ups; auf Japanisch)', 'Mynavi News: „Möchten Sie, dass Ihr Vorgesetzter Sie einlädt?“ (2017; auf Japanisch)'],
     },
@@ -263,7 +263,7 @@ export const PACK: LangPack = {
         ] },
         { h: 'Beispielnachrichten zum Einsammeln auf Englisch', p: [
           '„It comes to 3,800 yen each. Please pay me by Friday. Cash or PayPay is fine.“ (Pro Person so viel; bitte bis Freitag zahlen, bar oder per PayPay.)',
-          'Haben die Organisatoren einen Rabatt, nenn den Grund, damit niemand es falsch versteht: „The organizers pay a little less, so it is 4,300 yen for everyone else.“'
+          'Haben die Organisatoren einen Rabatt, nennen Sie den Grund, damit niemand es falsch versteht: „The organizers pay a little less, so it is 4,300 yen for everyone else.“'
         ] },
         { h: 'Wie sagt man gestaffelte Aufteilung auf Englisch?', p: [
           'Für eine Aufteilung mit unterschiedlichen Beträgen gibt es kein einzelnes Wort. „Split it unevenly“ oder „split it by ratio“ bringen es rüber.',
@@ -354,7 +354,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Wie behandle ich Personen, die nur alkoholfreie Getränke trinken?', a: 'Bei einem Trinkpauschal-Menü gibt es Beispiele, wo Personen, die nur alkoholfrei trinken, etwas weniger zahlen. Der Organisator legt die Differenz fest und schreibt sie in die Einladung.' },
         { q: 'Was, wenn der Organisator am meisten trinkt?', a: 'Betrachten Sie den Rabatt des Organisators getrennt von den Unterschieden im Trinkverhalten. Beides in die Einladung zu schreiben, erleichtert die Akzeptanz.' },
-        { q: 'Zahlen Nichttrinker bei einer Getränke-Flatrate gleich viel?', a: 'Viele Lokale berechnen die Flatrate für alle, deshalb ist es oft gleich. Wenn dich das stört, können die anderen je ein wenig vom Anteil der Nichttrinker übernehmen.' },
+        { q: 'Zahlen Nichttrinker bei einer Getränke-Flatrate gleich viel?', a: 'Viele Lokale berechnen die Flatrate für alle, deshalb ist es oft gleich. Wenn Sie das stört, können die anderen je ein wenig vom Anteil der Nichttrinker übernehmen.' },
       ],
       sources: ['Mynavi News (7. November 2026; auf Japanisch)', 'pring: Umfrage zur Bezahlung bei Firmenfeiern (2018; auf Japanisch)', 'eChineseLearning: Wann man „AA“ zahlt (die Rechnung teilt)'],
     },

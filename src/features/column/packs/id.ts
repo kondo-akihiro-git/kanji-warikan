@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Contoh', exIntro: `Biaya ${n.E}, 10 orang (1 penyelenggara), penyelenggara gratis, kelebihan ${n.P}`,
       barCaption: 'Total terkumpul = biaya + kelebihan',
       exRows: [`Dibutuhkan: ${n.E} + ${n.P} = ${n.need}`, `9 tamu × ${n.prev} = ${n.prevSum} → kurang`, `9 tamu × ${n.g} = ${n.gSum} → cukup!`, `Penyelenggara membayar ${n.f(0)}. Kelebihan = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Perlu diketahui', notes: ['Semua perhitungan memakai bilangan bulat, sehingga tidak ada kesalahan pembulatan.', 'Tamu dibulatkan ke atas dan penyelenggara ke bawah, sehingga uang yang terkumpul tidak pernah kurang dari biaya.', 'Kelebihan paling sedikit sebesar yang Anda inginkan. Selisihnya ditampilkan pada hasil.'],
+      noteH: 'Perlu diketahui', notes: ['Biaya tidak akan pernah kurang.', 'Karena jumlahnya dibulatkan ke satuan yang dipilih, kelebihannya bisa sedikit lebih besar dari yang Anda masukkan.'],
     },
   },
   fig: {

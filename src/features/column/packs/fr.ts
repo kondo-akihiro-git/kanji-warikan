@@ -40,7 +40,7 @@ export const PACK: LangPack = {
       exH: 'Exemple', exIntro: `Coût ${n.E}, 10 personnes (1 organisateur), organisateur gratuit, excédent ${n.P}`,
       barCaption: 'Total collecté = coût + excédent',
       exRows: [`Nécessaire : ${n.E} + ${n.P} = ${n.need}`, `9 invités × ${n.prev} = ${n.prevSum} → insuffisant`, `9 invités × ${n.g} = ${n.gSum} → suffisant !`, `L’organisateur paie ${n.f(0)}. Excédent = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Bon à savoir', notes: ['Tout le calcul se fait en nombres entiers, il n’y a donc pas d’erreur d’arrondi.', 'Les invités sont arrondis au supérieur et les organisateurs à l’inférieur : on ne collecte donc jamais moins que le coût.', 'L’excédent est au moins celui que vous visez. L’écart apparaît dans le résultat.'],
+      noteH: 'Bon à savoir', notes: ['Il ne manquera jamais d’argent pour couvrir les frais.', 'Comme les montants sont arrondis à l’unité choisie, l’excédent peut être un peu plus élevé que ce que vous avez saisi.'],
     },
   },
   fig: {

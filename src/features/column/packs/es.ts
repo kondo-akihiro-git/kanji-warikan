@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Ejemplo', exIntro: `Coste ${n.E}, 10 personas (1 organizador), organizador gratis, excedente ${n.P}`,
       barCaption: 'Total recaudado = coste + excedente',
       exRows: [`Necesario: ${n.E} + ${n.P} = ${n.need}`, `9 invitados × ${n.prev} = ${n.prevSum} → no llega`, `9 invitados × ${n.g} = ${n.gSum} → ¡llega!`, `El organizador paga ${n.f(0)}. Excedente = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Conviene saber', notes: ['Todo el cálculo usa números enteros, así que no hay errores de redondeo.', 'Los invitados se redondean hacia arriba y los organizadores hacia abajo, así que nunca se recauda menos que el coste.', 'El excedente es al menos el que quieres. La diferencia aparece en el resultado.'],
+      noteH: 'Conviene saber', notes: ['Nunca te faltará dinero para cubrir el gasto.', 'Como los importes se redondean a la unidad elegida, el excedente puede quedar un poco por encima de lo que pusiste.'],
     },
   },
   fig: {

@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Exemplo', exIntro: `Custo ${n.E}, 10 pessoas (1 organizador), organizador grátis, excedente ${n.P}`,
       barCaption: 'Total arrecadado = custo + excedente',
       exRows: [`Necessário: ${n.E} + ${n.P} = ${n.need}`, `9 convidados × ${n.prev} = ${n.prevSum} → não chega`, `9 convidados × ${n.g} = ${n.gSum} → chega!`, `O organizador paga ${n.f(0)}. Excedente = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Bom saber', notes: ['Todo o cálculo usa números inteiros, então não há erros de arredondamento.', 'Os convidados são arredondados para cima e os organizadores para baixo, então nunca se arrecada menos que o custo.', 'O excedente é pelo menos o que você quer. A diferença aparece no resultado.'],
+      noteH: 'Bom saber', notes: ['Nunca vai faltar dinheiro para cobrir o custo.', 'Como os valores são arredondados para a unidade escolhida, o excedente pode ficar um pouco acima do que você informou.'],
     },
   },
   fig: {
@@ -403,7 +403,7 @@ export const PACK: LangPack = {
     },
     {
       slug: 'kousei-haibun',
-      title: 'Como repartir o que não divide exato: o método D’Hondt das eleições aplicado a prêmios',
+      title: 'Como repartir o que não se divide exatamente: o método D’Hondt das eleições aplicado a prêmios',
       description: 'Repartir prêmios ou dinheiro em proporção ao tamanho dos grupos quase nunca dá exato. Experimentamos os métodos D’Hondt e do maior resto, usados para distribuir cadeiras nas eleições.',
       lead: 'Você quer dar 10 prêmios de um bingo a três departamentos de tamanhos diferentes. O jeito de distribuir as cadeiras numa eleição pode ajudar.',
       sections: [

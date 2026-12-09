@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Contoh', exIntro: `Kos ${n.E}, 10 orang (1 penganjur), penganjur tidak membayar, lebihan ${n.P}`,
       barCaption: 'Terkumpul = kos + lebihan',
       exRows: [`Diperlukan: ${n.E} + ${n.P} = ${n.need}`, `9 tetamu × ${n.prev} = ${n.prevSum} → tidak cukup`, `9 tetamu × ${n.g} = ${n.gSum} → cukup!`, `Penganjur membayar ${n.f(0)}. Lebihan = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Perlu tahu', notes: ['Semua pengiraan menggunakan nombor bulat, jadi tiada ralat pembundaran.', 'Tetamu dibundarkan ke atas dan penganjur ke bawah, jadi jumlah terkumpul tidak pernah kurang daripada kos.', 'Lebihan sekurang-kurangnya seperti sasaran anda. Bezanya dipaparkan dalam keputusan.'],
+      noteH: 'Perlu tahu', notes: ['Kos tidak akan pernah terkurang.', 'Oleh sebab jumlah dibundarkan kepada unit yang dipilih, lebihan boleh menjadi sedikit lebih tinggi daripada yang anda masukkan.'],
     },
   },
   fig: {

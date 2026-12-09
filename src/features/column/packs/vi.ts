@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Ví dụ', exIntro: `Chi phí ${n.E}, 10 người (1 người tổ chức), người tổ chức miễn phí, khoản dư ${n.P}`,
       barCaption: 'Tổng thu = chi phí + khoản dư',
       exRows: [`Cần: ${n.E} + ${n.P} = ${n.need}`, `9 khách × ${n.prev} = ${n.prevSum} → chưa đủ`, `9 khách × ${n.g} = ${n.gSum} → đủ!`, `Người tổ chức trả ${n.f(0)}. Khoản dư = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Điều nên biết', notes: ['Mọi phép tính dùng số nguyên nên không có sai số làm tròn.', 'Khách được làm tròn lên còn người tổ chức làm tròn xuống, nên số tiền thu không bao giờ thấp hơn chi phí.', 'Khoản dư ít nhất bằng mục tiêu của bạn. Phần chênh lệch hiển thị trong kết quả.'],
+      noteH: 'Điều nên biết', notes: ['Tiền thu được không bao giờ thiếu so với chi phí.', 'Vì số tiền được làm tròn theo đơn vị đã chọn, khoản dư có thể cao hơn một chút so với số bạn nhập.'],
     },
   },
   fig: {

@@ -114,7 +114,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'joshi-futan',
-    title: 'Making the Boss Pay More at Work Parties: Deciding the Ratio With Multipliers',
+    title: 'When the Boss Pays More at Work Parties: Setting the Ratio With Multipliers',
     description: 'How to decide how much more a boss or senior colleague pays at a work drinking party, using multipliers, with a worked example and survey results on how parties are paid for.',
     lead: 'At work parties, bosses and seniors often pay more. There is no set ratio, so here are some ways to think about it.',
     sections: [
@@ -418,7 +418,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'jun-arukoru',
-    title: 'Count Drinks in “Pure Alcohol”｜500 ml of Beer Is About 20 g — and a Can of Chuhai?',
+    title: 'Count Drinks in “Pure Alcohol”: 500 ml of Beer Is About 20 g. What About a Can of Chuhai?',
     description: 'One drink is not always one drink. Japan’s Ministry of Health, Labour and Welfare counts alcohol in grams of pure alcohol. See the formula and worked examples for beer, chuhai and sake.',
     lead: 'The government does not count drinks by the glass. It counts grams of pure alcohol. Here is the little-known math.',
     sections: [
@@ -455,7 +455,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'cashless-hiritsu',
-    title: 'Cashless Payments Are 42.8% in Japan｜Why Split-Bill Apps Spread, and a Surprising Breakdown',
+    title: 'Cashless Payments Are 42.8% in Japan: Why Split-Bill Apps Spread, and a Surprising Breakdown',
     description: 'Japan’s Ministry of Economy, Trade and Industry announced a 42.8% cashless payment ratio for 2024. Most of it is credit cards; QR/code payments are under 10%. Here is how to read the numbers.',
     lead: 'People say more and more of us split bills on our phones. Seen across all payments in Japan, the picture is a little surprising.',
     sections: [
@@ -490,7 +490,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'kouka-20mai',
-    title: 'Only 20 Coins at a Time?｜Japan’s Legal Limit on Coins and Tips for Collecting Money',
+    title: 'Only 20 Coins at a Time?: Japan’s Legal Limit on Coins and Tips for Collecting Money',
     description: 'By law, Japanese coins are legal tender only up to 20 times their face value: ¥2,000 in ¥100 coins. Here is what that means when collected money turns into piles of change.',
     lead: 'Have you ended up with a pile of ¥1 and ¥10 coins after collecting party money? There is actually a law about how coins can be used.',
     sections: [
@@ -527,7 +527,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'hasuu-shori',
-    title: 'What Happens to Fractions of a Yen in Consumption Tax?｜Shops Decide Whether to Round Up or Down',
+    title: 'What Happens to Fractions of a Yen in Consumption Tax?: Shops Decide Whether to Round Up or Down',
     description: 'How to round fractions of a yen when setting a tax-included price is up to each business. We also show how calculating per item or on the total can change the sum.',
     lead: 'A ¥98 item plus 10% tax is ¥107.8. Where does the ¥0.8 go?',
     sections: [
@@ -563,7 +563,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'kousei-haibun',
-    title: 'How to Share Out Things That Don’t Divide Evenly｜Using the D’Hondt Election Method for Prizes',
+    title: 'How to Share Out Things That Don’t Divide Evenly: Using the D’Hondt Election Method for Prizes',
     description: 'Splitting prizes or money in proportion to group size often doesn’t divide evenly. We tried the D’Hondt and largest-remainder methods used for allocating seats in elections.',
     lead: 'You want to give 10 bingo prizes to three departments of different sizes. The way election seats are allocated can help.',
     sections: [
@@ -599,7 +599,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'drive-warikan',
-    title: 'Splitting Fuel and Tolls on a Car Trip｜The Formula and ETC Holiday Discount Pitfalls',
+    title: 'Splitting Fuel and Tolls on a Car Trip: The Formula and ETC Holiday Discount Pitfalls',
     description: 'Fuel cost is distance ÷ fuel economy × price per liter. The ETC holiday discount on Japanese expressways (30% in rural areas) now has more excluded days. With worked examples.',
     lead: 'For BBQs, camping or trips by car, splitting fuel and tolls is surprisingly tricky. Here is how to calculate it.',
     sections: [
@@ -636,7 +636,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'tatekae-jikou',
-    title: 'How Long Can You Claim Money You Paid for Others?｜5-Year Limitation and Small Claims up to ¥600,000',
+    title: 'How Long Can You Claim Money You Paid for Others?: 5-Year Limitation and Small Claims up to ¥600,000',
     description: 'The right to be repaid money you covered as organizer has a time limit. Since Japan’s Civil Code reform in April 2020 it is generally 5 years. For up to ¥600,000 there is also small-claims procedure.',
     lead: 'You paid the party bill for someone and they haven’t paid you back. Here is what to know about how long you can claim it.',
     sections: [
@@ -672,7 +672,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'seinen-20sai',
-    title: 'Adults at 18, Alcohol at 20｜What Organizers Should Know for New-Employee Welcome Parties in Japan',
+    title: 'Adults at 18, Alcohol at 20: What Organizers Should Know for New-Employee Welcome Parties in Japan',
     description: 'Since April 2022 the age of majority in Japan is 18, but alcohol and tobacco remain 20. New hires straight from high school are still 18 or 19 at the year-end party. Here is how to prepare.',
     lead: '“They’re adults now, so they can drink” is wrong. Even with adulthood at 18, the drinking age has not changed.',
     sections: [
@@ -709,7 +709,7 @@ export const ARTICLES_EN: Translation[] = [
   },
   {
     slug: 'kaihi-takasugi',
-    title: 'How to Check Whether Your Party Fee Is Too High｜Multiples of the Base Price, Survey Figures, and What to Write in the Invitation',
+    title: 'How to Check Whether Your Party Fee Is Too High: Multiples of the Base Price, Survey Figures, and What to Write in the Invitation',
     description: 'A way to check whether a party fee is too high by asking “how many times the base price is it?”, with worked examples. Also a company-party survey and what to put in your invitation.',
     lead: 'When an organizer adds a profit or a discount, everyone else’s amount creeps up a little. Here is how to check, with numbers, whether it has gone too far.',
     sections: [

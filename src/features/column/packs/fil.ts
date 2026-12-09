@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Halimbawa', exIntro: `Gastos ${n.E}, 10 tao (1 tagapag-ayos), hindi nagbabayad ang tagapag-ayos, sobra ${n.P}`,
       barCaption: 'Nakolekta = gastos + sobra',
       exRows: [`Kailangan: ${n.E} + ${n.P} = ${n.need}`, `9 bisita × ${n.prev} = ${n.prevSum} → kulang`, `9 bisita × ${n.g} = ${n.gSum} → sapat!`, `Nagbabayad ang tagapag-ayos ng ${n.f(0)}. Sobra = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Dapat malaman', notes: ['Buong bilang ang gamit sa lahat ng kuwenta, kaya walang pagkakamali sa pag-round.', 'Itinataas ang halaga ng mga bisita at ibinababa ang sa mga tagapag-ayos, kaya hindi kailanman mas mababa sa gastos ang nakokolekta.', 'Hindi bababa sa target mo ang sobra. Ipinapakita sa resulta ang pagkakaiba.'],
+      noteH: 'Dapat malaman', notes: ['Hindi kailanman kukulangin ang pambayad sa gastos.', 'Dahil nira-round ang halaga sa piniling yunit, puwedeng lumampas nang kaunti ang sobra sa inilagay mo.'],
     },
   },
   fig: {

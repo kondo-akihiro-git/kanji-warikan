@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Esempio', exIntro: `Spesa ${n.E}, 10 persone (1 organizzatore), l’organizzatore non paga, avanzo ${n.P}`,
       barCaption: 'Raccolto = spesa + avanzo',
       exRows: [`Servono: ${n.E} + ${n.P} = ${n.need}`, `9 ospiti × ${n.prev} = ${n.prevSum} → non basta`, `9 ospiti × ${n.g} = ${n.gSum} → basta!`, `L’organizzatore paga ${n.f(0)}. Avanzo = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Da sapere', notes: ['Tutti i calcoli usano numeri interi, quindi non ci sono errori di arrotondamento.', 'Gli ospiti sono arrotondati per eccesso e gli organizzatori per difetto, così il totale raccolto non è mai inferiore alla spesa.', 'L’avanzo è almeno quello che desiderate. La differenza è mostrata nel risultato.'],
+      noteH: 'Da sapere', notes: ['Non resterai mai sotto il costo.', 'Poiché gli importi vengono arrotondati all’unità scelta, l’avanzo può risultare un po’ più alto di quello inserito.'],
     },
   },
   fig: {
