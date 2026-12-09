@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Örnek', exIntro: `Gider ${n.E}, 10 kişi (1 düzenleyen), düzenleyen ödemiyor, fazla ${n.P}`,
       barCaption: 'Toplanan = gider + fazla',
       exRows: [`Gereken: ${n.E} + ${n.P} = ${n.need}`, `9 konuk × ${n.prev} = ${n.prevSum} → yetmez`, `9 konuk × ${n.g} = ${n.gSum} → yeter!`, `Düzenleyen ${n.f(0)} öder. Fazla = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Bilmekte fayda var', notes: ['Tüm hesaplar tam sayılarla yapılır, bu yüzden yuvarlama hatası olmaz.', 'Konuklar yukarı, düzenleyenler aşağı yuvarlanır; böylece toplanan tutar giderden hiçbir zaman az olmaz.', 'Fazla en az hedefiniz kadardır. Fark sonuçta gösterilir.'],
+      noteH: 'Bilmekte fayda var', notes: ['Masrafı karşılamak için para asla eksik kalmaz.', 'Tutarlar seçilen birime yuvarlandığı için fazla, girdiğinizden biraz yüksek çıkabilir.'],
     },
   },
   fig: {

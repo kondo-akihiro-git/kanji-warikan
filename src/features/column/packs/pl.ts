@@ -39,7 +39,7 @@ export const PACK: LangPack = {
       exH: 'Przykład', exIntro: `Koszty ${n.E}, 10 osób (1 organizator), organizator nie płaci, nadwyżka ${n.P}`,
       barCaption: 'Zebrane = koszty + nadwyżka',
       exRows: [`Potrzeba: ${n.E} + ${n.P} = ${n.need}`, `9 gości × ${n.prev} = ${n.prevSum} → za mało`, `9 gości × ${n.g} = ${n.gSum} → wystarczy!`, `Organizator płaci ${n.f(0)}. Nadwyżka = ${n.gSum} − ${n.E} = ${n.profit}`],
-      noteH: 'Warto wiedzieć', notes: ['Wszystkie obliczenia są na liczbach całkowitych, więc nie ma błędów zaokrągleń.', 'Goście są zaokrąglani w górę, a organizatorzy w dół, więc zebrana suma nigdy nie jest mniejsza niż koszty.', 'Nadwyżka jest co najmniej taka, jakiej oczekujesz. Różnicę widać w wyniku.'],
+      noteH: 'Warto wiedzieć', notes: ['Pieniędzy na pokrycie kosztów nigdy nie zabraknie.', 'Kwoty są zaokrąglane do wybranej jednostki, więc nadwyżka może wyjść trochę wyższa niż wpisana.'],
     },
   },
   fig: {
