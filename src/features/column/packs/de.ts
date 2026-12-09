@@ -97,6 +97,15 @@ export const PACK: LangPack = {
           'Sagen Sie allen vor dem Einsammeln, dass es einen Rabatt gibt, und nennen Sie kurz den Grund; dann wird er leichter akzeptiert.',
           'Ist der Unterschied groß, empfinden manche ihn als unfair. Prüfen Sie nach dem Rabatt, das Wievielfache des Basisbetrags die anderen zahlen. Kanji Warikan zeigt dieses Verhältnis im Ergebnis an.',
         ] },
+        { h: 'Unsere Rechnung: Wie viel mehr zahlen die anderen, wenn der Organisator die Hälfte oder nichts zahlt?', p: [
+          'Wir haben mit dem Rechner dieser Seite einen Abend mit ¥4.000 pro Person (Gesamt = ¥4.000 × Personen) und 1 Organisator durchgerechnet, aufgerundet auf ¥100.',
+          'Zahlt der Organisator die Hälfte, zahlten die anderen bei 4 Personen ¥4.600 (1,15×), bei 6 ¥4.400 (1,10×), bei 10 ¥4.300 (1,07×) und bei 20 ¥4.200 (1,05×). Ist der Organisator frei, waren es bei 4 ¥5.400 (1,35×), bei 6 ¥4.800 (1,20×), bei 10 ¥4.500 (1,13×) und bei 20 ¥4.300 (1,07×).',
+          'Richtig spürbar wird der Unterschied in kleinen Gruppen. Ab 10 Personen kommen selbst bei einem freien Organisator nur etwa ¥500 pro Kopf dazu.'
+        ] },
+        { h: 'Unsere Faustregel: Über 1,2× den Rabatt ändern', p: [
+          'In den Zahlen oben kommen die anderen bei einem freien Organisator auf das 1,2-Fache des Grundbetrags, sobald die Gruppe 6 Personen oder kleiner ist. Dann findet es auch mal jemand etwas teuer.',
+          'Statt frei lieber halber Preis, oder die Rolle des Organisators auf 2 Personen verteilen. Wer beim Entscheiden auf das „Vielfache des Grundbetrags“ im Ergebnis schaut, hat es im Gespräch deutlich leichter.'
+        ] },
       ],
       tips: [
         { h: '„Warikan“ ist die Kurzform von „warimae kanjo“', p: 'Wörterbücher sagen, „warikan“ sei eine Abkürzung von „warimae kanjo“. Die ersten im Nihon Kokugo Daijiten bestätigten Belege sollen von 1737 für „warimae“, 1867 für „warimae kanjo“ und 1925 für „warikan“ stammen. Das Wort ist also älter als die Showa-Zeit.' },
@@ -106,6 +115,7 @@ export const PACK: LangPack = {
         { q: 'Ab wie vielen Personen kann ich gestaffelt aufteilen?', a: 'Ab 2 Personen. Je mehr Personen es sind, desto kleiner ist der Anteil am Rabatt, den jede Person trägt.' },
         { q: 'Wie hoch sollte der Rabatt für den Organisator sein?', a: 'Dafür gibt es keine Regel. Die Hälfte oder gratis sind übliche Beispiele, aber entscheiden Sie gemeinsam mit den Teilnehmenden.' },
         { q: 'Was mache ich mit dem Geld, das vom Aufrunden übrig bleibt?', a: 'Legen Sie es vor dem Einsammeln fest. Sie können es auf die nächste Veranstaltung übertragen oder dem Organisator lassen.' },
+        { q: 'Kann man eine gestaffelte Aufteilung mit einer App oder einem Online-Tool rechnen?', a: 'Ja. In Kanji Warikan gibst du Kosten, Personenzahl und den Rabatt des Organisators ein und siehst, was Gäste und Organisatoren zahlen, gerundet auf ¥100 oder ähnlich. Ohne Anmeldung.' },
       ],
       sources: ['MoneyForward: Ursprung von „warikan“ (nennt die Jahre des ersten Auftretens aus dem Nihon Kokugo Daijiten; auf Japanisch)'],
     },
@@ -131,6 +141,14 @@ export const PACK: LangPack = {
         { h: '5. Rechnen und Aufzeichnen einem Werkzeug überlassen', p: [
           'Gestaffelte Aufteilungen und Rabatte sind von Hand leicht falsch. Ein Rechner liefert schnell und richtig die Antworten. Wenn Sie auf „Meine Seite“ speichern, wer wie viel gezahlt hat, können Sie beim nächsten Mal nachsehen.',
         ] },
+        { h: 'Unsere Rechnung: Wie stark wächst der Überschuss bei gröberem Runden?', p: [
+          'Für eine Gruppe von 10 haben wir alle Kosten von ¥20.000 bis ¥60.000 in Schritten von ¥10 durchgerechnet (ohne Rabatt, aufgerundet). Im Schnitt blieben ¥45 bei einer Einheit von ¥10, ¥495 bei ¥100, ¥2.494 bei ¥500 und ¥4.994 bei ¥1.000 übrig.',
+          'Bei 20 Personen waren es im Schnitt ¥995 bei ¥100 und ¥9.994 bei ¥1.000. Grob gilt: Der durchschnittliche Überschuss ist „Personen × Einheit ÷ 2“. Mit ¥1.000 ist das Wechselgeld einfach, aber es können fast ¥10.000 übrig bleiben – also vorher klären, wofür.'
+        ] },
+        { h: 'Ein kleiner Trick: Ein Betrag mit 500 am Ende braucht nur eine Münze Wechselgeld', p: [
+          'Zahlen alle mit ¥1.000-Scheinen, brauchen ¥3.300 oder ¥4.300 je ¥700 Wechselgeld: 3 Münzen (eine zu ¥500 und zwei zu ¥100). ¥3.400 braucht 2. ¥3.500 oder ¥4.500 nur eine einzige ¥500-Münze.',
+          'Für 10 Personen reichen dann 10 Münzen zu ¥500. Wenn das Budget etwas Luft hat, lohnt sich das Runden auf ¥500.'
+        ] },
       ],
       tips: [
         { h: 'Bargeldloses Einsammeln ist noch eine Minderheitsgewohnheit', p: 'In einer Umfrage von Ateam aus dem Jahr 2022 (Personen ab 15 Jahren, 645 Antworten) hatten 25,4 % beim Übergeben des Geldes an den Einsammelnden bargeldlos bezahlt — etwa 1 von 4 Personen. Am häufigsten war die Einzelüberweisung per PayPay.' },
@@ -139,6 +157,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Ist es besser, vorab oder am Tag selbst einzusammeln?', a: 'Bei einer großen Gruppe kann das Einsammeln vorab per Überweisung leichter sein. Bei einer kleinen Gruppe reicht der Tag selbst. Wählen Sie nach der Stimmung der Veranstaltung.' },
         { q: 'Was, wenn jemand nicht zahlt?', a: 'Bleiben Sie ruhig und melden Sie sich persönlich bei der Person. Es hilft, die Aufschlüsselung des Betrags zu zeigen.' },
+        { q: 'Wie sammelt man das Geld am bequemsten ein?', a: 'Den Betrag vorher ankündigen und am Eingang kassieren, oder vorab per Bezahl-App schicken lassen. In beiden Fällen spart Runden auf ¥100 oder ähnlich Wechselgeld.' },
       ],
       sources: ['Ateam: Umfrage zum bargeldlosen Teilen (Juni 2022; auf Japanisch)', 'SoftBank News (29. Januar 2024; auf Japanisch)', 'Forbes JAPAN: „Über 80 % der Rechnungsteilungen sind noch bar“ (auf Japanisch)', 'Curythm: Umgang mit Resten, Vergleich von 4 Methoden (auf Japanisch)'],
     },
@@ -162,6 +181,14 @@ export const PACK: LangPack = {
         { h: 'Vorher Bescheid sagen', p: [
           'Erklären Sie Vorgesetzten wie Juniors vorab den Grund für die Beträge. Erst bei der Rechnung davon zu erfahren, macht es schwer, gern zu zahlen.',
         ] },
+        { h: 'Unsere Rechnung: Der Chef zahlt 1,5× – die anderen sparen nur ¥200', p: [
+          'Bei einem Essen für ¥40.000 mit 10 Personen und 1 Chef liegt die Basis bei ¥4.000 pro Kopf. Bei 1,5× zahlt der Chef ¥5.800 und die anderen ¥3.800; bei 2× sind es ¥7.300 und ¥3.700; bei 3× ¥10.000 und ¥3.400.',
+          'Der Chef zahlt ¥1.800 mehr, aber jeder andere spart nur ¥200. Bei 5 Personen sind es ¥300, bei 20 nur ¥100. In großen Gruppen ist das Extra vom Chef eher eine Geste als eine Ersparnis – und so sollte man auch fragen.'
+        ] },
+        { h: 'Bedanke dich für das, was es ermöglicht hat, nicht für den Betrag', p: [
+          'Nur „danke, dass du mehr gezahlt hast“ klingt etwas förmlich. Etwas wie „dank dir haben die Neuen nur ¥3.800 gezahlt, und die aus dem zweiten Jahr konnten entspannt mitkommen“ kommt viel besser an.',
+          'Gut funktioniert es auch in 2 Schritten: ein paar Worte vom Organisator am Ende des Abends und eine Nachricht am nächsten Tag.'
+        ] },
       ],
       tips: [
         { h: 'Am häufigsten werden Firmenfeiern zu gleichen Teilen bezahlt', p: 'In einer Umfrage von Basement Ups wurden die Kosten von Firmenfeiern so bezahlt: gleichmäßig geteilt 37 %, auf Firmenkosten 27 %, die ältere Person zahlt 21 % (der Artikel, der sie vorstellt, nennt kein Datum). „Der Chef zahlt für alle“ ist nicht das Hauptmuster.' },
@@ -170,6 +197,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Wie viel mehr zahlt ein Vorgesetzter üblicherweise?', a: 'Eine Standardzahl gibt es nicht. Es gibt Beispiele wie ×1,2–1,5, aber richten Sie sich nach den Gepflogenheiten Ihrer Firma.' },
         { q: 'Unterstützt Kanji Warikan Faktoren?', a: 'Kanji Warikan lässt Sie den Rabatt des Organisators und den Überschuss festlegen. Es zeigt außerdem, das Wievielfache des Basisbetrags die anderen zahlen.' },
+        { q: 'Wie bitte ich den Chef, mehr zu zahlen?', a: 'Üblich ist, dass der Organisator vorher fragt: „Wäre es in Ordnung, wenn du diesmal etwas mehr übernimmst?“ Ein Vorschlag mit Faktor oder Betrag erleichtert die Entscheidung.' },
       ],
       sources: ['Financial Field: „Mein Untergebener wurde mein Chef …“ (Umfrage von Basement Ups; auf Japanisch)', 'Mynavi News: „Möchten Sie, dass Ihr Vorgesetzter Sie einlädt?“ (2017; auf Japanisch)'],
     },
@@ -194,6 +222,14 @@ export const PACK: LangPack = {
           'In amerikanischen Restaurants wird das Trinkgeld zum Preis des Essens addiert. Vielerorts können Sie den Trinkgeldsatz auf dem Zahlungsbildschirm wählen. „Gratuity“ oder „service charge“ können bereits in der Rechnung enthalten sein; prüfen Sie das also.',
           'Legen Sie beim Teilen vorher fest, ob das Trinkgeld gleichmäßig oder im Verhältnis zu dem verteilt wird, was jede Person gegessen hat.',
         ] },
+        { h: 'Unsere Rechnung: ein Essen für ¥48.000 für 8 Personen, bezahlt wie in 4 Ländern', p: [
+          'Gleich aufgeteilt, wie in Japan üblich, sind es ¥6.000 pro Person. Mit 18 % Trinkgeld wie in einem US-Restaurant steigt die Summe auf ¥56.640, also ¥7.080 pro Kopf; bei 20 % sind es ¥7.200 pro Kopf.',
+          'Zahlen 2 Ältere je 1,5 Anteile, wie es in Korea oft vorkommt, zahlen sie ¥8.000 und die übrigen 6 je ¥5.400. Zahlt jeder, was er bestellt hat, wie in Deutschland üblich, hängt es von der Bestellung ab. Dasselbe Essen kann je nach Zahlweise um mehr als ¥1.000 pro Person abweichen.'
+        ] },
+        { h: 'Mit Freunden aus dem Ausland: gleich im ersten Satz klären', p: [
+          'Mit Leuten aus einer anderen Bezahlkultur macht es eine Absprache beim Hinsetzen einfacher. „Shall we split it evenly?“ oder „Separate checks?“ sind einfache Fragen.',
+          'In Ländern mit Trinkgeld erspart ein frühes „wir teilen inklusive Trinkgeld“ das Nachrechnen am Ende.'
+        ] },
       ],
       tips: [
         { h: 'In China helfen Apps beim Teilen', p: 'Chinesische Zahlungs-Apps haben Teilen-Funktionen. Erklärungen zufolge hat Alipay eine „AA“-Funktion und WeChat eine Teilen-Funktion in Gruppenchats. Die Apps senken die psychologische Hürde des Teilens.' },
@@ -202,6 +238,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Ist es im Ausland unhöflich, die Rechnung zu teilen?', a: 'Das hängt von Land und Anlass ab. In China kann man das Teilen mit jemandem vermeiden, dem man nicht nahesteht. Im Zweifel fragen Sie zuerst nach dem dortigen Brauch.' },
         { q: 'Wie geht man beim Teilen mit dem Trinkgeld um?', a: 'Sie können es gleichmäßig oder nach dem Verzehr verteilen. Wenn Sie es vorher festlegen, läuft das Bezahlen glatter.' },
+        { q: 'Wie teilt man in Korea die Rechnung?', a: 'Die Sitte, dass die ältere oder einladende Person zahlt, ist noch stark; unter Jüngeren soll das Teilen aber zunehmen. Es kommt auf die Beziehung an – nachfragen ist am sichersten.' },
       ],
       sources: ['Korea JoongAng Daily: „I’ll get it. My treat!“', 'Korea Times: Gen Z teilt die genauen Kosten', 'eChineseLearning: Wann man „AA“ zahlt (die Rechnung teilt)', 'Berlin.de: Trinkgeld', 'JAL Card: Trinkgeld in den USA (auf Japanisch)'],
     },
@@ -224,6 +261,14 @@ export const PACK: LangPack = {
         { h: 'Ein Hinweis zum Gebrauch', p: [
           'Im Gespräch mit Ausländern können Sie „Let’s split the bill.“ sagen und müssen sich um den Ursprung des Ausdrucks keine Gedanken machen.',
         ] },
+        { h: 'Beispielnachrichten zum Einsammeln auf Englisch', p: [
+          '„It comes to 3,800 yen each. Please pay me by Friday. Cash or PayPay is fine.“ (Pro Person so viel; bitte bis Freitag zahlen, bar oder per PayPay.)',
+          'Haben die Organisatoren einen Rabatt, nenn den Grund, damit niemand es falsch versteht: „The organizers pay a little less, so it is 4,300 yen for everyone else.“'
+        ] },
+        { h: 'Wie sagt man gestaffelte Aufteilung auf Englisch?', p: [
+          'Für eine Aufteilung mit unterschiedlichen Beträgen gibt es kein einzelnes Wort. „Split it unevenly“ oder „split it by ratio“ bringen es rüber.',
+          'Wer sagt, wie viele Anteile jemand zahlt, etwa „The boss pays 1.5 shares.“, ist konkret und gut zu verstehen.'
+        ] },
       ],
       tips: [
         { h: 'Es gibt andere englische Wendungen dafür', p: '„Split the bill“ und „Let’s split it“ bedeuten einfach, die Rechnung zu teilen, und werden von allen verstanden. Sie enthalten kein „Dutch“, Sie müssen sich also nicht um die Etymologie sorgen.' },
@@ -232,6 +277,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Ist „Going Dutch“ eine Beleidigung?', a: 'Eine der Ursprungstheorien besagt, es habe die Niederländer verspottet; manche Menschen achten deshalb darauf. Der wahre Ursprung ist unbekannt, daher ist „split the bill“ eine sichere Alternative.' },
         { q: 'Seit wann wird es verwendet?', a: 'Der älteste Beleg für „Dutch treat“ soll aus einer amerikanischen Zeitung von 1873 stammen, „go Dutch“ ist 1914 belegt.' },
+        { q: 'Was ist der gängigste englische Ausdruck fürs Rechnungteilen?', a: '„Split the bill“ ist am verbreitetsten. „Go Dutch“ versteht man auch, manche finden es aber etwas altmodisch.' },
       ],
       sources: ['Dictionary.com: going Dutch', 'Atlas Obscura: The Warlike Origins of „Going Dutch“', 'World Wide Words: Going Dutch'],
     },
@@ -253,6 +299,14 @@ export const PACK: LangPack = {
         { h: 'Das heutige „warikan“ reicht etwa 100 Jahre zurück', p: [
           'Das Wort „warikan“ lässt sich bis zu etwa 100 Jahre alten Aufzeichnungen zurückverfolgen. Das Jahr des ersten Auftretens im Wörterbuch ist jedoch „der älteste bestätigte Beleg“, nicht unbedingt das Jahr, in dem das Wort in Gebrauch kam. Es kann früher benutzt worden sein.',
         ] },
+        { h: 'Nachgezählt: Wie lange das Wort zum Kürzerwerden brauchte', p: [
+          'Stellt man die ersten Wörterbuchbelege nebeneinander, liegen zwischen „warimae“ (1737) und „warimae kanjo“ (1867) 130 Jahre und von dort bis „warikan“ (1925) 58 Jahre. 2026 ist „warikan“ seit 101 Jahren belegt.',
+          'Man sieht, wie ein langes Wort durch den Gebrauch kürzer wird. Heute schreibt man es oft auch in Katakana.'
+        ] },
+        { h: 'Andere Wörter für warikan und wann man sie benutzt', p: [
+          'Für gleiche Teile „kinto-wari“ oder „atama-wari“; nur für das, was man hatte, „jippi seisan“ oder „kakuji barai“; für Beträge je nach Rolle „keisha warikan“. Das passende Wort verhindert Missverständnisse.',
+          'In einer Zahlungsnachricht wird ein bloßes „warikan“ meist als „gleich“ verstanden. Wenn die Beträge unterschiedlich sind, gleich zu Beginn „gestaffelte Aufteilung“ schreiben.'
+        ] },
       ],
       tips: [
         { h: 'Die Theorie, es komme von „die Rechnung teilen“, ließ sich nicht bestätigen', p: 'Man liest oft die Erklärung, „warikan komme von ‚die Rechnung teilen‘“, doch im von uns geprüften Umfang fanden wir keine Aussage, die sie direkt stützt. Wörterbücher sagen, es sei eine Abkürzung von „warimae kanjo“.' },
@@ -261,6 +315,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Ist das Teilen der Rechnung ein rein japanischer Brauch?', a: 'Nein. Das Englische hat „going Dutch“ und „split the bill“. Wer zahlt, unterscheidet sich aber von Land zu Land.' },
         { q: 'Was bedeutet das „kan“ in „warikan“?', a: 'Wörterbücher sagen, es sei die Kurzform von „warimae kanjo“, und das „kan“ gilt als das von „kanjo“ (Rechnung).' },
+        { q: 'Welche anderen Wörter bedeuten warikan?', a: '„Kinto-wari“, „atama-wari“, „kakuji barai“, „jippi seisan“ und „keisha warikan“ sind üblich. Das zur Methode passende Wort vermeidet Verwirrung beim Einsammeln.' },
       ],
       sources: ['MoneyForward: Ursprung von „warikan“ (nennt die Jahre des ersten Auftretens aus dem Nihon Kokugo Daijiten; auf Japanisch)'],
     },
@@ -283,6 +338,14 @@ export const PACK: LangPack = {
         { h: 'Niemanden zum Trinken drängen', p: [
           'Es gibt viele Gründe, nicht zu trinken: Konstitution, Autofahren, Gesundheit. Auch ohne nach dem Grund zu fragen, hilft eine „günstigere“ Option, damit Nichttrinker entspannt teilnehmen können.',
         ] },
+        { h: 'Unsere Rechnung: Wer nicht trinkt, zahlt 30 % weniger oder die Hälfte', p: [
+          'Für ein Essen für ¥50.000 mit 10 Personen, gerundet auf ¥100: Mit 1 Nichttrinker bei 30 % Rabatt zahlen die Trinkenden ¥5.200 und er ¥3.600. Bei 2 sind es ¥5.400 und ¥3.700, bei 3 ¥5.600 und ¥3.900.',
+          'Zum halben Preis ergeben 2 Nichttrinker ¥5.600 für die Trinkenden und ¥2.800 für sie, 3 ergeben ¥5.900 und ¥2.900. Ab 3 Nichttrinkern hält ein Rabatt von 30 % statt der Hälfte den Aufschlag der Trinkenden bei rund ¥600 pro Kopf.'
+        ] },
+        { h: 'Eine Zeile für die Nachricht', p: [
+          '„Wer nicht trinkt, zahlt ¥3.600 (der Getränke-Flatrate-Anteil ist abgezogen).“ Betrag und Grund zusammen zu nennen erspart es jedem, das Thema selbst anzusprechen.',
+          'Jeder hat eigene Gründe, nicht zu trinken. Einfach „wer nicht trinkt“ zu schreiben lässt die Wahl ohne Erklärung.'
+        ] },
       ],
       tips: [
         { h: 'Über 30 % waren mit der Bezahlung bei Trinkrunden unzufrieden', p: 'In einer Umfrage von pring aus dem Jahr 2018 waren über 30 % der Menschen mit der Bezahlung bei Firmenfeiern unzufrieden, und es wurden Probleme wie Leute gemeldet, die ohne zu zahlen gingen.' },
@@ -291,6 +354,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Wie behandle ich Personen, die nur alkoholfreie Getränke trinken?', a: 'Bei einem Trinkpauschal-Menü gibt es Beispiele, wo Personen, die nur alkoholfrei trinken, etwas weniger zahlen. Der Organisator legt die Differenz fest und schreibt sie in die Einladung.' },
         { q: 'Was, wenn der Organisator am meisten trinkt?', a: 'Betrachten Sie den Rabatt des Organisators getrennt von den Unterschieden im Trinkverhalten. Beides in die Einladung zu schreiben, erleichtert die Akzeptanz.' },
+        { q: 'Zahlen Nichttrinker bei einer Getränke-Flatrate gleich viel?', a: 'Viele Lokale berechnen die Flatrate für alle, deshalb ist es oft gleich. Wenn dich das stört, können die anderen je ein wenig vom Anteil der Nichttrinker übernehmen.' },
       ],
       sources: ['Mynavi News (7. November 2026; auf Japanisch)', 'pring: Umfrage zur Bezahlung bei Firmenfeiern (2018; auf Japanisch)', 'eChineseLearning: Wann man „AA“ zahlt (die Rechnung teilt)'],
     },
@@ -316,6 +380,14 @@ export const PACK: LangPack = {
           'Der japanische nationale Grundplan verlangt, Menschen, die sonst nicht trinken, nicht zum Trinken zu drängen.',
           'Alkohol-Belästigung kann auch ohne Absicht entstehen, und erzwungenes Trinken hat zu akuten Alkoholvergiftungen und sogar zu Todesfällen geführt. Zuerst nach alkoholfreien Getränken zu fragen, beruhigt Nichttrinker, und das gehört zur Aufgabe eines Organisators.',
         ] },
+        { h: 'Schnelltabelle: Wie viel Gramm hat ein Glas?', p: [
+          'Mit angenommenen Mengen und Stärken und der Formel „ml × Alkoholgehalt × 0,8“: ein mittleres Bier vom Fass (350 ml, 5 %) hat 14,0 g, ein Highball oder Zitronen-Sour (350 ml, 7 %) 19,6 g, ein Go Sake (180 ml, 15 %) 21,6 g und ein Glas Wein (120 ml, 12 %) 11,5 g.',
+          'Mengen und Stärken sind je nach Lokal verschieden, also nur Richtwerte. Trotzdem liegen Bier und Sour schon um das 1,4-Fache auseinander.'
+        ] },
+        { h: 'Mit welchem Glas erreicht man 20 g?', p: [
+          'Mit 20 g als Linie sind es etwa 1,4 mittlere Biere, ungefähr 1 Highball oder Sour, und beim Sake ist sie mit einem einzigen Go überschritten.',
+          'Drei oder vier Getränke bei einer 2-Stunden-Flatrate ergeben rund 40 g, egal was man trinkt. Es hilft, wenn der Organisator alkoholfreie Getränke leicht bestellbar macht.'
+        ] },
       ],
       tips: [
         { h: '„Ein Getränk“ kann das 1,4-Fache enthalten', p: 'Bei gleichen 500 ml sind Bier mit 5 % 20 g und Chuhai mit 7 % 28 g. Da 28 ÷ 20 = 1,4, ist es das 1,4-Fache an Alkohol. Bei einer Feier mit Trinkpauschale hilft es, auf den Gehalt statt auf die Zahl der Gläser zu achten, um nicht zu übertreiben.' },
@@ -325,6 +397,7 @@ export const PACK: LangPack = {
         { q: 'Wie berechnet man reinen Alkohol?', a: 'Volumen (ml) × Gehalt (%) ÷ 100 × 0,8. Zum Beispiel sind 500 ml Bier mit 5 % 20 g.' },
         { q: 'Sind 40 g für Männer und 20 g für Frauen unbedenkliche Mengen?', a: 'Nein. Es sind die durchschnittlichen Tagesmengen, ab denen das Risiko lebensstilbedingter Erkrankungen steigen soll. Sie sind weder eine unbedenkliche Menge noch eine persönliche Verträglichkeit.' },
         { q: 'Was tun, wenn jemand auf der Feier nicht trinkt?', a: 'Drängen Sie nicht zum Trinken und sorgen Sie für alkoholfreie Getränke. Die Wirkung hängt von der Konstitution ab, zwingen Sie also niemanden.' },
+        { q: 'Wie viel reinen Alkohol hat ein Highball?', a: 'Bei 350 ml und 7 % etwa 19,6 g. Es hängt von Glasgröße und Stärke ab, also als Richtwert verstehen.' },
       ],
       sources: ['Ministerium für Gesundheit, Arbeit und Soziales: Leitfaden zum gesundheitsbewussten Trinken (auf Japanisch)'],
     },
@@ -350,6 +423,14 @@ export const PACK: LangPack = {
           'Das Verfahren des größten Rests ist für einen seltsamen Effekt bekannt: Eine Erhöhung der Gesamtzahl kann den Anteil einer Gruppe verringern (das „Alabama-Paradoxon“).',
           'Legen Sie das Verfahren vor der Verteilung fest und geben Sie es bekannt, dann gibt es hinterher keinen Streit.',
         ] },
+        { h: 'Unsere Rechnung: 5 Preise für Teams aus 6, 3 und 1', p: [
+          'Nach dem D’Hondt-Verfahren bekommt das 6er-Team 4, das 3er-Team 1 und das 1er-Team 0. Nach dem Verfahren der größten Reste sind es 3, 2 und 0. Bei gleicher Teamgröße ändert sich der Anteil des mittleren Teams je nach Verfahren.',
+          'D’Hondt bevorzugt große Teams leicht. Wer das Verfahren vorher festlegt, hat danach weniger Beschwerden.'
+        ] },
+        { h: 'Unsere Rechnung: ¥900 Überschuss auf 3 Abteilungen verteilen', p: [
+          'Für Abteilungen mit 12, 7 und 3 Personen haben wir neun ¥100-Münzen nach Kopfzahl verteilt. Sowohl D’Hondt als auch größte Reste ergeben ¥500, ¥300 und ¥100.',
+          'So nach Anteil zu verteilen überzeugt kleine Abteilungen mehr als ein vages „der Rest geht an die zweite Runde des großen Teams“.'
+        ] },
       ],
       tips: [
         { h: 'D’Hondt ist nach einem belgischen Gelehrten benannt', p: 'Das Verfahren ist nach dem belgischen Juristen Victor D’Hondt benannt. Er soll es 1899 vorgeschlagen haben, und im Jahr darauf wurde es bei der Wahl zur belgischen Abgeordnetenkammer verwendet.' },
@@ -358,6 +439,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Was ist das D’Hondt-Verfahren?', a: 'Die Zahl jeder Gruppe wird durch 1, 2, 3 … geteilt, und es wird an die größten Ergebnisse vergeben. Es wird bei Verhältniswahlen in Japan verwendet.' },
         { q: 'Wie unterscheidet es sich vom Verfahren des größten Rests?', a: 'Das Verfahren des größten Rests teilt durch eine Standardquote, vergibt die ganzen Zahlen und gibt den Rest an die größten Reste. Die Ergebnisse können übereinstimmen oder nicht.' },
+        { q: 'Was tun, wenn die Rechnung nicht glatt aufgeht?', a: 'Meist rundet man auf ¥100 oder ähnlich und legt fest, wofür der Rest ist. Soll er auf mehrere Gruppen verteilt werden, eignen sich D’Hondt und ähnliche Verfahren.' },
       ],
       sources: ['Wahlkommission der Präfektur Shimane: Sitzverteilung nach dem D’Hondt-Verfahren (auf Japanisch)', 'Seijiyama: Das D’Hondt-Verfahren für Verhältnissitze (auf Japanisch)', 'All About: Wie Verhältnissitze verteilt werden (auf Japanisch)'],
     },
@@ -383,6 +465,14 @@ export const PACK: LangPack = {
           'Hört man nur den Betrag, wirkt er teuer. Ein Satz zum Rabatt des Organisators oder dazu, wofür ein Überschuss verwendet wird, macht es wahrscheinlicher, dass er akzeptiert wird.',
           'Die „Mitteilung an die Teilnehmenden“ in Kanji Warikan (japanische Version) schreibt den Rabatt des Organisators, die Rundungseinheit und den Mehrbetrag gegenüber den Kosten automatisch hinein.',
         ] },
+        { h: 'Unsere Rechnung: der höchste Gewinn, der unter 1,2× bleibt', p: [
+          'Mit 1 Organisator und ohne Rabatt haben wir den größten Gewinn gesucht, bei dem die anderen höchstens das 1,2-Fache des Grundbetrags zahlen: ¥6.000 bei ¥30.000 und 10 Personen, ¥4.000 bei ¥20.000 und 5, ¥10.000 bei ¥50.000 und 10 sowie ¥20.000 bei ¥100.000 und 20.',
+          'Jedes Mal waren es genau 20 % der Kosten. „Gewinn des Organisators bis 20 % der Kosten“ ist eine praktische Faustregel für den Beitrag.'
+        ] },
+        { h: 'So formuliert, dass keiner sagt „du hast zu viel genommen“', p: [
+          'Die Aufschlüsselung in Klammern dazuschreiben: „Beitrag ¥3.300 (Lokal ¥30.000 + ¥3.000 für die Mühe des Organisators, geteilt durch 10)“.',
+          'Das gleich zu sagen ist für alle viel angenehmer als ein später entdeckter Überschuss.'
+        ] },
       ],
       tips: [
         { h: 'Derselbe Überschuss wiegt bei weniger Personen schwerer', p: 'Ein Überschuss von ¥3.000 auf 9 Gäste verteilt sind etwa ¥333 pro Person, auf 4 sind es ¥750. Bei kleinen Feiern ergibt derselbe Überschuss ein größeres Vielfaches; schauen Sie also zuerst auf das Vielfache.' },
@@ -392,6 +482,7 @@ export const PACK: LangPack = {
         { q: 'Bis zu welchem Vielfachen ist es vertretbar?', a: 'Einen festen Standard gibt es nicht. Kanji Warikan zeigt ab 1,2 einen Hinweis, aber das ist nur ein Richtwert. Wichtig ist, den Grund vorher zu erklären.' },
         { q: 'Was ist der Basispreis?', a: 'Die Gesamtkosten geteilt durch die Gesamtzahl der Personen. Kanji Warikan rundet ihn auf eine Einheit wie ¥100 auf und berechnet damit das Vielfache.' },
         { q: 'Wie viel Überschuss ist normal?', a: 'Es gibt keinen festen Wert. Rechnen Sie zuerst mit ¥0 Überschuss und prüfen Sie dann, das Wievielfache des Basispreises der Aufschlag ergibt.' },
+        { q: 'Wie viel darf der Organisator für seine Mühe nehmen?', a: 'Es gibt keine Regel. Nach den Berechnungen dieser Seite liegt die Obergrenze bei 20 % der Kosten, wenn die anderen höchstens das 1,2-Fache des Grundbetrags zahlen sollen.' },
       ],
       sources: ['Umfragebericht zu Firmenfeiern (pring, 2018, über @Press; auf Japanisch)'],
     },

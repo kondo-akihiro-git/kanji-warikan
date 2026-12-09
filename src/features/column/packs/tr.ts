@@ -97,6 +97,15 @@ export const PACK: LangPack = {
           'Para toplamadan önce herkese indirimi, kısa bir gerekçeyle söyleyin; böylece kabul etmesi kolaylaşır.',
           'Fark büyükse bazıları bunu haksız bulur. İndirimden sonra diğerlerinin temel tutarın kaç katını ödediğine bakın. Kanji Warikan bu oranı sonuçta gösterir.',
         ] },
+        { h: 'Hesabımız: Organizatör yarım ödeyince ya da hiç ödemeyince diğerleri ne kadar fazla öder?', p: [
+          'Bu sitenin hesaplayıcısıyla kişi başı ¥4.000 olan bir buluşmayı (toplam = ¥4.000 × kişi sayısı) 1 organizatörle hesapladık; ¥100’e yukarı yuvarladık.',
+          'Organizatör yarı fiyata ödediğinde diğerleri 4 kişide ¥4.600 (1,15×), 6 kişide ¥4.400 (1,10×), 10 kişide ¥4.300 (1,07×), 20 kişide ¥4.200 (1,05×) ödedi. Organizatör ücretsiz olduğunda 4 kişide ¥5.400 (1,35×), 6 kişide ¥4.800 (1,20×), 10 kişide ¥4.500 (1,13×), 20 kişide ¥4.300 (1,07×).',
+          'Fark asıl küçük gruplarda hissediliyor. 10 kişiyi geçince organizatör ücretsiz olsa bile kişi başına yalnızca ¥500 kadar ekleniyor.'
+        ] },
+        { h: 'Pratik kuralımız: 1,2× geçilirse indirimi değiştirin', p: [
+          'Yukarıdaki rakamlarda organizatör ücretsiz olunca, grup 6 kişi veya daha azsa diğerleri temel tutarın 1,2 katına ulaşıyor. Bu noktada birinin biraz pahalı bulması gayet doğal.',
+          'Ücretsiz yerine yarı fiyat yapın ya da organizatörlüğü 2 kişiye bölün. Sonuçta görünen “temel tutarın kaç katı” değerine bakarak karar vermek konuşmayı çok kolaylaştırır.'
+        ] },
       ],
       tips: [
         { h: '«Warikan», «warimae kanjo»nun kısaltmasıdır', p: 'Sözlükler «warikan»ın «warimae kanjo»nun kısaltması olduğunu söyler. Nihon Kokugo Daijiten’de doğrulanan ilk örneklerin «warimae» için 1737, «warimae kanjo» için 1867 ve «warikan» için 1925 olduğu söylenir. Yani kelime Showa döneminden daha eskidir.' },
@@ -106,6 +115,7 @@ export const PACK: LangPack = {
         { q: 'Kaç kişiden itibaren kademeli bölüşüm yapılabilir?', a: '2 kişiden itibaren. Kişi sayısı arttıkça, her kişinin üstlendiği indirim payı küçülür.' },
         { q: 'Düzenleyen indirimi ne kadar olmalı?', a: 'Kural yoktur. Yarısı ya da ücretsiz yaygın örneklerdir, ama katılımcılarla birlikte karar verin.' },
         { q: 'Yukarı yuvarlamadan artan parayla ne yapılır?', a: 'Para toplamadan önce karar verin. Bir sonraki etkinliğe aktarabilir ya da düzenleyende bırakabilirsiniz.' },
+        { q: 'Kademeli hesap bölüşümü bir uygulama ya da çevrim içi araçla hesaplanabilir mi?', a: 'Evet. Kanji Warikan’da masrafı, kişi sayısını ve organizatör indirimini girersiniz; konukların ve organizatörlerin ne ödeyeceğini ¥100 gibi birimlere yuvarlayarak gösterir. Kayıt gerekmez.' },
       ],
       sources: ['MoneyForward: «warikan» kelimesinin kökeni (Nihon Kokugo Daijiten’den ilk görülme yıllarını verir; Japonca)'],
     },
@@ -131,6 +141,14 @@ export const PACK: LangPack = {
         { h: '5. Hesabı ve kaydı bir araca bırakın', p: [
           'Kademeli bölüşüm ve indirimler elle hesaplanınca kolayca yanlış çıkar. Hesap makinesi hızlı ve doğru yanıt verir. «Sayfam»a kimin ne kadar ödediğini kaydederseniz, bir dahaki sefere bakabilirsiniz.',
         ] },
+        { h: 'Hesabımız: Yuvarlama birimi büyüdükçe artan para ne kadar çoğalır?', p: [
+          '10 kişilik bir grup için ¥20.000 ile ¥60.000 arasındaki tüm tutarları ¥10 adımlarla hesapladık (indirimsiz, yukarı yuvarlama). Ortalama artan para ¥10 birimde ¥45, ¥100’de ¥495, ¥500’de ¥2.494, ¥1.000’de ¥4.994 oldu.',
+          '20 kişide ortalama ¥100 ile ¥995, ¥1.000 ile ¥9.994. Kabaca ortalama artan para “kişi sayısı × birim ÷ 2” kadar. ¥1.000 birimi para üstünü kolaylaştırır ama artan para ¥10.000’e yaklaşabilir; ne için kullanılacağını önceden belirleyin.'
+        ] },
+        { h: 'Küçük bir püf noktası: 500 ile biten tutarda para üstü tek bozuk para', p: [
+          'Herkes ¥1.000’lik banknotla öderse ¥3.300 ya da ¥4.300 için ¥700 para üstü gerekir: 3 bozuk para (bir tane ¥500 ve iki tane ¥100). ¥3.400 için 2. ¥3.500 ya da ¥4.500 için tek bir ¥500 yeter.',
+          '10 kişi için yalnızca 10 adet ¥500 hazırlamak yeterli. Bütçede biraz pay varsa ¥500’e yuvarlamak düşünülmeye değer.'
+        ] },
       ],
       tips: [
         { h: 'Nakitsiz para toplama hâlâ azınlığın alışkanlığıdır', p: 'Ateam’in 2022 anketinde (15 yaş ve üstü, 645 yanıt), %25,4 parayı toplayana verirken nakitsiz ödemişti — yaklaşık 4 kişiden 1’i. En yaygın yöntem PayPay ile bireysel havaleydi.' },
@@ -139,6 +157,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Önceden toplamak mı, etkinlik günü mü daha iyi?', a: 'Büyük bir grupta havaleyle önceden toplamak daha kolay olabilir. Küçük bir grupta etkinlik günü de olur. Etkinliğin havasına göre seçin.' },
         { q: 'Biri ödemezse ne yapılır?', a: 'Sakin kalın ve kişiyle özel olarak iletişime geçin. Tutarın dökümünü göstermek yardımcı olur.' },
+        { q: 'Parayı toplamanın en kolay yolu nedir?', a: 'Tutarı önceden duyurup girişte toplamak ya da önceden bir ödeme uygulamasıyla göndermelerini istemek kolaydır. Her iki durumda da ¥100 gibi yuvarlamak para üstünü azaltır.' },
       ],
       sources: ['Ateam: nakitsiz bölüşüm anketi (Haziran 2022; Japonca)', 'SoftBank News (29 Ocak 2024; Japonca)', 'Forbes JAPAN: «Hesap bölüşümlerinin %80’den fazlası hâlâ nakit» (Japonca)', 'Curythm: artanı ele alma, 4 yöntemin karşılaştırması (Japonca)'],
     },
@@ -162,6 +181,14 @@ export const PACK: LangPack = {
         { h: 'Önceden haber verin', p: [
           'Tutarların gerekçesini yöneticilere de gençlere de önceden açıklayın. Hesap geldiğinde öğrenmek, isteyerek ödemeyi zorlaştırır.',
         ] },
+        { h: 'Hesabımız: Patron 1,5× öderse diğerleri yalnızca ¥200 kazanır', p: [
+          '10 kişilik, 1 patronlu ¥40.000’lik bir yemekte kişi başı temel tutar ¥4.000. 1,5× olunca patron ¥5.800, diğerleri ¥3.800; 2× olunca ¥7.300 ve ¥3.700; 3× olunca ¥10.000 ve ¥3.400 öder.',
+          'Patron ¥1.800 fazla öder ama diğerlerinin her biri yalnızca ¥200 tasarruf eder. 5 kişide tasarruf ¥300, 20 kişide ¥100. Kalabalık grupta patronun fazlası bir indirimden çok bir jest; istemenin biçimi de buna göre değişir.'
+        ] },
+        { h: 'Teşekkürü tutara değil, sağladığı şeye göre edin', p: [
+          'Sadece “fazla ödediğiniz için teşekkürler” biraz resmî durur. “Sizin sayenizde yeni gelenler yalnızca ¥3.800 ödedi, ikinci yıldakiler de rahatça katılabildi” gibi bir cümle çok daha iyi karşılanır.',
+          '2 aşamada yapmak da işe yarar: yemeğin sonunda organizatörden birkaç söz, ertesi gün de bir mesaj.'
+        ] },
       ],
       tips: [
         { h: 'Şirket yemekleri en çok eşit bölüşülerek ödenir', p: 'Basement Ups anketinde şirket yemekleri şöyle ödeniyordu: eşit bölüşüm %37, şirket gideri %27, büyük olan öder %21 (anketi tanıtan yazıda tarih yok). «Patron herkesin hesabını öder» ana örüntü değildir.' },
@@ -170,6 +197,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Yönetici genellikle kaç kat fazla öder?', a: 'Standart bir sayı yoktur. ×1,2–1,5 gibi örnekler var, ama şirketinizin geleneğine uyun.' },
         { q: 'Kanji Warikan çarpanları destekliyor mu?', a: 'Kanji Warikan, düzenleyen indirimini ve fazlayı ayarlamanıza izin verir. Ayrıca diğerlerinin temel tutarın kaç katını ödediğini gösterir.' },
+        { q: 'Patrondan daha fazla ödemesini nasıl isterim?', a: 'Genelde organizatör önceden sorar: “Bu sefer biraz daha fazla katkıda bulunabilir misiniz?” Bir oran ya da tutar önermek karar vermeyi kolaylaştırır.' },
       ],
       sources: ['Financial Field: «Astım patronum oldu…» (Basement Ups anketi; Japonca)', 'Mynavi News: «Yöneticinizin size ikram etmesini ister misiniz?» (2017; Japonca)'],
     },
@@ -194,6 +222,14 @@ export const PACK: LangPack = {
           'Amerikan restoranlarında bahşiş yemeğin fiyatına eklenir. Birçok yerde ödeme ekranında bahşiş yüzdesini seçebilirsiniz. «Gratuity» ya da «service charge» hesaba zaten dahil olabilir; bu yüzden kontrol edin.',
           'Bölüşürken bahşişin eşit mi yoksa herkesin yediğiyle orantılı mı dağıtılacağına önceden karar verin.',
         ] },
+        { h: 'Hesabımız: 8 kişilik ¥48.000’lik bir yemeği 4 ülkenin usulüyle ödemek', p: [
+          'Japon usulü eşit bölünce kişi başı ¥6.000. Amerikan restoranındaki gibi %18 bahşiş eklenince toplam ¥56.640, kişi başı ¥7.080; %20 ile kişi başı ¥7.200.',
+          'Kore’de sık görüldüğü gibi 2 büyük kişi 1,5 pay öderse onlar ¥8.000, kalan 6 kişi ¥5.400 öder. Almanya’daki gibi herkes kendi siparişini öderse tutar siparişe göre değişir. Aynı yemek, ödeme şekline göre kişi başı ¥1.000’den fazla farklı olabilir.'
+        ] },
+        { h: 'Yabancı arkadaşlarla ilk cümlede anlaşın', p: [
+          'Farklı ödeme kültüründen insanlarla oturur oturmaz karar vermek işi kolaylaştırır. “Shall we split it evenly?” ya da “Separate checks?” sormanın kolay yollarıdır.',
+          'Bahşiş kültürü olan ülkelerde baştan “bahşiş dahil bölelim” demek, sonunda yeniden hesap yapmaktan kurtarır.'
+        ] },
       ],
       tips: [
         { h: 'Çin’de uygulamalar bölüşmeye yardımcı olur', p: 'Çin’in ödeme uygulamalarında hesap bölme özellikleri vardır. Açıklamalara göre Alipay’de «AA» işlevi, WeChat’te grup sohbetlerinde hesap bölme işlevi bulunur. Uygulamalar bölüşmenin psikolojik engelini azaltır.' },
@@ -202,6 +238,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Yurt dışında hesabı bölmek kabalık mıdır?', a: 'Ülkeye ve duruma bağlıdır. Çin’de yakın olmadığınız biriyle bölüşmekten kaçınılabilir. Emin değilseniz önce oranın geleneğini sorun.' },
         { q: 'Bölüşürken bahşiş nasıl ele alınır?', a: 'Eşit ya da yenene göre dağıtabilirsiniz. Önceden karar vermek ödemeyi rahatlatır.' },
+        { q: 'Kore’de hesap nasıl bölünür?', a: 'Büyüğün ya da davet edenin ödemesi geleneği hâlâ güçlü; ancak gençler arasında bölüşmenin yaygınlaştığı söyleniyor. İlişkiye göre değişir, en güvenlisi sormaktır.' },
       ],
       sources: ['Korea JoongAng Daily: «I’ll get it. My treat!»', 'Korea Times: Z kuşağı tam masrafı bölüşüyor', 'eChineseLearning: «AA» (hesabı bölmek) ne zaman ödenir', 'Berlin.de: bahşiş', 'JAL Card: ABD’de bahşiş (Japonca)'],
     },
@@ -224,6 +261,14 @@ export const PACK: LangPack = {
         { h: 'Kullanım üzerine bir not', p: [
           'Yabancılarla konuşurken «Let’s split the bill.» diyebilir ve deyimin kökenini düşünmenize gerek kalmaz.',
         ] },
+        { h: 'İngilizce para toplama mesajı örnekleri', p: [
+          '“It comes to 3,800 yen each. Please pay me by Friday. Cash or PayPay is fine.” (Kişi başı bu tutar; cumaya kadar nakit ya da PayPay ile ödeyin.)',
+          'Organizatörlerin indirimi varsa yanlış anlaşılmasın diye nedenini ekleyin: “The organizers pay a little less, so it is 4,300 yen for everyone else.”'
+        ] },
+        { h: 'Kademeli bölüşüm İngilizcede nasıl söylenir?', p: [
+          'Herkesin farklı ödediği bir bölüşüm için tek bir kelime yok. “Split it unevenly” ya da “split it by ratio” anlamı verir.',
+          'Birinin kaç pay ödediğini söylemek, örneğin “The boss pays 1.5 shares.”, somut ve anlaşılırdır.'
+        ] },
       ],
       tips: [
         { h: 'Bunun için başka İngilizce deyimler de var', p: '«Split the bill» ve «Let’s split it» basitçe hesabı bölmek demektir ve herkes anlar. İçlerinde «Dutch» yoktur, bu yüzden köken bilimi için endişelenmenize gerek yok.' },
@@ -232,6 +277,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '«Going Dutch» bir hakaret midir?', a: 'Köken kuramlarından biri, deyimin Hollandalılarla alay ettiğini söyler; bu yüzden bazı insanlar buna dikkat eder. Gerçek köken bilinmiyor, bu yüzden «split the bill» güvenli bir alternatiftir.' },
         { q: 'Ne zamandan beri kullanılıyor?', a: '«Dutch treat»ın en eski örneğinin 1873 tarihli bir Amerikan gazetesinden olduğu söylenir, «go Dutch» ise 1914’te kayıtlıdır.' },
+        { q: 'Hesabı bölmek için en yaygın İngilizce ifade hangisi?', a: '“Split the bill” en yaygın olanıdır. “Go Dutch” da anlaşılır ama bazıları biraz eski moda bulur.' },
       ],
       sources: ['Dictionary.com: going Dutch', 'Atlas Obscura: The Warlike Origins of «Going Dutch»', 'World Wide Words: Going Dutch'],
     },
@@ -253,6 +299,14 @@ export const PACK: LangPack = {
         { h: 'Bugünkü «warikan» yaklaşık 100 yıl öncesine uzanır', p: [
           '«Warikan» kelimesi yaklaşık 100 yıllık kayıtlara kadar izlenebilir. Ancak sözlükteki ilk görülme yılı «doğrulanan en eski örnektir»; kelimenin kullanılmaya başladığı yıl olması şart değildir. Daha önce kullanılmış olabilir.',
         ] },
+        { h: 'Yılları saydık: Kelimenin kısalması ne kadar sürdü?', p: [
+          'Sözlüklerdeki en eski örnekleri yan yana koyunca “warimae”den (1737) “warimae kanjo”ya (1867) 130 yıl, oradan “warikan”a (1925) 58 yıl geçmiş. 2026’da “warikan” kayıtlarda 101 yaşında.',
+          'Uzun bir kelimenin kullanıldıkça kısaldığı görülüyor. Bugün katakana ile de sık yazılıyor.'
+        ] },
+        { h: 'Warikan için başka kelimeler ve ne zaman kullanılacakları', p: [
+          'Eşit bölüşüm için “kinto-wari” ya da “atama-wari”; yalnızca yediğini ödemek için “jippi seisan” ya da “kakuji barai”; role göre farklı tutarlar için “keisha warikan”. Doğru kelime yanlış anlamaları önler.',
+          'Para toplama mesajında yalnızca “warikan” genelde “eşit” diye anlaşılır. Tutarlar farklıysa en başta “kademeli bölüşüm” yazın.'
+        ] },
       ],
       tips: [
         { h: '«Hesabı bölmek»ten geldiği kuramı doğrulanamadı', p: 'Sıkça «warikan, “hesabı bölmek”ten gelir» açıklamasına rastlanır, ama incelediğimiz kapsamda bunu doğrudan destekleyen bir ifade bulamadık. Sözlükler bunun «warimae kanjo»nun kısaltması olduğunu söyler.' },
@@ -261,6 +315,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Hesabı bölmek yalnızca Japonya’ya özgü bir gelenek mi?', a: 'Hayır. İngilizcede «going Dutch» ve «split the bill» vardır. Ancak kimin ödediği ülkeye göre değişir.' },
         { q: '«Warikan»daki «kan» ne anlama gelir?', a: 'Sözlükler bunun «warimae kanjo»nun kısa biçimi olduğunu söyler ve «kan»ın «kanjo»dan (hesap) geldiği kabul edilir.' },
+        { q: 'Warikan anlamına gelen başka kelimeler neler?', a: '“Kinto-wari”, “atama-wari”, “kakuji barai”, “jippi seisan” ve “keisha warikan” yaygındır. Yönteme uygun kelimeyi seçmek para toplarken karışıklığı önler.' },
       ],
       sources: ['MoneyForward: «warikan» kelimesinin kökeni (Nihon Kokugo Daijiten’den ilk görülme yıllarını verir; Japonca)'],
     },
@@ -283,6 +338,14 @@ export const PACK: LangPack = {
         { h: 'Kimseyi içmeye zorlamayın', p: [
           'İçmemenin birçok nedeni vardır: vücut yapısı, araç kullanmak, sağlık. Nedenini sormasanız bile «daha ucuz» bir seçenek sunmak, içmeyenlerin rahatça katılmasına yardımcı olur.',
         ] },
+        { h: 'Hesabımız: İçmeyenlere %30 indirim ya da yarı fiyat', p: [
+          '10 kişilik ¥50.000’lik bir yemekte, ¥100’e yuvarlayarak: 1 içmeyen kişiye %30 indirimle içenler ¥5.200, o ¥3.600 öder. 2 kişide ¥5.400 ve ¥3.700; 3 kişide ¥5.600 ve ¥3.900.',
+          'Yarı fiyatla 2 içmeyende içenler ¥5.600, onlar ¥2.800; 3 içmeyende ¥5.900 ve ¥2.900 öder. İçmeyen 3 veya daha fazlaysa yarı fiyat yerine %30 indirim, içenlerin ek ödemesini kişi başı yaklaşık ¥600’de tutar.'
+        ] },
+        { h: 'Mesaja eklenecek bir satır', p: [
+          '“İçmeyenler ¥3.600 öder (sınırsız içecek payı düşüldü).” Tutarı ve nedeni birlikte yazmak, kimsenin konuyu kendisinin açmasına gerek bırakmaz.',
+          'Herkesin içmemek için kendi nedenleri var. Sadece “içmeyenler” yazmak açıklama yapmadan seçmeyi sağlar.'
+        ] },
       ],
       tips: [
         { h: '%30’dan fazlası içkili buluşmalardaki ödemeden memnun değildi', p: 'pring’in 2018 anketinde insanların %30’dan fazlası şirket yemeklerindeki ödeme biçiminden memnun değildi ve ödemeden gidenler gibi sorunlar bildirildi.' },
@@ -291,6 +354,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Yalnızca alkolsüz içecek içenlere nasıl davranılır?', a: 'Sınırsız içecekli menülerde yalnızca alkolsüz içenlerin biraz daha az ödediği örnekler var. Farkı düzenleyen belirler ve davete yazar.' },
         { q: 'En çok düzenleyen içiyorsa?', a: 'Düzenleyen indirimini içme miktarındaki farklardan ayrı düşünün. İkisini de davete yazmak kabul edilmesini kolaylaştırır.' },
+        { q: 'Sınırsız içecek paketinde içmeyenler de aynı mı öder?', a: 'Birçok mekân paketi herkese uygular, bu yüzden çoğu zaman aynı olur. Rahatsız ediyorsa diğerleri içmeyenlerin payından biraz üstlenebilir.' },
       ],
       sources: ['Mynavi News (7 Kasım 2026; Japonca)', 'pring: şirket içki buluşmalarında ödeme anketi (2018; Japonca)', 'eChineseLearning: «AA» (hesabı bölmek) ne zaman ödenir'],
     },
@@ -316,6 +380,14 @@ export const PACK: LangPack = {
           'Japonya’nın ulusal temel planı, normalde içmeyen insanlara içmeleri için baskı yapılmamasını ister.',
           'Alkolle ilgili taciz kasıt olmadan da ortaya çıkabilir ve zorla içirmek akut alkol zehirlenmesine, hatta ölüme yol açmıştır. Önce alkolsüz içecekleri sormak içmeyenleri rahatlatır ve bu, düzenleyenin işinin bir parçasıdır.',
         ] },
+        { h: 'Hızlı tablo: Bir içki kaç gram?', p: [
+          'Varsayılan hacim ve derecelerle, “ml × derece × 0,8” formülüyle: orta boy fıçı bira (350 ml, %5) 14,0 g, highball ya da limonlu sour (350 ml, %7) 19,6 g, bir go sake (180 ml, %15) 21,6 g, bir kadeh şarap (120 ml, %12) 11,5 g.',
+          'Hacim ve derece mekâna göre değişir, bu yüzden bunlar yaklaşık değerlerdir. Yine de bira ile sour arasında 1,4 kat fark olduğu görülüyor.'
+        ] },
+        { h: 'Kaçıncı bardakta 20 g’a ulaşılır?', p: [
+          '20 g’ı sınır alırsak bu yaklaşık 1,4 orta bira, aşağı yukarı 1 highball ya da sour eder; sake ise tek bir go ile sınırı aşar.',
+          '2 saatlik sınırsız pakette üç ya da dört içki, ne içilirse içilsin 40 g civarına çıkar. Organizatörün alkolsüz içecek sipariş etmeyi kolaylaştırması iyi olur.'
+        ] },
       ],
       tips: [
         { h: '«Bir içki» 1,4 kat fazla içerebilir', p: 'Aynı 500 ml’de %5’lik bira 20 g, %7’lik chuhai 28 g’dır. 28 ÷ 20 = 1,4 olduğundan alkol 1,4 kat fazladır. Sınırsız içecekli bir buluşmada bardak sayısı yerine orana bakmak, aşırıya kaçmamaya yardımcı olur.' },
@@ -325,6 +397,7 @@ export const PACK: LangPack = {
         { q: 'Saf alkol nasıl hesaplanır?', a: 'Hacim (ml) × oran (%) ÷ 100 × 0,8. Örneğin %5’lik 500 ml bira 20 g’dır.' },
         { q: 'Erkekler için 40 g ve kadınlar için 20 g güvenli miktar mıdır?', a: 'Hayır. Bunlar, ulaşıldığında ya da aşıldığında yaşam tarzı hastalıkları riskinin arttığı söylenen günlük ortalamalardır. Güvenli bir miktar değildir ve kişisel dayanıklılık da değildir.' },
         { q: 'Buluşmada biri içmiyorsa ne yapılır?', a: 'İçmesi için baskı yapmayın ve alkolsüz içecekler bulundurun. Etki vücut yapısına göre değişir, bu yüzden kimseyi zorlamayın.' },
+        { q: 'Bir highball’da ne kadar saf alkol var?', a: '350 ml ve %7 ise yaklaşık 19,6 g. Bardak boyutuna ve dereceye göre değişir, yaklaşık değer olarak düşünün.' },
       ],
       sources: ['Sağlık, Çalışma ve Refah Bakanlığı: sağlığı gözeten içki içme rehberi (Japonca)'],
     },
@@ -350,6 +423,14 @@ export const PACK: LangPack = {
           'En büyük kalan yöntemi tuhaf bir etkiyle bilinir: toplamı artırmak bir grubun payını azaltabilir («Alabama paradoksu»).',
           'Dağıtmadan önce yöntemi belirleyip duyurun; sonra tartışma çıkmaz.',
         ] },
+        { h: 'Hesabımız: 6, 3 ve 1 kişilik takımlara 5 ödül', p: [
+          'D’Hondt yöntemiyle 6 kişilik takım 4, 3 kişilik takım 1, 1 kişilik takım 0 alır. En büyük kalan yöntemiyle 3, 2 ve 0 çıkar. Kişi sayıları aynı olsa da ortadaki takımın payı yönteme göre değişir.',
+          'D’Hondt büyük takımları biraz kayırır. Yöntemi önceden belirlemek sonuca itirazı azaltır.'
+        ] },
+        { h: 'Hesabımız: Artan ¥900’ü 3 departmana bölmek', p: [
+          '12, 7 ve 3 kişilik departmanlar için dokuz adet ¥100’ü kişi sayısına göre böldük. Hem D’Hondt hem en büyük kalan ¥500, ¥300 ve ¥100 veriyor.',
+          'Böyle orantılı bölmek, küçük departmanları belirsiz bir “artan para büyük takımın ikinci mekânına” sözünden daha çok ikna eder.'
+        ] },
       ],
       tips: [
         { h: 'D’Hondt adını Belçikalı bir bilginden alır', p: 'Yöntem adını Belçikalı hukukçu Victor D’Hondt’tan alır. Onun bunu 1899’da önerdiği ve ertesi yıl Belçika alt meclis seçiminde kullanıldığı söylenir.' },
@@ -358,6 +439,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'D’Hondt yöntemi nedir?', a: 'Her grubun sayısını 1, 2, 3 … ile bölüp en büyük sonuçlara vermek. Japonya’da nispi temsil seçimlerinde kullanılır.' },
         { q: 'En büyük kalan yönteminden farkı nedir?', a: 'En büyük kalan yöntemi standart bir kotaya böler, tam sayıları dağıtır ve kalanları en büyük kalanlara verir. Sonuçlar aynı çıkabilir de çıkmayabilir de.' },
+        { q: 'Hesap tam bölünmezse ne yapılır?', a: 'Genelde ¥100 gibi bir birime yuvarlanır ve artan paranın ne için kullanılacağı belirlenir. Birkaç gruba bölünecekse D’Hondt ve benzeri yöntemler işe yarar.' },
       ],
       sources: ['Shimane Valiliği Seçim Kurulu: D’Hondt yöntemiyle sandalye dağıtımı (Japonca)', 'Seijiyama: nispi sandalyeler için D’Hondt yöntemi (Japonca)', 'All About: nispi sandalyeler nasıl dağıtılır (Japonca)'],
     },
@@ -383,6 +465,14 @@ export const PACK: LangPack = {
           'Yalnızca tutarı duyunca pahalı görünür. Düzenleyen indirimi ya da fazlanın ne için kullanılacağı hakkında bir satır eklemek, kabul edilme olasılığını artırır.',
           'Kanji Warikan’daki (Japonca sürüm) «katılımcılara mesaj», düzenleyen indirimini, yuvarlama birimini ve giderin üzerinde ne kadar fazla toplandığını otomatik olarak yazar.',
         ] },
+        { h: 'Hesabımız: 1,2× sınırını aşmayan en yüksek kâr', p: [
+          '1 organizatör ve indirimsiz, diğerlerinin temel tutarın en fazla 1,2 katını ödediği en yüksek kârı aradık: ¥30.000 ve 10 kişi için ¥6.000, ¥20.000 ve 5 kişi için ¥4.000, ¥50.000 ve 10 kişi için ¥10.000, ¥100.000 ve 20 kişi için ¥20.000.',
+          'Her seferinde tam olarak masrafın %20’si çıktı. “Organizatör kârı masrafın %20’sine kadar” ücret belirlerken kullanışlı bir pratik kuraldır.'
+        ] },
+        { h: '“Fazla aldın” dedirtmeyen duyuru', p: [
+          'Dökümü parantez içinde ekleyin: “Ücret ¥3.300 (mekân ¥30.000 + organizatörün emeği için ¥3.000, 10 kişiye bölündü)”.',
+          'Bunu baştan söylemek, sonradan fark edilen artan paradan herkes için çok daha rahattır.'
+        ] },
       ],
       tips: [
         { h: 'Aynı fazla, kişi azaldığında daha ağır gelir', p: '¥3.000’lik fazlayı 9 konuğa bölmek kişi başı yaklaşık ¥333, 4 kişiye bölmek ise ¥750 eder. Küçük buluşmalarda aynı fazla daha büyük bir katsayı verir; bu yüzden önce katsayıya bakın.' },
@@ -392,6 +482,7 @@ export const PACK: LangPack = {
         { q: 'Hangi katsayıya kadar kabul edilebilir?', a: 'Sabit bir standart yoktur. Kanji Warikan 1,2’den itibaren uyarı gösterir, ama bu yalnızca bir ölçüdür. Önemli olan nedeni önceden açıklamaktır.' },
         { q: 'Temel fiyat nedir?', a: 'Toplam giderin toplam kişi sayısına bölünmesi. Kanji Warikan bunu ¥100 gibi bir birime yukarı yuvarlar ve katsayıyı bununla hesaplar.' },
         { q: 'Ne kadar fazla normaldir?', a: 'Sabit bir değer yoktur. Önce ¥0 fazlayla hesaplayın, sonra ek tutarın temel fiyatın kaç katı olduğuna bakın.' },
+        { q: 'Organizatör emeği için ne kadar alabilir?', a: 'Bir kural yok. Bu sitenin hesaplarına göre diğerleri temel tutarın en fazla 1,2 katını ödeyecekse kârın üst sınırı masrafın %20’sidir.' },
       ],
       sources: ['Şirket içki buluşmaları anket raporu (pring, 2018, @Press aracılığıyla; Japonca)'],
     },

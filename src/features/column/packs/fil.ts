@@ -97,6 +97,15 @@ export const PACK: LangPack = {
           'Sabihin sa lahat ang tungkol sa diskwento bago mangolekta, kasama ang maikling dahilan; mas madali itong tanggapin.',
           'Kung malaki ang pagkakaiba, may ilang maiisip na hindi ito patas. Pagkatapos ng diskwento, suriin kung ilang beses ng batayang halaga ang binabayaran ng iba. Ipinapakita ng Kanji Warikan ang ratio na ito sa resulta.',
         ] },
+        { h: 'Aming kuwenta: magkano ang dagdag sa iba kung kalahati o libre ang tagapag-ayos?', p: [
+          'Kinuwenta namin sa calculator ng site na ito ang isang salu-salo na ¥4,000 bawat tao (kabuuan = ¥4,000 × bilang ng tao) na may 1 tagapag-ayos, ni-round pataas sa ¥100.',
+          'Kapag kalahati ang bayad ng tagapag-ayos, nagbayad ang iba ng ¥4,600 sa 4 na tao (1.15×), ¥4,400 sa 6 (1.10×), ¥4,300 sa 10 (1.07×), at ¥4,200 sa 20 (1.05×). Kapag libre ang tagapag-ayos: ¥5,400 sa 4 (1.35×), ¥4,800 sa 6 (1.20×), ¥4,500 sa 10 (1.13×), at ¥4,300 sa 20 (1.07×).',
+          'Sa maliliit na grupo talaga ramdam ang pagkakaiba. Kapag lampas 10 tao, kahit libre ang tagapag-ayos, mga ¥500 lang ang dagdag bawat isa.'
+        ] },
+        { h: 'Ang aming panuntunan: kapag lumampas sa 1.2×, palitan ang diskwento', p: [
+          'Sa mga numero sa itaas, kapag libre ang tagapag-ayos, umaabot ang iba sa 1.2 beses ng batayang halaga kapag 6 na tao o kulang ang grupo. Sa puntong iyon, normal lang na may makaramdam na medyo mahal.',
+          'Gawing kalahati ang bayad sa halip na libre, o hatiin ang pagiging tagapag-ayos sa 2 tao. Mas madali ang usapan kung titingnan ang "ilang beses ng batayang halaga" na makikita sa resulta.'
+        ] },
       ],
       tips: [
         { h: 'Ang «Warikan» ay pinaikling anyo ng «warimae kanjo»', p: 'Sinasabi ng mga diksyunaryo na pinaikling anyo ng «warimae kanjo» ang «warikan». Ang mga unang kumpirmadong halimbawa sa Nihon Kokugo Daijiten ay sinasabing 1737 para sa «warimae», 1867 para sa «warimae kanjo» at 1925 para sa «warikan». Kaya mas matanda ang salita kaysa sa panahon ng Showa.' },
@@ -106,6 +115,7 @@ export const PACK: LangPack = {
         { q: 'Mula sa ilang tao puwede nang maghati nang may antas?', a: 'Mula sa 2 tao. Habang dumarami ang tao, lumiliit ang bahagi ng diskwentong sinasalo ng bawat isa.' },
         { q: 'Magkano dapat ang diskwento ng tagapag-ayos?', a: 'Walang patakaran. Karaniwang halimbawa ang kalahati o libre, pero magpasya kasama ang mga kalahok.' },
         { q: 'Ano ang gagawin sa perang natira sa pag-round pataas?', a: 'Magpasya bago mangolekta. Maaari itong ilipat sa susunod na okasyon o iwan sa tagapag-ayos.' },
+        { q: 'Puwede bang kuwentahin ang hatian na may antas gamit ang app o online tool?', a: 'Oo. Sa Kanji Warikan, ilalagay mo ang gastos, bilang ng tao, at diskwento ng tagapag-ayos, at ipapakita nito ang babayaran ng bisita at tagapag-ayos, naka-round sa ¥100 o iba pa. Walang kailangang pag-sign up.' },
       ],
       sources: ['MoneyForward: pinagmulan ng salitang «warikan» (nagbibigay ng mga taon ng unang paglitaw mula sa Nihon Kokugo Daijiten; sa wikang Hapones)'],
     },
@@ -131,6 +141,14 @@ export const PACK: LangPack = {
         { h: '5. Ipaubaya sa tool ang kuwenta at talaan', p: [
           'Madaling magkamali sa hatian na may antas at diskwento kung mano-mano ang kuwenta. Nagbibigay ang calculator ng mabilis at tamang sagot. Kung itatala mo sa «Aking Pahina» kung sino ang nagbayad ng magkano, makikita mo ulit sa susunod.',
         ] },
+        { h: 'Aming kuwenta: gaano lumalaki ang sobra kapag mas malaki ang pag-round?', p: [
+          'Para sa grupo ng 10, kinuwenta namin ang lahat ng gastos mula ¥20,000 hanggang ¥60,000 kada ¥10 (walang diskwento, round pataas). Ang karaniwang sobra ay ¥45 sa yunit na ¥10, ¥495 sa ¥100, ¥2,494 sa ¥500, at ¥4,994 sa ¥1,000.',
+          'Sa 20 tao, karaniwang ¥995 sa ¥100 at ¥9,994 sa ¥1,000. Sa madaling salita, ang karaniwang sobra ay "bilang ng tao × yunit ÷ 2". Pinapadali ng ¥1,000 ang sukli, pero puwedeng umabot halos ¥10,000 ang sobra, kaya pagpasyahan muna kung saan ito gagamitin.'
+        ] },
+        { h: 'Isang diskarte: kapag nagtatapos sa 500 ang halaga, isang barya lang ang sukli', p: [
+          'Kung lahat ay magbabayad ng ¥1,000 na papel, ang ¥3,300 o ¥4,300 ay nangangailangan ng ¥700 na sukli: 3 barya (isang ¥500 at dalawang ¥100). Ang ¥3,400 ay 2. Ang ¥3,500 o ¥4,500 ay isang ¥500 na barya lang.',
+          'Para sa 10 tao, sapat nang maghanda ng 10 barya na ¥500. Kung may kaunting luwag ang budget, sulit pag-isipan ang pag-round sa ¥500.'
+        ] },
       ],
       tips: [
         { h: 'Gawi pa rin ng nakararami ang pangongolekta na walang cash?', p: 'Sa sarbey ng Ateam noong 2022 (edad 15 pataas, 645 sagot), 25.4% ang nagbayad nang walang cash nang ibigay ang pera sa kolektor — humigit-kumulang 1 sa 4 na tao. Ang pinakakaraniwang paraan ay indibidwal na transfer sa PayPay.' },
@@ -139,6 +157,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Mas mabuti bang mangolekta nang maaga o sa araw mismo?', a: 'Sa malaking grupo, maaaring mas madali ang pangongolekta nang maaga sa pamamagitan ng transfer. Sa maliit na grupo, puwede na ang sa araw mismo. Pumili ayon sa kapaligiran ng okasyon.' },
         { q: 'Paano kung may hindi magbayad?', a: 'Manatiling kalmado at makipag-ugnayan sa tao nang pribado. Nakatutulong ang pagpapakita ng paghahati ng halaga.' },
+        { q: 'Ano ang pinakamadaling paraan ng paniningil?', a: 'Ianunsyo nang maaga ang halaga at maningil sa pasukan, o pakiusapang magpadala nang maaga sa payment app. Sa dalawang paraan, nababawasan ang sukli kapag ni-round sa ¥100 o iba pa.' },
       ],
       sources: ['Ateam: sarbey tungkol sa hatian na walang cash (Hunyo 2022; sa wikang Hapones)', 'SoftBank News (Enero 29, 2024; sa wikang Hapones)', 'Forbes JAPAN: «Mahigit 80% ng mga hatian ay cash pa rin» (sa wikang Hapones)', 'Curythm: pagharap sa natira, paghahambing ng 4 na paraan (sa wikang Hapones)'],
     },
@@ -162,6 +181,14 @@ export const PACK: LangPack = {
         { h: 'Sabihin nang maaga', p: [
           'Ipaliwanag nang maaga ang dahilan ng mga halaga sa mga manager at sa mga junior. Mahirap magbayad nang bukal sa loob kung sa oras na ng singil malalaman.',
         ] },
+        { h: 'Aming kuwenta: kapag 1.5× ang boss, ¥200 lang ang natitipid ng iba', p: [
+          'Sa hapunang ¥40,000 para sa 10 na may 1 boss, ¥4,000 bawat tao ang batayan. Sa 1.5×, ¥5,800 ang boss at ¥3,800 ang iba; sa 2×, ¥7,300 at ¥3,700; sa 3×, ¥10,000 at ¥3,400.',
+          'Nagdadagdag ang boss ng ¥1,800, pero ¥200 lang ang natitipid ng bawat isa. Sa 5 tao, ¥300 ang tipid; sa 20, ¥100. Sa malaking grupo, mas pakikisama ang dagdag ng boss kaysa diskwento, at iyon ang dapat isipin sa paghiling.'
+        ] },
+        { h: 'Magpasalamat sa naidulot nito, hindi sa halaga', p: [
+          'Ang "salamat po sa dagdag na bayad" lang ay medyo pormal. Mas tumatama ang tulad ng "dahil po sa inyo, ¥3,800 lang ang binayaran ng mga bago at nakasama nang maluwag ang mga nasa ikalawang taon".',
+          'Maganda ring gawin ito sa 2 pagkakataon: ilang salita mula sa tagapag-ayos sa dulo ng kainan, at mensahe kinabukasan.'
+        ] },
       ],
       tips: [
         { h: 'Ang pinakakaraniwang paraan ng pagbabayad ng salu-salo sa kompanya ay hatian nang pantay', p: 'Sa sarbey ng Basement Ups, ganito binabayaran ang mga salu-salo sa kompanya: hatian nang pantay 37%, gastos ng kompanya 27%, ang nakatatanda ang nagbabayad 21% (walang petsa ang artikulong nagpakilala nito). Hindi pangunahing padron ang «boss ang nagbabayad para sa lahat».' },
@@ -170,6 +197,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Ilang beses na mas malaki ang karaniwang binabayaran ng nakatataas?', a: 'Walang karaniwang bilang. May mga halimbawa tulad ng ×1.2–1.5, pero sundin ang nakasanayan ng kompanya ninyo.' },
         { q: 'Sinusuportahan ba ng Kanji Warikan ang mga multiplier?', a: 'Hinahayaan ka ng Kanji Warikan na itakda ang diskwento ng tagapag-ayos at ang sobra. Ipinapakita rin nito kung ilang beses ng batayang halaga ang binabayaran ng iba.' },
+        { q: 'Paano hihilingin sa boss na magbayad nang mas malaki?', a: 'Karaniwan, nagtatanong muna ang tagapag-ayos: "Ayos lang po ba kung medyo dagdagan ninyo ngayon?" Mas madaling magpasya kung may mungkahing ratio o halaga.' },
       ],
       sources: ['Financial Field: «Naging boss ko ang nasasakupan ko…» (sarbey ng Basement Ups; sa wikang Hapones)', 'Mynavi News: «Gusto mo bang ilibre ka ng nakatataas mo?» (2017; sa wikang Hapones)'],
     },
@@ -194,6 +222,14 @@ export const PACK: LangPack = {
           'Sa mga restawran sa Amerika, idinadagdag ang tip sa presyo ng pagkain. Sa maraming lugar, mapipili mo ang porsiyento ng tip sa screen ng pagbabayad. Maaaring kasama na sa bayarin ang «gratuity» o «service charge», kaya tingnan.',
           'Kapag naghahati, magpasya muna kung pantay ba ang paghahati ng tip o ayon sa kinain ng bawat isa.',
         ] },
+        { h: 'Aming kuwenta: hapunang ¥48,000 para sa 8 tao, binayaran sa paraan ng 4 na bansa', p: [
+          'Kung pantay na hatian tulad sa Japan, ¥6,000 bawat tao. Kung may 18% tip tulad sa restawran sa Amerika, ¥56,640 ang kabuuan, o ¥7,080 bawat tao; sa 20%, ¥7,200 bawat tao.',
+          'Kung 2 nakatatanda ang magbabayad ng 1.5 bahagi, gaya ng madalas sa Korea, ¥8,000 sila at ¥5,400 ang 6 na iba. Kung kanya-kanyang order ang bayad, gaya ng karaniwan sa Germany, depende sa inorder. Ang parehong hapunan ay puwedeng magkaiba nang higit ¥1,000 bawat tao depende sa paraan ng pagbabayad.'
+        ] },
+        { h: 'Sa mga kaibigang dayuhan, magkasundo agad sa unang pangungusap', p: [
+          'Sa mga taong iba ang kultura ng pagbabayad, mas simple kung magkakasundo pagkaupo pa lang. Madaling itanong ang "Shall we split it evenly?" o "Separate checks?".',
+          'Sa mga bansang may tip, sabihin agad na "hatiin natin kasama ang tip" para hindi na magkuwenta ulit sa dulo.'
+        ] },
       ],
       tips: [
         { h: 'Sa China, tumutulong ang mga app sa paghahati', p: 'May mga tampok na hatian ang mga payment app ng China. Ayon sa mga paliwanag, may tungkuling «AA» ang Alipay at may tungkuling hatian sa group chat ang WeChat. Binabawasan ng mga app ang sikolohikal na hadlang sa paghahati.' },
@@ -202,6 +238,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Bastos ba ang paghahati ng bayarin sa ibang bansa?', a: 'Depende sa bansa at sitwasyon. Sa China, maaaring iwasan ang paghahati sa taong hindi malapit. Kung nag-aalangan, itanong muna ang kaugalian doon.' },
         { q: 'Paano hinaharap ang tip kapag naghahati?', a: 'Puwede itong hatiin nang pantay o ayon sa kinain. Mas nagiging maayos ang pagbabayad kung napagpasyahan na ito nang maaga.' },
+        { q: 'Paano naghahati ng bayarin sa Korea?', a: 'Malakas pa rin ang kaugaliang ang nakatatanda o ang nag-imbita ang nagbabayad, pero sinasabing lumalaganap ang hatian sa mga kabataan. Depende sa relasyon, kaya pinakaligtas ang magtanong.' },
       ],
       sources: ['Korea JoongAng Daily: «I’ll get it. My treat!»', 'Korea Times: Hinahati ng Gen Z ang eksaktong gastos', 'eChineseLearning: kailan nagbabayad ng «AA» (naghahati ng bayarin)', 'Berlin.de: tip', 'JAL Card: tip sa US (sa wikang Hapones)'],
     },
@@ -224,6 +261,14 @@ export const PACK: LangPack = {
         { h: 'Paalala sa paggamit', p: [
           'Kapag nakikipag-usap sa mga dayuhan, puwede mong sabihin ang «Let’s split the bill.» at hindi mo na kailangang isipin ang pinagmulan ng parirala.',
         ] },
+        { h: 'Mga halimbawang mensahe sa paniningil sa Ingles', p: [
+          '"It comes to 3,800 yen each. Please pay me by Friday. Cash or PayPay is fine." (Ganito ang bawat isa; bayaran ako bago mag-Biyernes, cash o PayPay.)',
+          'Kung may diskwento ang mga tagapag-ayos, idagdag ang dahilan para walang hindi pagkakaintindihan: "The organizers pay a little less, so it is 4,300 yen for everyone else."'
+        ] },
+        { h: 'Paano sasabihin sa Ingles ang hatian na may antas?', p: [
+          'Walang iisang salita para sa hatian kung saan iba-iba ang babayaran. Naiparating ng "split it unevenly" o "split it by ratio" ang ibig sabihin.',
+          'Ang pagsabi kung ilang bahagi ang babayaran ng isang tao, tulad ng "The boss pays 1.5 shares.", ay malinaw at madaling sundan.'
+        ] },
       ],
       tips: [
         { h: 'May iba pang pariralang Ingles para dito', p: 'Ang «Split the bill» at «Let’s split it» ay simpleng paghahati ng bayarin at naiintindihan ng lahat. Walang «Dutch» sa mga ito, kaya hindi mo kailangang mag-alala sa etimolohiya.' },
@@ -232,6 +277,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Insulto ba ang «Going Dutch»?', a: 'Ayon sa isa sa mga teorya ng pinagmulan, tinutuya raw ng parirala ang mga Olandes, kaya may ilang taong nag-iingat. Hindi alam ang tunay na pinagmulan, kaya ligtas na alternatibo ang «split the bill».' },
         { q: 'Mula kailan ito ginagamit?', a: 'Ang pinakamatandang halimbawa ng «Dutch treat» ay sinasabing mula sa isang pahayagang Amerikano noong 1873, at naitala ang «go Dutch» noong 1914.' },
+        { q: 'Ano ang pinakakaraniwang Ingles para sa paghahati ng bayarin?', a: 'Ang "split the bill" ang pinakaginagamit. Naiintindihan din ang "go Dutch", pero may nakakaramdam na medyo luma na ito.' },
       ],
       sources: ['Dictionary.com: going Dutch', 'Atlas Obscura: The Warlike Origins of «Going Dutch»', 'World Wide Words: Going Dutch'],
     },
@@ -253,6 +299,14 @@ export const PACK: LangPack = {
         { h: 'Ang kasalukuyang «warikan» ay umaabot nang mga 100 taon', p: [
           'Masusubaybayan ang salitang «warikan» hanggang sa mga talaang humigit-kumulang 100 taon na ang edad. Gayunman, ang taon ng unang paglitaw sa diksyunaryo ay «ang pinakamatandang kumpirmadong halimbawa», hindi kinakailangang taon na nagsimulang gamitin ang salita. Maaaring nagamit ito nang mas maaga.',
         ] },
+        { h: 'Binilang ang taon: gaano katagal bago umikli ang salita', p: [
+          'Kung pagtatabihin ang pinakamaagang halimbawa sa mga diksyunaryo, 130 taon mula "warimae" (1737) hanggang "warimae kanjo" (1867), at 58 taon mula roon hanggang "warikan" (1925). Sa 2026, 101 taon na ang "warikan" sa mga tala.',
+          'Makikita kung paano umiikli ang mahabang salita dahil sa paggamit. Ngayon, madalas din itong isulat sa katakana.'
+        ] },
+        { h: 'Iba pang salita para sa warikan at kailan gagamitin', p: [
+          'Para sa pantay na hatian, "kinto-wari" o "atama-wari"; para sa sariling kinain lang, "jippi seisan" o "kakuji barai"; para sa magkakaibang halaga ayon sa papel, "keisha warikan". Iniiwas ng tamang salita ang hindi pagkakaintindihan.',
+          'Sa mensahe ng paniningil, ang "warikan" lang ay kadalasang nauunawaang "pantay". Kung magkakaiba ang halaga, isulat agad na "hatian na may antas".'
+        ] },
       ],
       tips: [
         { h: 'Hindi makumpirma ang teoryang galing ito sa «paghahati ng bayarin»', p: 'Madalas makita ang paliwanag na «galing ang warikan sa “paghahati ng bayarin”», pero sa saklaw na sinuri namin, wala kaming nakitang pahayag na direktang sumusuporta rito. Sinasabi ng mga diksyunaryo na pinaikling anyo ito ng «warimae kanjo».' },
@@ -261,6 +315,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Kaugaliang Hapones lang ba ang paghahati ng bayarin?', a: 'Hindi. May «going Dutch» at «split the bill» sa Ingles. Gayunman, nag-iiba ang nagbabayad ayon sa bansa.' },
         { q: 'Ano ang ibig sabihin ng «kan» sa «warikan»?', a: 'Sinasabi ng mga diksyunaryo na pinaikling anyo ito ng «warimae kanjo», at ang «kan» ay itinuturing na mula sa «kanjo» (bayarin).' },
+        { q: 'Anong ibang salita ang ibig sabihin ay warikan?', a: 'Karaniwan ang "kinto-wari", "atama-wari", "kakuji barai", "jippi seisan", at "keisha warikan". Ang pagpili ng salitang tugma sa paraan ay umiiwas sa kalituhan sa paniningil.' },
       ],
       sources: ['MoneyForward: pinagmulan ng salitang «warikan» (nagbibigay ng mga taon ng unang paglitaw mula sa Nihon Kokugo Daijiten; sa wikang Hapones)'],
     },
@@ -283,6 +338,14 @@ export const PACK: LangPack = {
         { h: 'Huwag pilitin ang sinuman na uminom', p: [
           'Maraming dahilan para hindi uminom: pangangatawan, pagmamaneho, kalusugan. Kahit hindi itanong ang dahilan, nakatutulong ang pag-aalok ng opsyong «mas mura» para makasali nang kumportable ang mga hindi umiinom.',
         ] },
+        { h: 'Aming kuwenta: 30% diskwento o kalahating presyo para sa hindi umiinom', p: [
+          'Sa hapunang ¥50,000 para sa 10, naka-round sa ¥100: kapag 1 ang hindi umiinom na may 30% diskwento, ¥5,200 ang umiinom at ¥3,600 siya. Kapag 2, ¥5,400 at ¥3,700; kapag 3, ¥5,600 at ¥3,900.',
+          'Sa kalahating presyo, kapag 2 ang hindi umiinom, ¥5,600 ang umiinom at ¥2,800 sila; kapag 3, ¥5,900 at ¥2,900. Kung 3 o higit pa ang hindi umiinom, ang 30% diskwento sa halip na kalahati ay nagpapanatili sa dagdag ng umiinom sa mga ¥600 bawat isa.'
+        ] },
+        { h: 'Isang linya para sa mensahe', p: [
+          '"Ang hindi umiinom ay ¥3,600 (ibinawas na ang bahagi ng unlimited drinks)." Kapag sabay na isinulat ang halaga at dahilan, wala nang kailangang magbukas ng usapan.',
+          'May kanya-kanyang dahilan ang bawat isa sa hindi pag-inom. Ang simpleng "hindi umiinom" ay nagpapahintulot pumili nang walang paliwanag.'
+        ] },
       ],
       tips: [
         { h: 'Mahigit 30% ang hindi nasiyahan sa pagbabayad sa mga inuman', p: 'Sa sarbey ng pring noong 2018, mahigit 30% ng mga tao ang hindi nasiyahan sa paraan ng pagbabayad sa mga salu-salo sa kompanya, at iniulat ang mga problema tulad ng mga umalis nang hindi nagbabayad.' },
@@ -291,6 +354,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Paano pakikitunguhan ang mga umiinom lang ng inuming walang alak?', a: 'Sa mga set na unlimited na inumin, may mga halimbawang bahagyang mas mababa ang bayad ng umiinom lang ng walang alak. Itinatakda ng tagapag-ayos ang pagkakaiba at isinusulat sa imbitasyon.' },
         { q: 'Paano kung ang tagapag-ayos ang pinakamarami ang inumin?', a: 'Ihiwalay ang pagturing sa diskwento ng tagapag-ayos mula sa pagkakaiba sa dami ng ininom. Mas madaling tanggapin kung isusulat ang dalawa sa imbitasyon.' },
+        { q: 'Pareho ba ang bayad ng hindi umiinom sa unlimited drinks?', a: 'Maraming kainan ang naniningil ng package sa buong grupo, kaya madalas pareho. Kung hindi ka komportable, puwedeng sagutin ng iba nang kaunti-kaunti ang bahagi ng hindi umiinom.' },
       ],
       sources: ['Mynavi News (Nobyembre 7, 2026; sa wikang Hapones)', 'pring: sarbey tungkol sa pagbabayad sa mga salu-salo sa kompanya (2018; sa wikang Hapones)', 'eChineseLearning: kailan nagbabayad ng «AA» (naghahati ng bayarin)'],
     },
@@ -316,6 +380,14 @@ export const PACK: LangPack = {
           'Hinihiling ng pambansang batayang plano ng Japan na huwag pilitin uminom ang mga taong hindi karaniwang umiinom.',
           'Maaaring mangyari ang panliligalig na may kaugnayan sa alak kahit walang masamang balak, at ang pamimilit na uminom ay nagdulot ng matinding pagkalason sa alak at maging ng pagkamatay. Nagpapagaan ng loob ng mga hindi umiinom ang pagtatanong muna tungkol sa mga inuming walang alak, at bahagi iyon ng tungkulin ng tagapag-ayos.',
         ] },
+        { h: 'Mabilis na talaan: ilang gramo sa isang inumin?', p: [
+          'Gamit ang ipinagpalagay na dami at lakas at ang pormulang "ml × lakas × 0.8": katamtamang draft beer (350 ml, 5%) ay 14.0 g, highball o lemon sour (350 ml, 7%) ay 19.6 g, isang go ng sake (180 ml, 15%) ay 21.6 g, isang baso ng alak (120 ml, 12%) ay 11.5 g.',
+          'Iba-iba ang dami at lakas sa bawat lugar, kaya tantiya lang ito. Pero makikita na agad ang 1.4 na beses na pagkakaiba ng beer at sour.'
+        ] },
+        { h: 'Sa ikailang baso aabot sa 20 g?', p: [
+          'Kung 20 g ang hangganan, mga 1.4 na katamtamang beer, halos 1 highball o sour, at sa sake ay lampas na sa iisang go lang.',
+          'Tatlo o apat na inumin sa 2 oras na unlimited drinks ay mga 40 g, anuman ang inumin. Makakatulong kung gagawing madali ng tagapag-ayos ang pag-order ng inuming walang alkohol.'
+        ] },
       ],
       tips: [
         { h: 'Ang «isang inumin» ay maaaring maglaman ng 1.4 beses na higit', p: 'Sa parehong 500 ml, ang beer na 5% ay 20 g at ang chuhai na 7% ay 28 g. Dahil 28 ÷ 20 = 1.4, 1.4 beses na mas marami ang alak. Sa salu-salong unlimited na inumin, nakatutulong ang pagtingin sa porsiyento sa halip na bilang ng baso para hindi lumampas.' },
@@ -325,6 +397,7 @@ export const PACK: LangPack = {
         { q: 'Paano kuwentahin ang purong alak?', a: 'Dami (ml) × porsiyento (%) ÷ 100 × 0.8. Halimbawa, ang 500 ml na beer na 5% ay 20 g.' },
         { q: 'Ligtas bang dami ang 40 g para sa mga lalaki at 20 g para sa mga babae?', a: 'Hindi. Mga arawang karaniwan ang mga ito na kapag naabot o nalampasan, sinasabing tumataas ang panganib ng mga sakit na may kaugnayan sa pamumuhay. Hindi ito ligtas na dami at hindi personal na pagtitiis.' },
         { q: 'Ano ang gagawin kung may hindi umiinom sa salu-salo?', a: 'Huwag siyang pilitin uminom at maghanda ng mga inuming walang alak. Nag-iiba ang epekto ayon sa pangangatawan, kaya huwag pilitin ang sinuman.' },
+        { q: 'Gaano karaming purong alkohol sa isang highball?', a: 'Sa 350 ml at 7%, mga 19.6 g. Nag-iiba ito ayon sa laki ng baso at lakas, kaya ituring na tantiya.' },
       ],
       sources: ['Ministry of Health, Labour and Welfare: gabay sa pag-inom nang may pagsasaalang-alang sa kalusugan (sa wikang Hapones)'],
     },
@@ -350,6 +423,14 @@ export const PACK: LangPack = {
           'Kilala ang pamamaraan ng pinakamalaking natira sa kakaibang epekto: ang pagpapataas ng kabuuan ay maaaring magpababa sa bahagi ng isang grupo (ang «Alabama paradox»).',
           'Magpasya at ianunsyo ang pamamaraan bago mamahagi, at walang pagtatalo pagkatapos.',
         ] },
+        { h: 'Aming kuwenta: 5 premyo para sa mga koponang may 6, 3, at 1', p: [
+          'Sa paraang D’Hondt, 4 ang koponang may 6, 1 ang may 3, at 0 ang may 1. Sa paraang pinakamalaking natira, 3, 2, at 0. Sa parehong bilang ng tao, nagbabago ang bahagi ng gitnang koponan ayon sa paraan.',
+          'Bahagyang pinapaboran ng D’Hondt ang malalaking koponan. Kapag napagkasunduan muna ang paraan, mas kaunti ang reklamo sa resulta.'
+        ] },
+        { h: 'Aming kuwenta: paghahati ng sobrang ¥900 sa 3 departamento', p: [
+          'Para sa mga departamentong may 12, 7, at 3 tao, hinati namin ang siyam na barya na ¥100 ayon sa bilang ng tao. Parehong ¥500, ¥300, at ¥100 ang resulta ng D’Hondt at pinakamalaking natira.',
+          'Mas nakakakumbinsi sa maliliit na departamento ang ganitong proporsyonal na hatian kaysa sa malabong "ang sobra ay para sa second round ng malaking koponan".'
+        ] },
       ],
       tips: [
         { h: 'Ipinangalan ang D’Hondt sa isang Belgian na iskolar', p: 'Ipinangalan ang pamamaraan sa Belgian na abogadong si Victor D’Hondt. Sinasabing iminungkahi niya ito noong 1899 at ginamit ito sa sumunod na taon sa halalan ng mababang kapulungan ng Belgium.' },
@@ -358,6 +439,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Ano ang pamamaraang D’Hondt?', a: 'Hinahati ang bilang ng bawat grupo sa 1, 2, 3 … at ibinibigay sa pinakamalalaking resulta. Ginagamit ito sa mga proporsyonal na halalan sa Japan.' },
         { q: 'Paano ito naiiba sa pamamaraan ng pinakamalaking natira?', a: 'Ang pamamaraan ng pinakamalaking natira ay naghahati sa karaniwang quota, namamahagi ng buong bilang, at nagbibigay ng natitira sa pinakamalalaking natira. Maaaring pareho o magkaiba ang mga resulta.' },
+        { q: 'Ano ang gagawin kapag hindi pantay ang hatian?', a: 'Karaniwang nira-round sa ¥100 o iba pa at pinagpapasyahan kung saan gagamitin ang sobra. Kung hahatiin ito sa ilang grupo, puwede ang D’Hondt at mga katulad na paraan.' },
       ],
       sources: ['Komisyon sa Halalan ng Prepektura ng Shimane: paghahati ng upuan sa pamamaraang D’Hondt (sa wikang Hapones)', 'Seijiyama: ang pamamaraang D’Hondt para sa mga proporsyonal na upuan (sa wikang Hapones)', 'All About: paano hinahati ang mga proporsyonal na upuan (sa wikang Hapones)'],
     },
@@ -383,6 +465,14 @@ export const PACK: LangPack = {
           'Kapag halaga lang ang narinig, mukhang mahal. Ang pagdaragdag ng isang linya tungkol sa diskwento ng tagapag-ayos o kung para saan gagamitin ang sobra ay nagpapataas ng tsansang tanggapin ito.',
           'Awtomatikong isinusulat ng «mensahe para sa mga kalahok» sa Kanji Warikan (bersyong Hapones) ang diskwento ng tagapag-ayos, ang yunit ng pag-round at kung gaano kalaki ang nakolekta kaysa sa gastos.',
         ] },
+        { h: 'Aming kuwenta: ang pinakamalaking kita na hindi lalampas sa 1.2×', p: [
+          'Sa 1 tagapag-ayos at walang diskwento, hinanap namin ang pinakamalaking kita na hindi nagpapabayad sa iba nang higit sa 1.2 beses ng batayang halaga: ¥6,000 sa ¥30,000 at 10 tao, ¥4,000 sa ¥20,000 at 5, ¥10,000 sa ¥50,000 at 10, at ¥20,000 sa ¥100,000 at 20.',
+          'Sa bawat isa, eksaktong 20% ng gastos. Ang "kita ng tagapag-ayos hanggang 20% ng gastos" ay madaling panuntunan sa pagtakda ng bayad.'
+        ] },
+        { h: 'Paano isulat para walang magsabing "sobra ang kinuha mo"', p: [
+          'Idagdag ang detalye sa panaklong: "Bayad ¥3,300 (kainan ¥30,000 + ¥3,000 para sa pagod ng tagapag-ayos, hinati sa 10)".',
+          'Mas komportable para sa lahat ang sabihin ito agad kaysa matuklasan ang sobra pagkatapos.'
+        ] },
       ],
       tips: [
         { h: 'Mas mabigat ang parehong sobra kapag kaunti ang tao', p: 'Ang sobrang ¥3,000 na hinati sa 9 na bisita ay humigit-kumulang ¥333 bawat tao, pero ¥750 kapag hinati sa 4. Sa maliliit na okasyon, mas malaking multiple ang ibinibigay ng parehong sobra; kaya tingnan muna ang multiple.' },
@@ -392,6 +482,7 @@ export const PACK: LangPack = {
         { q: 'Hanggang anong multiple ang katanggap-tanggap?', a: 'Walang takdang pamantayan. Nagpapakita ang Kanji Warikan ng paalala mula 1.2, pero gabay lamang iyon. Ang mahalaga ay ipaliwanag ang dahilan nang maaga.' },
         { q: 'Ano ang batayang presyo?', a: 'Ang kabuuang gastos na hinati sa kabuuang bilang ng tao. Itinataas ito ng Kanji Warikan sa yunit tulad ng ¥100 at ginagamit iyon sa pagkuwenta ng multiple.' },
         { q: 'Gaano karaming sobra ang normal?', a: 'Walang takdang halaga. Kuwentahin muna gamit ang sobrang ¥0, saka tingnan kung ilang beses ng batayang presyo ang dagdag.' },
+        { q: 'Magkano ang puwedeng kunin ng tagapag-ayos para sa kanyang pagod?', a: 'Walang tuntunin. Sa kuwenta ng site na ito, para hindi lumampas ang iba sa 1.2 beses ng batayang halaga, 20% ng gastos ang pinakamataas na kita.' },
       ],
       sources: ['Ulat ng sarbey tungkol sa mga inuman sa kompanya (pring, 2018, sa pamamagitan ng @Press; sa wikang Hapones)'],
     },

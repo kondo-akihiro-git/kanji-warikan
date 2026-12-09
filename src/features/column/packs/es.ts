@@ -97,6 +97,15 @@ export const PACK: LangPack = {
           'Avisa a todos del descuento antes de cobrar, con un motivo breve, y les costará menos aceptarlo.',
           'Si la diferencia es grande, a algunos les parecerá injusto. Después del descuento, comprueba cuántas veces el importe base pagan los demás. Kanji Warikan muestra esa proporción en el resultado.',
         ] },
+        { h: 'Nuestras cuentas: ¿cuánto más pagan los demás si el organizador paga la mitad o nada?', p: [
+          'Calculamos con la calculadora de esta web una quedada de ¥4.000 por persona (total = ¥4.000 × personas) con 1 organizador, redondeando hacia arriba a ¥100.',
+          'Con el organizador a mitad de precio, los demás pagaron ¥4.600 siendo 4 (1,15×), ¥4.400 siendo 6 (1,10×), ¥4.300 siendo 10 (1,07×) y ¥4.200 siendo 20 (1,05×). Con el organizador gratis, pagaron ¥5.400 siendo 4 (1,35×), ¥4.800 siendo 6 (1,20×), ¥4.500 siendo 10 (1,13×) y ¥4.300 siendo 20 (1,07×).',
+          'Donde de verdad se nota es en los grupos pequeños. A partir de 10 personas, aunque el organizador no pague, cada uno pone solo unos ¥500 más.'
+        ] },
+        { h: 'Nuestra regla práctica: si pasa de 1,2×, cambia el descuento', p: [
+          'En las cifras de arriba, con un organizador gratis los demás llegan a 1,2 veces el importe base cuando el grupo es de 6 o menos. Ahí ya es normal que alguien piense que se pasa un poco.',
+          'Cambia de gratis a mitad de precio, o reparte el papel de organizador entre 2 personas. Decidirlo mirando el dato de «veces el importe base» que da el resultado hace la conversación mucho más fácil.'
+        ] },
       ],
       tips: [
         { h: '«Warikan» es la forma corta de «warimae kanjo»', p: 'Los diccionarios dicen que «warikan» es una abreviatura de «warimae kanjo». Se dice que los primeros ejemplos confirmados en el Nihon Kokugo Daijiten son de 1737 para «warimae», de 1867 para «warimae kanjo» y de 1925 para «warikan». Así que la palabra es anterior a la era Showa.' },
@@ -106,6 +115,7 @@ export const PACK: LangPack = {
         { q: '¿Desde cuántas personas se puede hacer un reparto escalonado?', a: 'Desde 2 personas. Cuantas más personas haya, menor es la parte del descuento que le toca a cada una.' },
         { q: '¿De qué tamaño debe ser el descuento del organizador?', a: 'No hay regla. La mitad o gratis son ejemplos habituales, pero decidanlo junto con los participantes.' },
         { q: '¿Qué hago con el dinero que sobra por redondear hacia arriba?', a: 'Decídelo antes de cobrar. Puedes pasarlo al siguiente evento o dejar que se lo quede el organizador.' },
+        { q: '¿Se puede calcular un reparto escalonado con una app o herramienta online?', a: 'Sí. En Kanji Warikan introduces el coste, el número de personas y el descuento del organizador, y te dice cuánto paga cada invitado y cada organizador, redondeado a ¥100 o similar. No hace falta registrarse.' },
       ],
       sources: ['MoneyForward: origen de «warikan» (presenta los años de primera aparición del Nihon Kokugo Daijiten; en japonés)'],
     },
@@ -131,6 +141,14 @@ export const PACK: LangPack = {
         { h: '5. Deja el cálculo y el registro a una herramienta', p: [
           'Los repartos escalonados y los descuentos son fáciles de equivocar a mano. Una calculadora da las respuestas rápido y bien. Si guardas en Mi página quién pagó cuánto, podrás consultarlo la próxima vez.',
         ] },
+        { h: 'Nuestras cuentas: ¿cuánto crece lo que sobra si redondeas a más?', p: [
+          'Para un grupo de 10, calculamos todos los costes de ¥20.000 a ¥60.000 en pasos de ¥10 (sin descuento, redondeando hacia arriba). Lo que sobró de media fue ¥45 con unidad de ¥10, ¥495 con ¥100, ¥2.494 con ¥500 y ¥4.994 con ¥1.000.',
+          'Con 20 personas, de media ¥995 con ¥100 y ¥9.994 con ¥1.000. A grandes rasgos, lo que sobra de media es «personas × unidad ÷ 2». Redondear a ¥1.000 facilita el cambio, pero puede sobrar casi ¥10.000, así que decide antes para qué es.'
+        ] },
+        { h: 'Un truco: una cuota que acaba en 500 necesita una sola moneda de cambio', p: [
+          'Si la gente paga con billetes de ¥1.000, ¥3.300 o ¥4.300 necesitan ¥700 de cambio: 3 monedas (una de ¥500 y dos de ¥100). ¥3.400 necesita 2. ¥3.500 o ¥4.500, una sola moneda de ¥500.',
+          'Para 10 personas basta con preparar 10 monedas de ¥500. Si el presupuesto tiene algo de margen, redondear a ¥500 merece la pena.'
+        ] },
       ],
       tips: [
         { h: 'Cobrar sin efectivo sigue siendo minoritario', p: 'En una encuesta de Ateam de 2022 (personas de 15 años o más, 645 respuestas), el 25,4 % había usado pagos sin efectivo al entregar el dinero a quien cobraba: aproximadamente 1 de cada 4. El método más habitual fue la transferencia individual con PayPay.' },
@@ -139,6 +157,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '¿Es mejor cobrar antes o el mismo día?', a: 'En un grupo grande, cobrar antes por transferencia puede ser más fácil. En un grupo pequeño, el mismo día está bien. Elige según el ambiente del evento.' },
         { q: '¿Y si alguien no paga?', a: 'Mantén la calma y contacta con esa persona de forma individual. Enseñarle el desglose del importe ayuda.' },
+        { q: '¿Cuál es la forma más cómoda de cobrar la cuota?', a: 'Avisar del importe con antelación y cobrar en la entrada, o pedir que lo envíen antes con una app de pagos. En los dos casos, redondear a ¥100 o similar reduce el cambio.' },
       ],
       sources: ['Ateam: encuesta sobre el reparto sin efectivo (junio de 2022; en japonés)', 'SoftBank News (29 de enero de 2024; en japonés)', 'Forbes JAPAN: «Más del 80 % de los repartos de cuenta sigue siendo en efectivo» (en japonés)', 'Curythm: cómo tratar las fracciones, comparación de 4 métodos (en japonés)'],
     },
@@ -162,6 +181,14 @@ export const PACK: LangPack = {
         { h: 'Avisa con antelación', p: [
           'Explica de antemano el motivo de los importes tanto a los jefes como a los junior. Enterarse en el momento de la cuenta hace difícil pagar de buena gana.',
         ] },
+        { h: 'Nuestras cuentas: con el jefe a 1,5×, los demás solo ahorran ¥200', p: [
+          'En una cena de ¥40.000 para 10 con 1 jefe, la base es ¥4.000 por cabeza. A 1,5× el jefe paga ¥5.800 y los demás ¥3.800; a 2×, ¥7.300 y ¥3.700; a 3×, ¥10.000 y ¥3.400.',
+          'El jefe pone ¥1.800 más, pero cada uno de los demás solo ahorra ¥200. Con 5 personas el ahorro es de ¥300; con 20, de ¥100. En un grupo grande, lo que pone de más el jefe es más un gesto que una rebaja, y eso cambia la forma de pedírselo.'
+        ] },
+        { h: 'Da las gracias por lo que hizo posible, no por la cantidad', p: [
+          '«Gracias por pagar más» a secas suena algo formal. Algo como «gracias a ti los nuevos pagaron solo ¥3.800 y los de segundo año pudieron venir sin problema» llega mucho mejor.',
+          'Funciona bien hacerlo en 2 momentos: unas palabras del organizador al final de la cena y un mensaje al día siguiente.'
+        ] },
       ],
       tips: [
         { h: 'La forma más habitual de pagar las cenas de trabajo es a partes iguales', p: 'En una encuesta de Basement Ups, las formas de pagar el coste de las cenas de empresa fueron: a partes iguales 37 %, con cargo a la empresa 27 %, paga la persona mayor 21 % (el artículo que la presenta no indica la fecha). «Paga el jefe por todos» no es el patrón principal.' },
@@ -170,6 +197,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '¿Cuánto más suele pagar un jefe?', a: 'No hay una cifra estándar. Existen ejemplos como ×1,2–1,5, pero sigue las costumbres de tu empresa.' },
         { q: '¿Kanji Warikan admite multiplicadores?', a: 'Kanji Warikan permite fijar el descuento del organizador y el excedente. También muestra cuántas veces el importe base pagan los demás.' },
+        { q: '¿Cómo le pido al jefe que pague más?', a: 'Lo habitual es que el organizador lo consulte antes: «¿Te parecería bien poner un poco más esta vez?». Proponer una proporción o una cantidad le facilita decidir.' },
       ],
       sources: ['Financial Field: «Mi subordinado se convirtió en mi jefe…» (encuesta de Basement Ups; en japonés)', 'Mynavi News: «¿Quieres que tu jefe te invite?» (2017; en japonés)'],
     },
@@ -194,6 +222,14 @@ export const PACK: LangPack = {
           'En los restaurantes de EE. UU. la propina se añade al coste de la comida. En muchos sitios puedes elegir el porcentaje de la propina en la pantalla de pago. Puede que la «gratuity» o el «service charge» ya estén incluidos en la cuenta, así que compruébalo.',
           'Al dividir, decidan de antemano si la propina se reparte a partes iguales o en proporción a lo que comió cada uno.',
         ] },
+        { h: 'Nuestras cuentas: una cena de ¥48.000 para 8, pagada como en 4 países', p: [
+          'A partes iguales, al estilo japonés, salen ¥6.000 por persona. Si se añade un 18 % de propina, como en un restaurante de Estados Unidos, el total es ¥56.640, o ¥7.080 cada uno; con un 20 %, ¥7.200 cada uno.',
+          'Si 2 personas mayores pagan 1,5 partes, como suele pasar en Corea, ellas pagan ¥8.000 y las otras 6, ¥5.400. Si cada uno paga lo suyo, como es habitual en Alemania, depende de lo que se pida. La misma cena puede variar más de ¥1.000 por persona según cómo se pague.'
+        ] },
+        { h: 'Con amigos de fuera, decidirlo en la primera frase', p: [
+          'Con gente de otra cultura de pago, dejarlo claro al sentarse lo simplifica todo. «Shall we split it evenly?» o «Separate checks?» son formas sencillas de preguntarlo.',
+          'En países con propina, decir desde el principio «lo dividimos con la propina incluida» evita volver a hacer cuentas al final.'
+        ] },
       ],
       tips: [
         { h: 'En China, las aplicaciones ayudan a dividir', p: 'Las aplicaciones de pago chinas tienen funciones para dividir. Según las explicaciones, Alipay tiene una función «AA» y WeChat tiene una función de dividir dentro de los chats de grupo. Las aplicaciones reducen la barrera psicológica de dividir.' },
@@ -202,6 +238,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '¿Es de mala educación dividir la cuenta en el extranjero?', a: 'Depende del país y de la ocasión. En China puede evitarse dividir con alguien con quien no hay confianza. Si dudas, pregunta antes por su costumbre.' },
         { q: '¿Cómo se trata la propina al dividir?', a: 'Puedes repartirla a partes iguales o según lo que comió cada uno. Decidirlo de antemano facilita el pago.' },
+        { q: '¿Cómo se divide la cuenta en Corea?', a: 'Sigue pesando la costumbre de que pague la persona de más edad o quien invita, aunque se dice que dividir se está extendiendo entre los jóvenes. Depende de la relación, así que preguntar es lo más seguro.' },
       ],
       sources: ['Korea JoongAng Daily: «Yo me encargo. ¡Invito yo!»', 'Korea Times: la generación Z divide el coste exacto', 'eChineseLearning: cuándo pagar a medias (AA)', 'Berlin.de: la propina', 'JAL Card: la propina en EE. UU. (en japonés)'],
     },
@@ -224,6 +261,14 @@ export const PACK: LangPack = {
         { h: 'Una nota sobre su uso', p: [
           'En una conversación con extranjeros, decir «Let’s split the bill.» te permite no preocuparte por el origen de la expresión.',
         ] },
+        { h: 'Mensajes de ejemplo para cobrar en inglés', p: [
+          '«It comes to 3,800 yen each. Please pay me by Friday. Cash or PayPay is fine.» (Sale a tanto por persona; págame antes del viernes, en efectivo o por PayPay.)',
+          'Si los organizadores tienen descuento, añade el motivo para que nadie lo malinterprete: «The organizers pay a little less, so it is 4,300 yen for everyone else.»'
+        ] },
+        { h: '¿Cómo se dice en inglés un reparto escalonado?', p: [
+          'No hay una palabra única para un reparto en el que cada uno paga distinto. «Split it unevenly» o «split it by ratio» transmiten la idea.',
+          'Decir cuántas partes paga alguien, como en «The boss pays 1.5 shares.», es concreto y fácil de seguir.'
+        ] },
       ],
       tips: [
         { h: 'Hay otras expresiones inglesas para lo mismo', p: '«Split the bill» y «Let’s split it» significan simplemente dividir la cuenta y las entiende cualquiera. No usan «Dutch», así que no tienes que preocuparte por la etimología.' },
@@ -232,6 +277,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '¿«Going Dutch» es un insulto?', a: 'Una de las teorías sobre su origen es que se burlaba de los neerlandeses, así que a algunas personas les importa. No se conoce el origen real, de modo que «split the bill» es una alternativa segura.' },
         { q: '¿Desde cuándo se usa?', a: 'Se dice que el ejemplo más antiguo de «Dutch treat» es de un periódico estadounidense de 1873, y «go Dutch» tiene un registro de 1914.' },
+        { q: '¿Cuál es la expresión inglesa más común para dividir la cuenta?', a: '«Split the bill» es la más usada. «Go Dutch» también se entiende, aunque a algunos les suena algo anticuada.' },
       ],
       sources: ['Dictionary.com: going Dutch', 'Atlas Obscura: The Warlike Origins of «Going Dutch»', 'World Wide Words: Going Dutch'],
     },
@@ -253,6 +299,14 @@ export const PACK: LangPack = {
         { h: 'El «warikan» actual se remonta a unos 100 años', p: [
           'La palabra «warikan» se puede rastrear hasta registros de hace unos 100 años. Sin embargo, el año de primera aparición en el diccionario es «el ejemplo más antiguo confirmado», no necesariamente el año en que la palabra empezó a usarse. Puede que se usara antes.',
         ] },
+        { h: 'Contando años: cuánto tardó la palabra en acortarse', p: [
+          'Si se ponen en fila los primeros ejemplos de los diccionarios, pasaron 130 años de «warimae» (1737) a «warimae kanjo» (1867), y 58 de ahí a «warikan» (1925). En 2026, «warikan» cumple 101 años documentados.',
+          'Se ve cómo una palabra larga se va acortando con el uso. Hoy también se escribe a menudo en katakana.'
+        ] },
+        { h: 'Otras palabras para warikan y cuándo usarlas', p: [
+          'Para un reparto igual, «kinto-wari» o «atama-wari»; para pagar solo lo consumido, «jippi seisan» o «kakuji barai»; para importes distintos según el papel, «keisha warikan». Usar la palabra adecuada evita malentendidos.',
+          'En un aviso de cobro, un simple «warikan» se entiende casi siempre como «a partes iguales». Si los importes cambian, di «reparto escalonado» desde el principio.'
+        ] },
       ],
       tips: [
         { h: 'No se pudo confirmar la teoría de que viene de «dividir la cuenta»', p: 'A menudo se ve la explicación de que «warikan viene de “dividir la cuenta”», pero en lo que hemos revisado no encontramos ninguna afirmación que la respalde directamente. Los diccionarios dicen que es una abreviatura de «warimae kanjo».' },
@@ -261,6 +315,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '¿Dividir la cuenta es una costumbre exclusivamente japonesa?', a: 'No. El inglés tiene «going Dutch» y «split the bill». Pero quién paga cambia según el país.' },
         { q: '¿Qué significa «kan» en «warikan»?', a: 'Los diccionarios dicen que es la forma corta de «warimae kanjo», y se considera que la «kan» es la de «kanjo» (cuenta).' },
+        { q: '¿Qué otras palabras significan warikan?', a: '«Kinto-wari», «atama-wari», «kakuji barai», «jippi seisan» y «keisha warikan» son habituales. Elegir la que corresponde al método evita confusiones al cobrar.' },
       ],
       sources: ['MoneyForward: origen de «warikan» (presenta los años de primera aparición del Nihon Kokugo Daijiten; en japonés)'],
     },
@@ -283,6 +338,14 @@ export const PACK: LangPack = {
         { h: 'No empujes a beber', p: [
           'Hay muchos motivos para no beber: la constitución, conducir, la salud. Aunque no preguntes el motivo, ofrecer una opción «más barata» permite que quienes no beben participen a gusto.',
         ] },
+        { h: 'Nuestras cuentas: quien no bebe, con un 30 % de descuento o a mitad de precio', p: [
+          'Para una cena de ¥50.000 con 10 personas, redondeando a ¥100: con 1 persona que no bebe al 30 % de descuento, quienes beben pagan ¥5.200 y ella ¥3.600. Con 2, ¥5.400 y ¥3.700; con 3, ¥5.600 y ¥3.900.',
+          'A mitad de precio, con 2 que no beben salen ¥5.600 para quienes beben y ¥2.800 para ellas; con 3, ¥5.900 y ¥2.900. Si hay 3 o más que no beben, un 30 % de descuento en vez de la mitad deja el extra de quienes beben en unos ¥600 por cabeza.'
+        ] },
+        { h: 'Una línea para poner en el aviso', p: [
+          '«Quien no bebe paga ¥3.600 (se descuenta la parte de barra libre).» Poner juntos el importe y el motivo evita que nadie tenga que sacar el tema.',
+          'Cada uno tiene sus razones para no beber. Escribir solo «quien no bebe» permite elegir sin dar explicaciones.'
+        ] },
       ],
       tips: [
         { h: 'Más del 30 % estaba descontento con el pago en las cenas con bebida', p: 'En una encuesta de pring de 2018, más del 30 % de las personas estaba descontento con el pago en las cenas de empresa, y se comunicaron problemas como gente que se iba sin pagar.' },
@@ -291,6 +354,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '¿Cómo trato a quienes solo toman bebidas sin alcohol?', a: 'En un menú con bebida libre hay ejemplos de hacer algo más barato a quien solo toma bebidas sin alcohol. El organizador decide la diferencia y la escribe en la invitación.' },
         { q: '¿Y si el organizador es quien más bebe?', a: 'Piensa en el descuento del organizador por separado de las diferencias en lo que bebió cada uno. Escribir ambas cosas en la invitación facilita aceptarlo.' },
+        { q: '¿Quien no bebe paga lo mismo con barra libre?', a: 'Muchos restaurantes cobran el plan a todo el grupo, así que a menudo acaba siendo igual. Si te preocupa, los demás pueden cubrir un poco cada uno la parte de quien no bebe.' },
       ],
       sources: ['Mynavi News (7 de noviembre de 2026; en japonés)', 'pring: encuesta sobre el pago en las cenas de empresa (2018; en japonés)', 'eChineseLearning: cuándo pagar a medias (AA)'],
     },
@@ -316,6 +380,14 @@ export const PACK: LangPack = {
           'El plan básico nacional de Japón pide que no se insista en beber a quienes no suelen beber.',
           'El acoso con el alcohol puede darse aunque la persona no lo pretendiera, y obligar a beber ha provocado intoxicaciones etílicas agudas e incluso muertes. Preguntar primero por las bebidas sin alcohol ayuda a que quienes no beben estén tranquilos, y eso forma parte del trabajo del organizador.',
         ] },
+        { h: 'Tabla rápida: ¿cuántos gramos tiene una bebida?', p: [
+          'Con tamaños y graduaciones supuestos y la fórmula «ml × graduación × 0,8»: una caña mediana (350 ml, 5 %) son 14,0 g; un highball o un sour de limón (350 ml, 7 %), 19,6 g; un go de sake (180 ml, 15 %), 21,6 g; una copa de vino (120 ml, 12 %), 11,5 g.',
+          'Los tamaños y la graduación cambian según el bar, así que son cifras orientativas. Aun así, entre una cerveza y un sour hay 1,4 veces de diferencia.'
+        ] },
+        { h: '¿Con qué vaso se llega a 20 g?', p: [
+          'Tomando 20 g como referencia, son unas 1,4 cañas medianas, más o menos 1 highball o sour, y con el sake se supera en un solo go.',
+          'Tres o cuatro bebidas en un plan de barra libre de 2 horas suman unos 40 g, beba lo que beba. Ayuda que el organizador haga fácil pedir refrescos.'
+        ] },
       ],
       tips: [
         { h: '«Una bebida» puede contener 1,4 veces más', p: 'Con los mismos 500 ml, la cerveza al 5 % son 20 g y el chuhai al 7 % son 28 g. Como 28 ÷ 20 = 1,4, es 1,4 veces más alcohol. En una cena con bebida libre, fijarse en el grado y no en el número de vasos ayuda a no pasarse.' },
@@ -325,6 +397,7 @@ export const PACK: LangPack = {
         { q: '¿Cómo se calcula el alcohol puro?', a: 'Volumen (ml) × grado (%) ÷ 100 × 0,8. Por ejemplo, 500 ml de cerveza al 5 % son 20 g.' },
         { q: '¿Son 40 g para hombres y 20 g para mujeres cantidades seguras?', a: 'No. Son las medias diarias a partir de las cuales se dice que aumenta el riesgo de enfermedades relacionadas con el estilo de vida. No son una cantidad segura ni una tolerancia personal.' },
         { q: '¿Qué hago cuando alguien en la cena no bebe?', a: 'No le insistas en que beba y asegúrate de que haya bebidas sin alcohol. Los efectos dependen de la constitución, así que nunca obligues a nadie.' },
+        { q: '¿Cuánto alcohol puro tiene un highball?', a: 'Con 350 ml y 7 %, unos 19,6 g. Cambia según el tamaño del vaso y la graduación, así que tómalo como referencia.' },
       ],
       sources: ['Ministerio de Sanidad, Trabajo y Bienestar: guía para beber cuidando la salud (en japonés)'],
     },
@@ -350,6 +423,14 @@ export const PACK: LangPack = {
           'El método del resto mayor es conocido por un efecto extraño: aumentar el total puede hacer que baje la parte de un grupo (la «paradoja de Alabama»).',
           'Decidan y anuncien el método antes de repartir y no habrá discusiones después.',
         ] },
+        { h: 'Nuestras cuentas: 5 premios para equipos de 6, 3 y 1', p: [
+          'Con el método D\'Hondt, el equipo de 6 se lleva 4, el de 3 se lleva 1 y el de 1 se queda con 0. Con el de restos mayores queda 3, 2 y 0. Con las mismas personas, lo que recibe el equipo del medio cambia según el método.',
+          'D\'Hondt favorece un poco a los equipos grandes. Acordar el método antes evita quejas con el resultado.'
+        ] },
+        { h: 'Nuestras cuentas: repartir ¥900 sobrantes entre 3 departamentos', p: [
+          'Para departamentos de 12, 7 y 3 personas, repartimos nueve monedas de ¥100 según el número de personas. Tanto D\'Hondt como restos mayores dan ¥500, ¥300 y ¥100.',
+          'Repartir así, por proporción, convence más a los departamentos pequeños que un vago «lo que sobre, para la segunda ronda del equipo grande».'
+        ] },
       ],
       tips: [
         { h: 'D’Hondt lleva el nombre de un estudioso belga', p: 'El método lleva el nombre del jurista belga Victor D’Hondt. Se dice que lo propuso en 1899 y que se usó en las elecciones a la cámara baja de Bélgica al año siguiente.' },
@@ -358,6 +439,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '¿Qué es el método D’Hondt?', a: 'Se divide el número de cada grupo entre 1, 2, 3… y se reparte a los resultados más grandes. Se usa en las elecciones de representación proporcional de Japón.' },
         { q: '¿En qué se diferencia del método del resto mayor?', a: 'El del resto mayor divide por una cuota estándar, reparte los números enteros y da lo que queda a los restos más grandes. Los resultados pueden coincidir o no.' },
+        { q: '¿Qué se hace cuando la cuenta no sale exacta?', a: 'Lo normal es redondear a ¥100 o similar y decidir para qué es lo que sobra. Si eso se reparte entre varios grupos, sirven D\'Hondt y métodos parecidos.' },
       ],
       sources: ['Comisión Electoral de la Prefectura de Shimane: reparto de escaños por el método D’Hondt (en japonés)', 'Seijiyama: el método D’Hondt para los escaños proporcionales (en japonés)', 'All About: cómo se reparten los escaños proporcionales (en japonés)'],
     },
@@ -383,6 +465,14 @@ export const PACK: LangPack = {
           'Si solo se oye el importe, parece caro. Añadir una línea sobre el descuento del organizador o sobre para qué se usará el excedente hace que la gente lo acepte mejor.',
           'El «mensaje para los participantes» de Kanji Warikan (versión japonesa) escribe automáticamente el descuento del organizador, la unidad de redondeo y cuánto más que el coste se recauda.',
         ] },
+        { h: 'Nuestras cuentas: el máximo beneficio sin pasar de 1,2×', p: [
+          'Con 1 organizador y sin descuento, buscamos el mayor beneficio que deja a los demás en 1,2 veces el importe base o menos: ¥6.000 para ¥30.000 y 10 personas, ¥4.000 para ¥20.000 y 5, ¥10.000 para ¥50.000 y 10, y ¥20.000 para ¥100.000 y 20.',
+          'Siempre salió exactamente el 20 % del coste. «Beneficio del organizador hasta el 20 % del coste» es una regla práctica muy útil para fijar la cuota.'
+        ] },
+        { h: 'Cómo escribirlo para que nadie diga «nos cobraste de más»', p: [
+          'Añade el desglose entre paréntesis: «Cuota ¥3.300 (restaurante ¥30.000 + ¥3.000 por el trabajo del organizador, entre 10)».',
+          'Decirlo desde el principio es mucho más cómodo para todos que descubrir después lo que sobró.'
+        ] },
       ],
       tips: [
         { h: 'El mismo excedente pesa más con menos gente', p: 'Repartir un excedente de ¥3.000 entre 9 invitados son unos ¥333 cada uno, pero entre 4 son ¥750. En las fiestas pequeñas el mismo excedente da un múltiplo mayor, así que mira primero el múltiplo.' },
@@ -392,6 +482,7 @@ export const PACK: LangPack = {
         { q: '¿Hasta qué múltiplo es aceptable?', a: 'No hay un estándar fijo. Kanji Warikan muestra un aviso a partir de 1,2, pero es solo una orientación. Lo que importa es explicar el motivo de antemano.' },
         { q: '¿Qué es el precio base?', a: 'El coste total dividido entre el número total de personas. Kanji Warikan lo redondea hacia arriba a una unidad como ¥100 y lo usa para calcular el múltiplo.' },
         { q: '¿Cuánto excedente es normal?', a: 'No hay una cifra establecida. Calcula primero con excedente ¥0 y luego mira cuántas veces el precio base supone el recargo.' },
+        { q: '¿Cuánto puede cobrar el organizador por su trabajo?', a: 'No hay regla. En los cálculos de esta web, para que los demás no pasen de 1,2 veces el importe base, el beneficio tiene como tope el 20 % del coste.' },
       ],
       sources: ['Informe de la encuesta sobre cenas de empresa (pring, 2018, vía @Press; en japonés)'],
     },

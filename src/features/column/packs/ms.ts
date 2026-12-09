@@ -97,6 +97,15 @@ export const PACK: LangPack = {
           'Beritahu semua orang tentang diskaun sebelum mengutip, dengan sebab ringkas; ia akan lebih mudah diterima.',
           'Jika bezanya besar, sebahagian orang akan rasa tidak adil. Selepas diskaun, semak berapa kali ganda jumlah asas yang dibayar oleh orang lain. Kanji Warikan memaparkan nisbah ini dalam keputusan.',
         ] },
+        { h: 'Kiraan kami: berapa lebih yang dibayar orang lain jika penganjur bayar separuh atau percuma?', p: [
+          'Kami mengira dengan kalkulator laman ini satu majlis ¥4,000 seorang (jumlah = ¥4,000 × bilangan orang) dengan 1 penganjur, dibundarkan ke atas kepada ¥100.',
+          'Apabila penganjur bayar separuh, yang lain membayar ¥4,600 bagi 4 orang (1.15×), ¥4,400 bagi 6 (1.10×), ¥4,300 bagi 10 (1.07×) dan ¥4,200 bagi 20 (1.05×). Apabila penganjur percuma: ¥5,400 bagi 4 (1.35×), ¥4,800 bagi 6 (1.20×), ¥4,500 bagi 10 (1.13×) dan ¥4,300 bagi 20 (1.07×).',
+          'Bezanya benar-benar terasa dalam kumpulan kecil. Melebihi 10 orang, walaupun penganjur percuma, setiap orang hanya menambah kira-kira ¥500.'
+        ] },
+        { h: 'Panduan kami: melepasi 1.2×, tukar cara diskaun', p: [
+          'Dalam angka di atas, penganjur percuma menyebabkan orang lain mencapai 1.2 kali jumlah asas apabila kumpulan 6 orang atau kurang. Pada tahap itu, wajarlah ada yang rasa agak mahal.',
+          'Tukar percuma kepada separuh harga, atau bahagikan peranan penganjur kepada 2 orang. Membuat keputusan sambil melihat angka "berapa kali jumlah asas" dalam keputusan menjadikan perbincangan jauh lebih mudah.'
+        ] },
       ],
       tips: [
         { h: '«Warikan» ialah singkatan «warimae kanjo»', p: 'Kamus menyatakan «warikan» ialah singkatan «warimae kanjo». Contoh pertama yang disahkan dalam Nihon Kokugo Daijiten dikatakan 1737 untuk «warimae», 1867 untuk «warimae kanjo» dan 1925 untuk «warikan». Jadi perkataan ini lebih tua daripada era Showa.' },
@@ -106,6 +115,7 @@ export const PACK: LangPack = {
         { q: 'Mulai berapa orang pembahagian berperingkat boleh dibuat?', a: 'Mulai 2 orang. Semakin ramai orang, semakin kecil bahagian diskaun yang ditanggung setiap orang.' },
         { q: 'Berapakah diskaun untuk penganjur?', a: 'Tiada peraturan. Separuh atau percuma ialah contoh biasa, tetapi putuskan bersama peserta.' },
         { q: 'Apa yang dilakukan dengan wang baki pembundaran ke atas?', a: 'Putuskan sebelum mengutip. Boleh dibawa ke acara seterusnya atau dibiarkan pada penganjur.' },
+        { q: 'Bolehkah pembahagian berperingkat dikira dengan aplikasi atau alat dalam talian?', a: 'Boleh. Dalam Kanji Warikan anda masukkan kos, bilangan orang dan diskaun penganjur, lalu ia mengira bahagian tetamu dan penganjur, dibundarkan kepada ¥100 atau seumpamanya. Tanpa pendaftaran.' },
       ],
       sources: ['MoneyForward: asal-usul perkataan «warikan» (menyatakan tahun kemunculan pertama daripada Nihon Kokugo Daijiten; dalam bahasa Jepun)'],
     },
@@ -131,6 +141,14 @@ export const PACK: LangPack = {
         { h: '5. Serahkan pengiraan dan rekod kepada alat', p: [
           'Pembahagian berperingkat dan diskaun mudah silap jika dikira dengan tangan. Kalkulator memberi jawapan dengan cepat dan betul. Jika anda menyimpan siapa membayar berapa dalam «Halaman Saya», anda boleh melihatnya semula lain kali.',
         ] },
+        { h: 'Kiraan kami: berapa banyak baki bertambah jika pembundaran lebih besar?', p: [
+          'Bagi kumpulan 10 orang, kami mengira semua kos dari ¥20,000 hingga ¥60,000 dengan langkah ¥10 (tanpa diskaun, bundar ke atas). Purata baki ialah ¥45 dengan unit ¥10, ¥495 dengan ¥100, ¥2,494 dengan ¥500 dan ¥4,994 dengan ¥1,000.',
+          'Bagi 20 orang, purata ¥995 dengan ¥100 dan ¥9,994 dengan ¥1,000. Secara kasar, purata baki ialah "bilangan orang × unit ÷ 2". Unit ¥1,000 memudahkan wang baki, tetapi lebihan boleh menghampiri ¥10,000, jadi tetapkan dahulu kegunaannya.'
+        ] },
+        { h: 'Helah kecil: jumlah berakhir 500 hanya perlu satu syiling baki', p: [
+          'Jika semua membayar dengan wang kertas ¥1,000, ¥3,300 atau ¥4,300 perlukan baki ¥700: 3 syiling (satu ¥500 dan dua ¥100). ¥3,400 perlukan 2. ¥3,500 atau ¥4,500 cukup satu syiling ¥500.',
+          'Bagi 10 orang, cukup sediakan 10 syiling ¥500. Jika bajet agak longgar, membundarkan kepada ¥500 wajar dipertimbangkan.'
+        ] },
       ],
       tips: [
         { h: 'Mengutip tanpa tunai masih tabiat golongan minoriti', p: 'Dalam tinjauan Ateam 2022 (berumur 15 tahun ke atas, 645 jawapan), 25.4% pernah membayar tanpa tunai semasa menyerahkan wang kepada pengutip — kira-kira 1 daripada 4 orang. Cara yang paling biasa ialah pindahan individu melalui PayPay.' },
@@ -139,6 +157,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Lebih baik kutip lebih awal atau pada hari itu?', a: 'Untuk kumpulan besar, mengutip lebih awal melalui pindahan mungkin lebih mudah. Untuk kumpulan kecil, pada hari itu pun boleh. Pilih mengikut suasana acara.' },
         { q: 'Bagaimana jika ada yang tidak membayar?', a: 'Bertenang dan hubungi orang itu secara peribadi. Menunjukkan pecahan jumlah membantu.' },
+        { q: 'Apakah cara paling mudah mengutip yuran?', a: 'Umumkan jumlahnya lebih awal dan kutip di kaunter masuk, atau minta mereka hantar lebih awal melalui aplikasi pembayaran. Kedua-duanya, dengan pembundaran kepada ¥100 atau seumpamanya, mengurangkan wang baki.' },
       ],
       sources: ['Ateam: tinjauan bahagi bil tanpa tunai (Jun 2022; dalam bahasa Jepun)', 'SoftBank News (29 Januari 2024; dalam bahasa Jepun)', 'Forbes JAPAN: «Lebih 80% pembahagian bil masih tunai» (dalam bahasa Jepun)', 'Curythm: menangani baki, perbandingan 4 kaedah (dalam bahasa Jepun)'],
     },
@@ -162,6 +181,14 @@ export const PACK: LangPack = {
         { h: 'Beritahu lebih awal', p: [
           'Terangkan sebab jumlah itu kepada pengurus mahupun junior lebih awal. Mengetahuinya semasa bil tiba menyukarkan orang membayar dengan rela.',
         ] },
+        { h: 'Kiraan kami: bos bayar 1.5×, yang lain hanya jimat ¥200', p: [
+          'Bagi makan malam ¥40,000 untuk 10 orang dengan 1 bos, asasnya ¥4,000 seorang. Pada 1.5× bos membayar ¥5,800 dan yang lain ¥3,800; pada 2× ¥7,300 dan ¥3,700; pada 3× ¥10,000 dan ¥3,400.',
+          'Bos membayar ¥1,800 lebih, tetapi setiap orang lain hanya jimat ¥200. Dengan 5 orang jimatnya ¥300, dengan 20 orang ¥100. Dalam kumpulan besar, tambahan daripada bos lebih kepada isyarat budi daripada potongan harga, dan itu mengubah cara memintanya.'
+        ] },
+        { h: 'Ucapkan terima kasih atas hasilnya, bukan jumlahnya', p: [
+          'Sekadar "terima kasih kerana bayar lebih" kedengaran agak formal. Ayat seperti "terima kasih kepada tuan/puan, ahli baharu hanya bayar ¥3,800 dan yang tahun kedua dapat hadir dengan selesa" lebih menyentuh.',
+          'Melakukannya dalam 2 peluang juga baik: beberapa patah kata daripada penganjur di akhir majlis, kemudian mesej keesokan harinya.'
+        ] },
       ],
       tips: [
         { h: 'Cara yang paling biasa membayar jamuan syarikat ialah bahagi sama rata', p: 'Dalam tinjauan Basement Ups, jamuan syarikat dibayar begini: bahagi sama rata 37%, ditanggung syarikat 27%, yang lebih tua membayar 21% (artikel yang memperkenalkannya tidak menyatakan tarikh). «Bos bayar untuk semua» bukan corak utama.' },
@@ -170,6 +197,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Berapa kali ganda biasanya dibayar oleh pegawai atasan?', a: 'Tiada angka piawai. Ada contoh seperti ×1.2–1.5, tetapi ikutlah amalan syarikat anda.' },
         { q: 'Adakah Kanji Warikan menyokong pengganda?', a: 'Kanji Warikan membolehkan anda menetapkan diskaun penganjur dan lebihan. Ia juga memaparkan berapa kali ganda jumlah asas yang dibayar oleh orang lain.' },
+        { q: 'Bagaimana meminta bos membayar lebih?', a: 'Biasanya penganjur bertanya lebih awal: "Bolehkah tuan/puan menyumbang sedikit lebih kali ini?" Mencadangkan nisbah atau jumlah memudahkan keputusan.' },
       ],
       sources: ['Financial Field: «Orang bawahan saya menjadi bos saya…» (tinjauan Basement Ups; dalam bahasa Jepun)', 'Mynavi News: «Adakah anda mahu dibelanja oleh pegawai atasan?» (2017; dalam bahasa Jepun)'],
     },
@@ -194,6 +222,14 @@ export const PACK: LangPack = {
           'Di restoran Amerika, tip ditambah pada harga makanan. Banyak tempat membolehkan anda memilih peratusan tip pada skrin pembayaran. «Gratuity» atau «service charge» mungkin sudah termasuk dalam bil, jadi semaklah.',
           'Semasa berkongsi, putuskan dahulu sama ada tip dibahagi sama rata atau mengikut apa yang dimakan setiap orang.',
         ] },
+        { h: 'Kiraan kami: makan malam ¥48,000 untuk 8 orang, dibayar cara 4 negara', p: [
+          'Dibahagi sama rata cara Jepun, ¥6,000 seorang. Ditambah tip 18% seperti di restoran Amerika, jumlahnya ¥56,640 atau ¥7,080 seorang; dengan 20%, ¥7,200 seorang.',
+          'Jika 2 orang senior membayar 1.5 bahagian seperti yang kerap berlaku di Korea, mereka membayar ¥8,000 dan 6 yang lain ¥5,400. Jika masing-masing membayar pesanan sendiri seperti di Jerman, ia bergantung pada pesanan. Hidangan yang sama boleh berbeza lebih ¥1,000 seorang bergantung pada cara membayar.'
+        ] },
+        { h: 'Dengan rakan dari luar negara, putuskan dalam ayat pertama', p: [
+          'Dengan orang dari budaya pembayaran berbeza, bersetuju sebaik duduk memudahkan semuanya. "Shall we split it evenly?" atau "Separate checks?" ialah cara mudah bertanya.',
+          'Di negara yang mengamalkan tip, sebut awal-awal "kita bahagi termasuk tip" supaya tidak perlu mengira semula di akhir.'
+        ] },
       ],
       tips: [
         { h: 'Di China, aplikasi membantu membahagi bil', p: 'Aplikasi pembayaran China mempunyai ciri bahagi bil. Menurut penjelasan, Alipay mempunyai fungsi «AA» dan WeChat mempunyai fungsi bahagi bil dalam sembang kumpulan. Aplikasi merendahkan halangan psikologi untuk berkongsi.' },
@@ -202,6 +238,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Adakah berkongsi bil biadab di luar negara?', a: 'Bergantung pada negara dan keadaan. Di China, berkongsi dengan orang yang tidak rapat boleh dielakkan. Jika ragu, tanya dahulu adat di sana.' },
         { q: 'Bagaimana menangani tip semasa berkongsi?', a: 'Anda boleh membahaginya sama rata atau mengikut apa yang dimakan. Memutuskannya lebih awal menjadikan pembayaran lebih lancar.' },
+        { q: 'Bagaimana orang Korea membahagi bil?', a: 'Kebiasaan yang lebih tua atau yang mengajak membayar masih kuat, tetapi dikatakan membahagi bil semakin biasa dalam kalangan muda. Bergantung pada hubungan, jadi bertanya ialah pilihan paling selamat.' },
       ],
       sources: ['Korea JoongAng Daily: «I’ll get it. My treat!»', 'Korea Times: Gen Z membahagi kos tepat', 'eChineseLearning: bila membayar «AA» (berkongsi bil)', 'Berlin.de: tip', 'JAL Card: tip di AS (dalam bahasa Jepun)'],
     },
@@ -224,6 +261,14 @@ export const PACK: LangPack = {
         { h: 'Catatan tentang penggunaan', p: [
           'Semasa bercakap dengan orang asing, anda boleh berkata «Let’s split the bill.» tanpa perlu memikirkan asal ungkapan itu.',
         ] },
+        { h: 'Contoh mesej mengutip wang dalam bahasa Inggeris', p: [
+          '"It comes to 3,800 yen each. Please pay me by Friday. Cash or PayPay is fine." (Sekian seorang; bayar kepada saya sebelum Jumaat, tunai atau PayPay.)',
+          'Jika penganjur mendapat diskaun, tambah sebabnya supaya tiada salah faham: "The organizers pay a little less, so it is 4,300 yen for everyone else."'
+        ] },
+        { h: 'Apakah bahasa Inggeris untuk pembahagian berperingkat?', p: [
+          'Tiada satu perkataan untuk pembahagian yang jumlahnya berbeza bagi setiap orang. "Split it unevenly" atau "split it by ratio" sudah menyampaikan maksudnya.',
+          'Menyebut berapa bahagian yang dibayar seseorang, seperti "The boss pays 1.5 shares.", jelas dan mudah difahami.'
+        ] },
       ],
       tips: [
         { h: 'Ada ungkapan bahasa Inggeris lain untuk perkara yang sama', p: '«Split the bill» dan «Let’s split it» hanya bermaksud membahagi bil dan difahami oleh semua orang. Ia tidak mengandungi «Dutch», jadi anda tidak perlu bimbang tentang etimologi.' },
@@ -232,6 +277,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Adakah «Going Dutch» satu hinaan?', a: 'Salah satu teori asal mengatakan ungkapan ini mengejek orang Belanda, jadi sesetengah orang berhati-hati. Asal sebenar tidak diketahui, jadi «split the bill» ialah alternatif yang selamat.' },
         { q: 'Sejak bila ia digunakan?', a: 'Contoh tertua «Dutch treat» dikatakan daripada akhbar Amerika 1873, dan «go Dutch» direkodkan pada 1914.' },
+        { q: 'Apakah ungkapan Inggeris paling biasa untuk berkongsi bil?', a: '"Split the bill" paling banyak digunakan. "Go Dutch" juga difahami, tetapi ada yang merasakannya agak lapuk.' },
       ],
       sources: ['Dictionary.com: going Dutch', 'Atlas Obscura: The Warlike Origins of «Going Dutch»', 'World Wide Words: Going Dutch'],
     },
@@ -253,6 +299,14 @@ export const PACK: LangPack = {
         { h: '«Warikan» hari ini berasal sekitar 100 tahun lalu', p: [
           'Perkataan «warikan» boleh dijejaki kepada rekod berusia sekitar 100 tahun. Namun, tahun kemunculan pertama dalam kamus ialah «contoh tertua yang disahkan», belum tentu tahun perkataan itu mula digunakan. Mungkin ia sudah digunakan lebih awal.',
         ] },
+        { h: 'Mengira tahun: berapa lama perkataan ini memendek', p: [
+          'Jika contoh terawal dalam kamus disusun, dari "warimae" (1737) ke "warimae kanjo" (1867) mengambil 130 tahun, kemudian 58 tahun hingga "warikan" (1925). Pada 2026, "warikan" berusia 101 tahun dalam rekod.',
+          'Kelihatan perkataan panjang menjadi pendek kerana kerap digunakan. Kini ia juga sering ditulis dalam katakana.'
+        ] },
+        { h: 'Perkataan lain untuk warikan dan bila menggunakannya', p: [
+          'Untuk sama rata, "kinto-wari" atau "atama-wari"; untuk bayar apa yang dimakan sahaja, "jippi seisan" atau "kakuji barai"; untuk jumlah berbeza mengikut peranan, "keisha warikan". Perkataan yang tepat mengelakkan salah faham.',
+          'Dalam mesej kutipan, "warikan" sahaja biasanya difahami sebagai "sama rata". Jika jumlahnya berbeza, tulis "pembahagian berperingkat" dari awal.'
+        ] },
       ],
       tips: [
         { h: 'Teori bahawa ia berasal daripada «membahagi bil» tidak dapat disahkan', p: 'Sering ditemui penjelasan bahawa «warikan berasal daripada “membahagi bil”», tetapi dalam skop yang kami semak, kami tidak menemui kenyataan yang menyokongnya secara langsung. Kamus menyebutnya singkatan «warimae kanjo».' },
@@ -261,6 +315,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Adakah berkongsi bil adat yang khusus untuk Jepun?', a: 'Tidak. Bahasa Inggeris ada «going Dutch» dan «split the bill». Namun siapa yang membayar berbeza mengikut negara.' },
         { q: 'Apakah maksud «kan» dalam «warikan»?', a: 'Kamus menyatakan ia bentuk ringkas «warimae kanjo», dan «kan» dianggap daripada «kanjo» (bil).' },
+        { q: 'Apakah perkataan lain yang bermaksud warikan?', a: '"Kinto-wari", "atama-wari", "kakuji barai", "jippi seisan" dan "keisha warikan" biasa digunakan. Memilih perkataan mengikut kaedah mengelakkan kekeliruan semasa mengutip.' },
       ],
       sources: ['MoneyForward: asal-usul perkataan «warikan» (menyatakan tahun kemunculan pertama daripada Nihon Kokugo Daijiten; dalam bahasa Jepun)'],
     },
@@ -283,6 +338,14 @@ export const PACK: LangPack = {
         { h: 'Jangan memaksa sesiapa minum', p: [
           'Ada banyak sebab untuk tidak minum: keadaan badan, memandu, kesihatan. Walaupun tidak bertanya sebabnya, menawarkan pilihan yang «lebih murah» membantu yang tidak minum menyertai dengan selesa.',
         ] },
+        { h: 'Kiraan kami: yang tidak minum diberi diskaun 30% atau separuh harga', p: [
+          'Bagi makan malam ¥50,000 untuk 10 orang, dibundarkan kepada ¥100: dengan 1 orang yang tidak minum pada diskaun 30%, yang minum membayar ¥5,200 dan dia ¥3,600. Dengan 2 orang, ¥5,400 dan ¥3,700; dengan 3, ¥5,600 dan ¥3,900.',
+          'Separuh harga dengan 2 orang yang tidak minum bermakna ¥5,600 untuk yang minum dan ¥2,800 untuk mereka; dengan 3, ¥5,900 dan ¥2,900. Jika yang tidak minum 3 orang atau lebih, diskaun 30% dan bukannya separuh mengekalkan tambahan yang minum sekitar ¥600 seorang.'
+        ] },
+        { h: 'Satu baris untuk mesej makluman', p: [
+          '"Yang tidak minum membayar ¥3,600 (bahagian minuman sepuasnya ditolak)." Menulis jumlah dan sebabnya bersama memastikan tiada siapa perlu membangkitkan perkara itu sendiri.',
+          'Setiap orang ada sebab sendiri untuk tidak minum. Cukup tulis "yang tidak minum" supaya boleh memilih tanpa menjelaskan.'
+        ] },
       ],
       tips: [
         { h: 'Lebih 30% tidak berpuas hati dengan pembayaran di majlis minum', p: 'Dalam tinjauan pring 2018, lebih 30% orang tidak berpuas hati dengan cara pembayaran jamuan syarikat, dan masalah seperti orang pulang tanpa membayar dilaporkan.' },
@@ -291,6 +354,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Bagaimana melayan yang hanya minum minuman tanpa alkohol?', a: 'Pada set minum sepuas-puasnya, ada contoh yang hanya minum tanpa alkohol membayar sedikit kurang. Penganjur menentukan bezanya dan menulisnya dalam jemputan.' },
         { q: 'Bagaimana jika penganjur yang paling banyak minum?', a: 'Pertimbangkan diskaun penganjur berasingan daripada perbezaan banyaknya minum. Menulis kedua-duanya dalam jemputan menjadikannya lebih mudah diterima.' },
+        { q: 'Adakah yang tidak minum membayar sama dalam pakej minuman sepuasnya?', a: 'Banyak restoran mengenakan pakej kepada semua orang, jadi selalunya sama. Jika terasa kurang adil, yang lain boleh menanggung sedikit demi sedikit bahagian yang tidak minum.' },
       ],
       sources: ['Mynavi News (7 November 2026; dalam bahasa Jepun)', 'pring: tinjauan pembayaran jamuan syarikat (2018; dalam bahasa Jepun)', 'eChineseLearning: bila membayar «AA» (berkongsi bil)'],
     },
@@ -316,6 +380,14 @@ export const PACK: LangPack = {
           'Pelan asas kebangsaan Jepun meminta supaya orang yang biasanya tidak minum tidak didesak untuk minum.',
           'Gangguan berkaitan alkohol boleh berlaku tanpa niat, dan memaksa minum telah menyebabkan keracunan alkohol akut malah kematian. Bertanya tentang minuman tanpa alkohol dahulu menenangkan yang tidak minum, dan itu sebahagian daripada tugas penganjur.',
         ] },
+        { h: 'Jadual pantas: berapa gram dalam satu minuman?', p: [
+          'Dengan isipadu dan kekuatan yang diandaikan serta rumus "ml × kekuatan × 0.8": bir draf sederhana (350 ml, 5%) 14.0 g, highball atau lemon sour (350 ml, 7%) 19.6 g, satu go sake (180 ml, 15%) 21.6 g, segelas wain (120 ml, 12%) 11.5 g.',
+          'Isipadu dan kekuatan berbeza mengikut tempat, jadi ini angka anggaran. Namun, bir dan sour sudah berbeza 1.4 kali.'
+        ] },
+        { h: 'Pada gelas keberapa mencapai 20 g?', p: [
+          'Dengan 20 g sebagai garis, itu kira-kira 1.4 bir sederhana, lebih kurang 1 highball atau sour, dan sake melepasinya dalam satu go sahaja.',
+          'Tiga atau empat minuman dalam pakej minuman sepuasnya 2 jam menjadi sekitar 40 g, apa pun minumannya. Ia membantu jika penganjur memudahkan pesanan minuman tanpa alkohol.'
+        ] },
       ],
       tips: [
         { h: '«Satu minuman» boleh mengandungi 1.4 kali ganda lebih banyak', p: 'Pada 500 ml yang sama, bir 5% ialah 20 g dan chuhai 7% ialah 28 g. Memandangkan 28 ÷ 20 = 1.4, alkoholnya 1.4 kali ganda lebih banyak. Pada majlis minum sepuas-puasnya, melihat kandungan dan bukan bilangan gelas membantu mengelakkan berlebihan.' },
@@ -325,6 +397,7 @@ export const PACK: LangPack = {
         { q: 'Bagaimana mengira alkohol tulen?', a: 'Isi padu (ml) × kandungan (%) ÷ 100 × 0.8. Contohnya, 500 ml bir 5% ialah 20 g.' },
         { q: 'Adakah 40 g untuk lelaki dan 20 g untuk wanita jumlah yang selamat?', a: 'Tidak. Itu purata harian yang apabila dicapai atau dilebihi, risiko penyakit berkaitan gaya hidup dikatakan meningkat. Ia bukan jumlah yang selamat dan bukan toleransi peribadi.' },
         { q: 'Apa yang perlu dilakukan jika ada yang tidak minum di majlis?', a: 'Jangan mendesaknya minum dan sediakan minuman tanpa alkohol. Kesannya berbeza mengikut keadaan badan, jadi jangan memaksa sesiapa.' },
+        { q: 'Berapa alkohol tulen dalam satu highball?', a: 'Pada 350 ml dan 7%, kira-kira 19.6 g. Ia berubah mengikut saiz gelas dan kekuatan, jadi anggap sebagai anggaran.' },
       ],
       sources: ['Kementerian Kesihatan, Buruh dan Kebajikan: panduan minum dengan mengambil kira kesihatan (dalam bahasa Jepun)'],
     },
@@ -350,6 +423,14 @@ export const PACK: LangPack = {
           'Kaedah baki terbesar terkenal dengan kesan yang pelik: menambah jumlah boleh mengurangkan bahagian sesuatu kumpulan («paradoks Alabama»).',
           'Putuskan dan umumkan kaedah sebelum mengagih, maka tiada pertikaian kemudian.',
         ] },
+        { h: 'Kiraan kami: 5 hadiah untuk pasukan 6, 3 dan 1 orang', p: [
+          'Dengan kaedah D’Hondt, pasukan 6 orang mendapat 4, pasukan 3 orang 1, dan pasukan 1 orang 0. Dengan kaedah baki terbesar hasilnya 3, 2 dan 0. Dengan bilangan orang yang sama, bahagian pasukan tengah berubah mengikut kaedah.',
+          'D’Hondt sedikit memihak kepada pasukan besar. Bersetuju tentang kaedah lebih awal mengurangkan rungutan terhadap keputusan.'
+        ] },
+        { h: 'Kiraan kami: membahagi baki ¥900 kepada 3 jabatan', p: [
+          'Bagi jabatan berisi 12, 7 dan 3 orang, kami membahagi sembilan syiling ¥100 mengikut bilangan orang. D’Hondt dan baki terbesar sama-sama memberi ¥500, ¥300 dan ¥100.',
+          'Membahagi secara berkadar begini lebih meyakinkan jabatan kecil daripada sekadar "baki untuk sesi kedua pasukan besar".'
+        ] },
       ],
       tips: [
         { h: 'D’Hondt dinamakan sempena seorang sarjana Belgium', p: 'Kaedah ini dinamakan sempena ahli undang-undang Belgium Victor D’Hondt. Beliau dikatakan mencadangkannya pada 1899 dan tahun berikutnya ia digunakan dalam pilihan raya dewan rendah Belgium.' },
@@ -358,6 +439,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Apakah kaedah D’Hondt?', a: 'Bahagikan jumlah setiap kumpulan dengan 1, 2, 3 … lalu beri kepada hasil terbesar. Ia digunakan dalam pilihan raya perwakilan berkadar di Jepun.' },
         { q: 'Apa bezanya dengan kaedah baki terbesar?', a: 'Baki terbesar membahagi dengan kuota piawai, mengagih nombor bulatnya, kemudian memberi baki kepada baki terbesar. Hasilnya boleh sama atau berbeza.' },
+        { q: 'Apa yang dibuat jika bil tidak terbahagi sama rata?', a: 'Biasanya dibundarkan kepada ¥100 atau seumpamanya, kemudian ditetapkan kegunaan baki. Jika baki dibahagi kepada beberapa kumpulan, D’Hondt dan kaedah serupa boleh digunakan.' },
       ],
       sources: ['Suruhanjaya Pilihan Raya Wilayah Shimane: pengagihan kerusi dengan kaedah D’Hondt (dalam bahasa Jepun)', 'Seijiyama: kaedah D’Hondt untuk kerusi berkadar (dalam bahasa Jepun)', 'All About: cara kerusi berkadar diagihkan (dalam bahasa Jepun)'],
     },
@@ -383,6 +465,14 @@ export const PACK: LangPack = {
           'Jika hanya mendengar jumlahnya, ia terasa mahal. Menambah satu baris tentang diskaun penganjur atau untuk apa lebihan digunakan menjadikannya lebih mudah diterima.',
           '«Mesej untuk peserta» dalam Kanji Warikan (versi Jepun) menulis secara automatik diskaun penganjur, unit pembundaran dan berapa banyak lebih daripada kos yang dikutip.',
         ] },
+        { h: 'Kiraan kami: keuntungan tertinggi yang kekal dalam 1.2×', p: [
+          'Dengan 1 penganjur tanpa diskaun, kami mencari keuntungan terbesar yang membuat yang lain membayar paling banyak 1.2 kali jumlah asas: ¥6,000 bagi ¥30,000 dan 10 orang, ¥4,000 bagi ¥20,000 dan 5, ¥10,000 bagi ¥50,000 dan 10, serta ¥20,000 bagi ¥100,000 dan 20.',
+          'Setiap kali hasilnya tepat 20% daripada kos. "Keuntungan penganjur sehingga 20% daripada kos" ialah panduan praktikal untuk menetapkan yuran.'
+        ] },
+        { h: 'Cara menulis supaya tiada yang kata "awak ambil terlalu banyak"', p: [
+          'Tambahkan pecahannya dalam kurungan: "Yuran ¥3,300 (restoran ¥30,000 + ¥3,000 untuk penat lelah penganjur, dibahagi 10)".',
+          'Menyebutnya dari awal jauh lebih selesa bagi semua daripada baki yang diketahui kemudian.'
+        ] },
       ],
       tips: [
         { h: 'Lebihan yang sama lebih berat jika orang lebih sedikit', p: 'Membahagi lebihan ¥3,000 kepada 9 tetamu ialah kira-kira ¥333 seorang, tetapi kepada 4 orang ialah ¥750. Pada majlis kecil, lebihan yang sama menghasilkan gandaan lebih besar; jadi lihat gandaan dahulu.' },
@@ -392,6 +482,7 @@ export const PACK: LangPack = {
         { q: 'Sehingga gandaan berapa masih boleh diterima?', a: 'Tiada piawaian tetap. Kanji Warikan memaparkan nota dari 1.2, tetapi itu hanya panduan. Yang penting ialah menerangkan sebabnya lebih awal.' },
         { q: 'Apakah harga asas?', a: 'Jumlah kos dibahagi jumlah bilangan orang. Kanji Warikan membundarkannya ke atas kepada unit seperti ¥100 dan menggunakannya untuk mengira gandaan.' },
         { q: 'Berapa lebihan yang biasa?', a: 'Tiada nilai tetap. Kira dahulu dengan lebihan ¥0, kemudian lihat berapa kali ganda harga asas tambahan itu.' },
+        { q: 'Berapa yang boleh diambil penganjur untuk penat lelahnya?', a: 'Tiada peraturan. Menurut kiraan laman ini, supaya yang lain membayar paling banyak 1.2 kali jumlah asas, had atas keuntungan ialah 20% daripada kos.' },
       ],
       sources: ['Laporan tinjauan majlis minum syarikat (pring, 2018, melalui @Press; dalam bahasa Jepun)'],
     },
