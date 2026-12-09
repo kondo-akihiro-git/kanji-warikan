@@ -123,7 +123,7 @@ $('settings-form').addEventListener('submit', async (e) => {
     expense: digits(sf('s-expense').value) || 0, people: digits(sf('s-people').value), organizers: digits(sf('s-org').value), discount: digits(sf('s-disc').value),
     currency: sf('s-cur').value, profitMode: sf('s-mode').value, profit: digits(sf('s-profit').value), unit: Number(sf('s-unit').value), warnFrom: Number(sf('s-warn').value),
   });
-  $('s-msg').textContent = r.ok ? '保存しました。計算ページを開くと反映されます。' : '入力を確認してください(総人数は2人以上、幹事の人数は総人数より少なく、割引は0〜100)。';
+  $('s-msg').textContent = r.ok ? '保存しました。計算ページを開くと反映されます。' : '入力を確認してください(総人数は2人以上、幹事の人数は総人数より少なく、割引は0〜100%)。';
 });
 $('s-reset').addEventListener('click', async () => {
   await api('DELETE', '/api/settings');

@@ -13,8 +13,8 @@ const bar = (pct: number, color: string) => {
   b.style.background = color;
   return h('div', 'bar-o', b);
 };
-const row = (label: string, value: string, pct: number, color: string) =>
-  h('div', 'an-row', h('span', 'an-l', label), bar(pct, color), h('span', 'an-v', value));
+const row = (label: string, value: string, pct: number, color: string, cls = '') =>
+  h('div', `an-row${cls}`, h('span', 'an-l', label), bar(pct, color), h('span', 'an-v', value));
 const card = (l: string, v: string) => h('div', 'stat', h('span', '', l), h('b', '', v));
 const none = () => h('p', 'note', 'まだ集金済みの記録がありません。「記録した飲み会」で、実際に集金したものに「集金した」のチェックを入れると、ここに出ます。');
 
@@ -106,7 +106,7 @@ export async function renderAnalysis(all: Ev[], el: AnEls): Promise<void> {
   const rm = Math.max(0.0001, ...rated.map((x) => x.r));
   if (!rated.length) el.rate.append(none());
   else el.rate.append(h('p', 'note', '利益率 = 利益 ÷ 費用。費用より何%多く集めたかを、高い順に5件まで表示します。'));
-  for (const { e, r } of rated) el.rate.append(row(`${e.date.slice(5)} ${e.name}`, `${(r * 100).toFixed(1)}%`, (r / rm) * 100, 'var(--c-guest)'));
+  for (const { e, r } of rated) el.rate.append(row(`${e.date.slice(5)} ${e.name}`, `${(r * 100).toFixed(1)}%`, (r / rm) * 100, 'var(--c-guest)', ' full'));
 
   el.price.textContent = '';
   if (!evs.length) el.price.append(none());
