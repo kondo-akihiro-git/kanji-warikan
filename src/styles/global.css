@@ -473,3 +473,7 @@ body:has(.acct[data-loading]) footer.site{visibility:hidden}
 .usual{list-style:none;margin:0;padding:0}
 .usual-i{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0}
 .usual-i .chip{width:auto;flex:none;padding:0 12px;height:34px;font-size:.8rem}
+/* 計算フォームの数字の大きさをそろえる(入力欄・選択・人数・利益/割引のボタン) */
+#f input[type=text],#f .sel select{font-size:1.05rem}
+#f .stepper input,#f .stepper output{font-size:1.1rem}
+#f .opts .chip,#f .opts .ctl,#f .opts.c5 .chip,#f .opts.c5 .ctl,#f .opts.c6 .chip,#f .opts.c6 .ctl{font-size:1rem}
