@@ -141,7 +141,7 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await page.click('#mail-test');
   await expect(page.locator('#mail-msg')).toContainText('送信しました');
   await page.click('[data-tab="access"]');
-  await expect(page.locator('#ac-stats')).toContainText('アクセス(24時間)');
+  await expect(page.locator('#ac-stats')).toContainText('通信(24時間)');
   await expect(page.locator('#ac-recent')).toContainText('/api/');
   await page.click('[data-tab="users"]');
   await expect(page.locator('#users-table')).toContainText(user);
@@ -150,9 +150,10 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await page.click('[data-tab="logs"]');
   await page.selectOption('#log-type', 'pw_change');
   await expect(page.locator('#logs-table')).toContainText('パスワード変更');
-  // 画面管理
-  await page.goto('/admin/screens/');
-  await expect(page.locator('.flowsvg')).toBeVisible();
+  // 画面一覧(タブ内に表示。別ページへ移動しない)
+  await page.click('[data-tab="screens"]');
+  await expect(page).toHaveURL(/\/admin\/$/);
+  await expect(page.locator('.flowsvg:visible')).toHaveCount(1);
   expect(await page.locator('.shot').count()).toBeGreaterThanOrEqual(15);
   await page.locator('.thumb').first().click();
   await expect(page.locator('#zoom')).toBeVisible();

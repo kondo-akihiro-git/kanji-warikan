@@ -32,8 +32,7 @@ export const SCREENS: Screen[] = [
   { id: 'contact', title: 'お問い合わせ', path: '/contact/', note: '問い合わせ先の案内。', group: 'footer' },
   { id: 'verify', title: 'メールアドレスの確認', path: '/account/verify/', note: '登録時のメールのリンクから開く。確認できたらマイページへ。', group: 'mail' },
   { id: 'reset', title: 'パスワード再設定', path: '/account/reset/', note: '再設定メールのリンクから開き、新しいパスワードを決める。', group: 'mail' },
-  { id: 'admin', title: '管理画面', path: '/admin/', note: '利用状況・利用者・ログ・アクセス(管理者だけ)。', group: 'admin' },
-  { id: 'admin-screens', title: '画面管理', path: '/admin/screens/', note: 'このページ。画面一覧と遷移図(管理者だけ)。', group: 'admin' },
+  { id: 'admin', title: '管理画面', path: '/admin/', note: '概要・登録者・操作の記録・エラーと通信・画面一覧(この遷移図)のタブ(管理者だけ)。', group: 'admin' },
   { id: 'notfound', title: 'ページが見つかりません', path: '/404/', note: 'どのリンクからも行かない。URLを打ち間違えたときに出る。', group: 'error' },
 ];
 

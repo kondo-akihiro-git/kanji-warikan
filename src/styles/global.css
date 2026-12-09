@@ -232,8 +232,8 @@ dialog input[type=text]{margin-top:2px}
 .savebox .note{margin:4px 2px 0;font-size:.76rem;color:var(--sub)}
 .btn2{display:flex;align-items:center;justify-content:center;width:100%;height:42px;border:2px solid var(--pri);border-radius:12px;background:#fff;color:var(--pri-d);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none}
 .btn2[hidden]{display:none}
-.stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-@media (min-width:700px){.stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+.stats{grid-template-columns:repeat(2,1fr)}
+@media (min-width:700px){.stats{grid-template-columns:repeat(var(--cols,4),1fr)}}
 .ev-m{min-width:0}
 .ev-a{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 .paidbox{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;color:var(--ink);cursor:pointer;margin:0;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
@@ -411,7 +411,7 @@ b,strong,h1,h2,h3{font-weight:600}
 .who-act{display:flex;gap:10px;align-items:center}
 .who-act a,.who-act .linkbtn{font-size:.85rem;padding:3px 2px}
 .who-line b{color:var(--ink);font-weight:600}
-.ev-tools{margin:4px 0}
+.ev-tools{margin:8px 0;text-align:right}
 .ev-d summary{cursor:pointer;list-style:none}
 .ev-d summary::-webkit-details-marker{display:none}
 .ev-open{display:inline-block;margin-top:2px;font-size:.74rem;color:var(--pri-d);text-decoration:underline}
@@ -434,17 +434,17 @@ body:has(.acct[data-loading]) footer.site{visibility:hidden}
 .ev-btns{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
 .rp-h{margin:2px 0;font-size:.8rem}
 .rp-key .stat b{font-size:1rem}
-.pager{display:flex;align-items:center;gap:10px;margin:6px 0}
+.pager{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 0}
+.pager .chip{width:auto;flex:none;height:32px;padding:0 12px;font-size:.8rem}
+.sec .an{margin-bottom:0}
 .who-line{font-size:.8rem}
 .who-id b{overflow-wrap:anywhere}
 .step-note{font-size:.76rem}
 .stat b.mk{width:fit-content}
 .bar>.seg-profit,.bar>.seg-org{flex:none;min-width:max-content;padding:0 6px}
-.flowsvg{min-width:900px}
-/* ロゴ: ジョッキ + 「幹事ワリ÷カン」。ジョッキは「幹」に寄せ、底を文字の下端より気持ち下にそろえる(目で見て合う位置) */
+/* ロゴ: ジョッキ + 「幹事ワリカン」。ジョッキは「幹」に寄せ、底を文字の下端より気持ち下にそろえる(目で見て合う位置) */
 .brand{display:inline-flex;align-items:baseline;gap:1px}
-.brand .logo{height:1.25em;width:auto;transform:translateY(.13em)}
-.brand .div{color:#fde68a;font-weight:800;margin:0 -.12em;display:inline-block}
+.brand .logo{height:1.25em;width:auto;transform:translateY(.17em)}
 /* 結果のコピー: 合計の右下に小さなアイコン */
 .sumrow{display:flex;align-items:flex-end;gap:8px}
 .sumrow dl.sum{flex:1;min-width:0}
@@ -454,3 +454,12 @@ body:has(.acct[data-loading]) footer.site{visibility:hidden}
 .sumrow #copy-done{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .copyicon.done{background:var(--pri-d);color:#fff;border-color:var(--pri-d)}
 .copyicon .ok{display:none}.copyicon.done .ok{display:block}.copyicon.done .cp{display:none}
+.res .sumrow{margin-top:6px}
+/* 遷移図: PCは横長、スマホ(狭い画面)は縦長を出す。どちらも横スクロールなしで全体が見える */
+.flowsvg{min-width:0}
+.flow-narrow{display:none}
+.flow-narrow .flowsvg{max-width:420px;margin:0 auto}
+@media (max-width:760px){.flow-wide{display:none}.flow-narrow{display:block}}
+.rp-list h3{font-size:.85rem;margin:8px 0 4px}
+#rp-lists{gap:0 12px}
+.cards>*,.sec{min-width:0}
