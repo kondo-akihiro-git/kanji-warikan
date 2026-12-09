@@ -1,4 +1,5 @@
-import { $, ERR, api, h } from './common';
+import { $, ERR, api, h, ready } from './common';
+import { excluded, setExcluded } from './measure';
 import { curOf, renderAnalysis, type Ev } from './analysis';
 import { CUR, isCur, money, sym, type Cur } from '../features/calculator/currency';
 
@@ -114,7 +115,7 @@ function renderList() {
       void renderAnalysis(evs, els());
     });
     const paid = h('label', 'paidbox', cb, '集金した');
-    const reuse = h('button', 'chip', 'この設定で計算ページを開く') as HTMLButtonElement;
+    const reuse = h('button', 'chip', '同じ条件で計算し直す') as HTMLButtonElement;
     reuse.type = 'button';
     reuse.addEventListener('click', () => {
       try {
@@ -125,14 +126,17 @@ function renderList() {
       } catch { /* 保存できなくても移動はする */ }
       location.href = '/';
     });
+    const close = h('button', 'linkbtn', '閉じる ▲') as HTMLButtonElement;
+    close.type = 'button';
+    close.addEventListener('click', () => { (det as HTMLDetailsElement).open = false; });
     const dl = h('dl', 'ev-dl');
     for (const [k, v] of detailRows(e)) dl.append(h('dt', '', k), h('dd', '', v));
     const det = h('details', 'ev-d',
       h('summary', '', h('b', '', e.name), h('small', '', ` ${e.date}`),
         h('div', 'ev-s', `費用${yen(e.expense)}・${e.people}人(幹事${e.organizers}人)`),
         h('div', 'ev-s', `参加者${yen(e.guestPrice)}・幹事${yen(e.organizerPrice)}・利益${yen(e.profit)}`),
-        h('span', 'ev-open', '設定を見る')),
-      dl, reuse);
+        h('span', 'ev-open', '詳細を開く ▼')),
+      dl, h('div', 'ev-btns', reuse, close));
     const li = h('li', e.paid === 1 ? 'ev paid' : 'ev', h('div', 'ev-m', det), h('div', 'ev-a', paid, del));
     ul.append(li);
   }
@@ -242,6 +246,8 @@ async function start() {
   if (me.ok) {
     $('d-email').textContent = me.body.email;
     $('admin-link').hidden = !me.body.admin;
+    // 管理者の端末は、何もしなくても利用状況の集計から外す
+    if (me.body.admin && !excluded()) setExcluded(true);
     fillSettings(me.body.settings);
     await savePending();
     await load();
@@ -256,7 +262,7 @@ $('d-delete').addEventListener('click', async () => {
   await api('DELETE', '/api/me');
   await start();
 });
-void api<{ mail?: boolean; google?: boolean }>('GET', '/api/config').then((c) => {
+const cfgP = api<{ mail?: boolean; google?: boolean }>('GET', '/api/config').then((c) => {
   mailOn = !!c.body.mail;
   $('g-box').hidden = !c.body.google;
   $('forgot-wrap').hidden = !mailOn || mode !== 'login';
@@ -268,4 +274,5 @@ void api<{ mail?: boolean; google?: boolean }>('GET', '/api/config').then((c) =>
   if (e && msg[e]) $('a-err').textContent = msg[e]!;
   if (e) history.replaceState(null, '', location.pathname);
 }
-void start();
+// すべて読み込んでから、いっぺんに表示する
+void Promise.all([start(), cfgP]).catch(() => undefined).finally(ready);

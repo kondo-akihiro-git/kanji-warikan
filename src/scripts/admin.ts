@@ -1,4 +1,4 @@
-import { $, ERR, api, fmtDate, h } from './common';
+import { $, ERR, api, fmtDate, h, ready } from './common';
 import { excluded, setExcluded } from './measure';
 import { renderAnalysis, type Ev } from './analysis';
 import { isCur, money } from '../features/calculator/currency';
@@ -12,6 +12,19 @@ const TYPES: Record<string, string> = {
   calc: '計算実行', click: '広告/リンククリック', mail_sent: 'メール送信', mail_fail: 'メール失敗', mail_alert: '要対応のお知らせ', weekly_report: '週次レポート', view: 'ページ閲覧', mail: 'メール(テスト)',
 };
 const label = (t: string) => TYPES[t] ?? t;
+/** ページ送り(前へ・次へ)。一覧APIは ?page= で取得する */
+function pager(el: HTMLElement, page: number, hasMore: boolean, go: (p: number) => void) {
+  el.textContent = '';
+  if (page === 1 && !hasMore) return;
+  const b = (t: string, p: number, on: boolean) => {
+    const x = h('button', 'chip', t) as HTMLButtonElement;
+    x.type = 'button';
+    x.disabled = !on;
+    x.addEventListener('click', () => go(p));
+    return x;
+  };
+  el.append(b('← 前へ', page - 1, page > 1), h('span', 'note', `${page}ページ目`), b('次へ →', page + 1, hasMore));
+}
 
 function table(el: HTMLElement, head: string[], rows: Array<Array<string | HTMLElement>>) {
   el.textContent = '';
@@ -63,8 +76,8 @@ async function loadOverview() {
 }
 
 interface UserRow { id: string; email: string; createdAt: number; lastLogin: number | null; loginCount: number; events: number; profits?: Array<{ currency: string; profit: number }> }
-async function loadUsers() {
-  const r = await api<{ users: UserRow[] }>('GET', '/api/admin/users');
+async function loadUsers(page = 1) {
+  const r = await api<{ users: UserRow[]; page: number; hasMore: boolean }>('GET', `/api/admin/users?page=${page}`);
   if (!r.ok) return;
   table($('users-table'), ['メール', '登録日', '最終ログイン', 'ログイン回数', '保存数', '利益合計(集金済み)', ''],
     r.body.users.map((u) => {
@@ -73,6 +86,7 @@ async function loadUsers() {
       b.addEventListener('click', () => void showUser(u.id));
       return [u.email, fmtDate(u.createdAt), fmtDate(u.lastLogin), String(u.loginCount), String(u.events), sums(u.profits), b];
     }));
+  pager($('users-pager'), r.body.page, r.body.hasMore, (p) => void loadUsers(p));
 }
 async function showUser(id: string) {
   const r = await api<{ user: UserRow; events: Ev[]; logs: Array<{ at: number; type: string; path: string | null; meta: string | null }> }>('GET', `/api/admin/users/${id}`);
@@ -86,12 +100,13 @@ async function showUser(id: string) {
   $('user-detail').scrollIntoView({ behavior: 'smooth' });
 }
 
-async function loadLogs() {
+async function loadLogs(page = 1) {
   const t = $<HTMLSelectElement>('log-type').value;
-  const r = await api<{ logs: Array<{ at: number; type: string; email: string | null; anon: string | null; path: string | null; lang: string | null; meta: string | null }> }>('GET', `/api/admin/logs${t ? `?type=${encodeURIComponent(t)}` : ''}`);
+  const r = await api<{ page: number; hasMore: boolean; logs: Array<{ at: number; type: string; email: string | null; anon: string | null; path: string | null; lang: string | null; meta: string | null }> }>('GET', `/api/admin/logs?page=${page}${t ? `&type=${encodeURIComponent(t)}` : ''}`);
   if (!r.ok) return;
   table($('logs-table'), ['日時', '種類', '利用者/端末', 'ページ', '詳細'],
     r.body.logs.map((l) => [fmtDate(l.at), label(l.type), l.email ?? (l.anon ? `端末 ${l.anon}` : '—'), l.path ?? '', l.type === 'mail' ? '(テスト送信)' : (l.meta ?? '')]));
+  pager($('logs-pager'), r.body.page, r.body.hasMore, (p) => void loadLogs(p));
 }
 const sel = $<HTMLSelectElement>('log-type');
 for (const [k, v] of Object.entries(TYPES)) if (k !== 'mail') sel.append(new Option(v, k));
@@ -103,9 +118,10 @@ interface Acc {
   paths: Array<{ method: string; path: string; n: number; bad: number; ms: number }>;
   errors: Array<{ at: number; method: string; path: string; status: number; country: string | null; err: string | null }>;
   recent: Array<{ at: number; method: string; path: string; status: number; ms: number; country: string | null }>;
+  page: number; hasMore: boolean;
 }
-async function loadAccess() {
-  const r = await api<Acc>('GET', '/api/admin/requests');
+async function loadAccess(page = 1) {
+  const r = await api<Acc>('GET', `/api/admin/requests?page=${page}`);
   if (!r.ok) return;
   const a = r.body;
   const n = (span: string | null, test: (c: number) => boolean) => a.cls.filter((x) => (span ? x.span === span : true) && test(x.cls)).reduce((s, x) => s + x.n, 0);
@@ -129,31 +145,50 @@ async function loadAccess() {
   for (const x of a.countries) co.append(h('div', 'an-row', h('span', 'an-l', x.country), bar((x.n / cm) * 100, 'var(--c-guest)'), h('span', 'an-v', `${x.n}回`)));
   table($('ac-paths'), ['API', '回数', 'うち失敗', '平均(ミリ秒)'], a.paths.map((x) => [`${x.method} ${x.path}`, String(x.n), String(x.bad), String(x.ms)]));
   table($('ac-recent'), ['日時', 'API', '状態', '時間', '国'], a.recent.map((x) => [fmtDate(x.at), `${x.method} ${x.path}`, String(x.status), `${x.ms}ms`, x.country ?? '不明']));
+  pager($('ac-pager'), a.page, a.hasMore, (p) => void loadAccess(p));
 }
 
-// ---- 直近7日のまとめ・この端末の集計除外 ----
+// ---- 直近7日のまとめ(まず見る数字は黄色で強調) ----
+interface Rep { key: Array<{ label: string; value: string; diff: string }>; hints: string[]; lists: Array<{ label: string; items: Array<{ k: string; n: number }> }>; range: string }
 async function loadReport() {
-  const r = await api<{ text: string }>('GET', '/api/admin/report');
-  $('ov-report').textContent = r.ok ? r.body.text : '読み込めませんでした';
+  const r = await api<Rep>('GET', '/api/admin/report');
+  if (!r.ok) {
+    $('rp-key').textContent = '読み込めませんでした';
+    return;
+  }
+  const o = r.body;
+  $('rp-h2').textContent = `直近7日のまとめ(${o.range.replace(/\d{4}-(\d\d)-(\d\d)/g, '$1/$2')})`;
+  const k = $('rp-key');
+  k.textContent = '';
+  for (const x of o.key) k.append(h('div', 'stat', h('span', '', x.label), h('b', 'mk', x.value + (x.diff ? ` (${x.diff})` : ''))));
+  const hi = $('rp-hints');
+  hi.textContent = '';
+  hi.append(h('p', 'rp-h', h('b', '', 'まず確認すること')));
+  o.hints.forEach((t, i) => hi.append(h('p', i === 0 ? 'rp-h mk' : 'rp-h', `・${t}`)));
+  const ls = $('rp-lists');
+  ls.textContent = '';
+  for (const l of o.lists) {
+    const box = h('section', 'sec', h('h3', '', l.label));
+    const an = h('div', 'an');
+    const mx = Math.max(1, ...l.items.map((x) => x.n));
+    if (!l.items.length) an.append(h('p', 'note', 'まだありません'));
+    for (const x of l.items) an.append(h('div', 'an-row full', h('span', 'an-l', x.k), bar((x.n / mx) * 100, 'var(--c-guest)'), h('span', 'an-v', `${x.n}`)));
+    box.append(an);
+    ls.append(box);
+  }
 }
-const ntBtn = $<HTMLButtonElement>('nt-toggle');
-const ntPaint = () => (ntBtn.textContent = excluded() ? '集計から外しています(押すと含めるに戻す)' : 'この端末を集計から外す');
-ntPaint();
-ntBtn.addEventListener('click', () => {
-  setExcluded(!excluded());
-  ntPaint();
-});
-
 // ---- メールの設定状態とテスト送信 ----
 async function loadMail() {
   const r = await api<{ enabled: boolean; provider: string; hasKey: boolean; from: string; daysLeft: number | null; expires: string | null; lastOk: number | null; alert: string | null }>('GET', '/api/admin/mail-test');
   if (!r.ok) return;
   const m = r.body;
-  $('mail-st').textContent = m.enabled
-    ? `送信できます(送信元: ${m.from}${m.provider === 'console' ? '・開発用' : ''})。届くか確かめるには、下のボタンを押してください。`
-    : m.hasKey ? `送信元のメールアドレスが未設定です。Cloudflare にシークレット MAIL_FROM(サービス専用のアドレス)を登録してください。` : '未設定です。Cloudflare に BREVO_API_KEY を登録すると、登録完了メールとパスワード再設定が使えるようになります(docs/MANUAL_ACTIONS.md)。';
+  const st = $('mail-st');
+  st.hidden = m.enabled && m.provider === 'console';
+  st.textContent = m.enabled
+    ? `送信元: ${m.from}`
+    : 'メールを送る設定が終わっていないため、送れません。手順は docs/private/OPERATIONS.md の「メール」を見てください。';
   if (m.enabled && m.provider !== 'console') {
-    $('mail-st').textContent += ` APIキーの期限: ${m.expires ?? '未記録'}${m.daysLeft !== null ? `(残り${m.daysLeft}日)` : ''}。最後に送れた日時: ${fmtDate(m.lastOk)}。`;
+    st.textContent += `・送信用の鍵の期限: ${m.expires ?? '未記録'}${m.daysLeft !== null ? `(残り${m.daysLeft}日)` : ''}・最後に送れた日時: ${fmtDate(m.lastOk)}`;
   }
   const al = $('mail-alert');
   al.hidden = !m.alert;
@@ -190,9 +225,9 @@ async function start() {
   if (me.ok && !me.body.admin) $('ad-err').textContent = 'このアカウントには管理者権限がありません。';
   if (ok) {
     $('ad-who').textContent = me.body.email;
-    await loadOverview();
-    void loadMail();
-    void loadReport();
+    // 管理者の端末は、何もしなくても利用状況の集計から外す
+    if (!excluded()) setExcluded(true);
+    await Promise.all([loadOverview(), loadMail(), loadReport()]).catch(() => undefined);
   }
 }
 $('ad-form').addEventListener('submit', async (e) => {
@@ -207,4 +242,4 @@ $('ad-logout').addEventListener('click', async () => {
   await api('POST', '/api/auth/logout', {});
   await start();
 });
-void start();
+void start().finally(ready);

@@ -7,5 +7,6 @@ import { weeklyReport } from '../../_lib/report';
 export const onRequestGet: Handler = async (c) => {
   const a = await requireAdmin(c);
   if (a instanceof Response) return a;
-  return json({ text: (await weeklyReport(c.env)).text });
+  const r = await weeklyReport(c.env);
+  return json({ text: r.text, key: r.key, hints: r.hints, lists: r.lists, range: r.range });
 };
