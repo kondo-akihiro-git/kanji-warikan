@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { completeVerify } from './verify-helper';
 
 const ADMIN = 'admin-e2e@example.com';
 const PW = 'password-admin-1';
@@ -15,8 +16,9 @@ async function adminLogin(p: import('@playwright/test').Page) {
   await p.click('#auth-form button[type=submit]');
   // 登録の結果(成功=マイページ / 登録済み=エラー表示)が出るまで待つ。isVisible は待たないため、
   // 以前は応答前に「失敗」と判定して、隠れたログインタブを押し続け90秒止まっていた
-  await expect(p.locator('#dash').or(p.locator('#a-err:not(:empty)')).first()).toBeVisible();
-  if (!(await p.locator('#dash').isVisible())) {
+  await expect(p.locator('#a-sent:not(:empty)').or(p.locator('#a-err:not(:empty)')).first()).toBeVisible();
+  if (await p.locator('#a-sent:not(:empty)').isVisible()) await completeVerify(p, ADMIN);
+  else {
     await p.click('[data-mode="login"]');
     await p.click('#auth-form button[type=submit]');
     await expect(p.locator('#dash')).toBeVisible();
@@ -37,7 +39,7 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await page.fill('#a-email', user);
   await page.fill('#a-pw', 'first-password-1');
   await page.click('#auth-form button[type=submit]');
-  await expect(page.locator('#dash')).toBeVisible();
+  await completeVerify(page, user);
   await expect(page.locator('#admin-link')).toBeHidden();
 
   // デフォルト設定 → トップに反映

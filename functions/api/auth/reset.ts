@@ -17,7 +17,7 @@ export const onRequestPost: Handler = async (c) => {
     return fail(400, 'invalid_token');
   }
   await c.env.DB.batch([
-    c.env.DB.prepare('UPDATE users SET pw = ? WHERE id = ?').bind(await hashPassword(b.password), r.user_id),
+    c.env.DB.prepare('UPDATE users SET pw = ?, verified = 1 WHERE id = ?').bind(await hashPassword(b.password), r.user_id),
     c.env.DB.prepare('DELETE FROM password_resets WHERE user_id = ?').bind(r.user_id),
     c.env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(r.user_id),
   ]);

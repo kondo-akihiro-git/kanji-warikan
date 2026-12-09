@@ -51,7 +51,7 @@ export const onRequestGet: Handler = async (c) => {
     await c.env.DB.prepare('INSERT INTO users (id, email, pw, created_at) VALUES (?, ?, ?, ?)').bind(u.id, email, 'google', now).run();
     await logEvent(c.env, { type: 'register', userId: u.id, meta: 'google' });
   }
-  await c.env.DB.prepare('UPDATE users SET last_login = ?, login_count = login_count + 1 WHERE id = ?').bind(now, u.id).run();
+  await c.env.DB.prepare('UPDATE users SET last_login = ?, login_count = login_count + 1, verified = 1 WHERE id = ?').bind(now, u.id).run();
   await logEvent(c.env, { type: 'login', userId: u.id, meta: 'google' });
   return back(req, '', await createSession(c.env, u.id));
 };

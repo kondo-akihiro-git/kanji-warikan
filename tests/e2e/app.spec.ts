@@ -361,6 +361,8 @@ test('スマホ: 枠の見出しと選択肢が重ならず6px以上あく', asy
 });
 
 test('主要ページを開いてもブラウザにエラーが出ない(未ログイン)', async ({ page }) => {
+  // 他のテストと同じ接続元だと計測の回数制限(429)に当たることがあるので、接続元を分ける
+  await page.context().setExtraHTTPHeaders({ 'CF-Connecting-IP': `10.3.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` });
   const errs: string[] = [];
   page.on('pageerror', (e) => errs.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

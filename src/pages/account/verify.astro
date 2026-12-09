@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="メールアドレスの確認｜幹事ワリカン" description="メールアドレスの確認" path="/account/verify/" noindex onlyJa>
+<article class="doc acct">
+  <h1>メールアドレスの確認</h1>
+  <div class="card"><p id="v-msg" role="status">確認しています…</p><p id="v-go" hidden><a class="cta" href="/account/">マイページへ</a></p></div>
+</article>
+<script>import '../../scripts/verify.ts';</script>
+</Base>
