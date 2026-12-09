@@ -1,49 +1,51 @@
 /**
  * 画面管理の定義(画面一覧・遷移図の元データ)。
  * 画面を追加・変更・遷移を変えたら、ここも必ず更新する(docs/UI_SPEC.md 参照)。
+ * src/pages の各ページがここに載っているかは tests/unit/admin.test.ts で確かめている。
  */
-export interface Screen { id: string; title: string; path: string; note: string; x: number; y: number }
-export interface Edge { a: string; b: string; both?: boolean; label?: string }
+export interface Screen { id: string; title: string; path: string; note: string; group: string }
+export interface Group { id: string; title: string; x: number; y: number; cols?: number }
+export interface Edge { a: string; b: string; label?: string }
+
+/** 画面のまとまり(遷移図の枠)。x, y は枠の左上 */
+export const GROUPS: Group[] = [
+  { id: 'start', title: '最初に開く画面', x: 20, y: 250 },
+  { id: 'header', title: 'ヘッダー(全ページ共通)', x: 290, y: 30 },
+  { id: 'footer', title: 'フッター(全ページ共通)', x: 290, y: 300, cols: 2 },
+  { id: 'mail', title: 'メールのリンクから', x: 790, y: 30 },
+  { id: 'admin', title: '管理者だけ', x: 790, y: 200 },
+  { id: 'error', title: '存在しないURLを開いたとき', x: 790, y: 400 },
+];
 
 export const SCREENS: Screen[] = [
-  { id: 'home', title: 'トップ(計算)', path: '/', note: '費用・人数・利益・割引を入力して計算。結果・履歴・(ログイン時)保存。', x: 30, y: 235 },
-  { id: 'guide', title: '使い方', path: '/guide/', note: '実画面に番号付きの吹き出しで操作手順を説明。', x: 280, y: 30 },
-  { id: 'calc', title: '計算方法', path: '/guide/calculation/', note: '計算手順の図解と計算例。', x: 280, y: 95 },
-  { id: 'tips', title: '飲み会代の決め方', path: '/guide/tips/', note: '飲み会代の決め方の解説(日本語のみ)。', x: 280, y: 160 },
-  { id: 'column', title: '解説記事', path: '/column/', note: '解説記事21本(図・計算例が1記事2〜3点・出典つき・日本語/英/韓/中。FAQ構造化データ付き)。', x: 280, y: 200 },
-  { id: 'faq', title: 'よくある質問', path: '/faq/', note: 'ツールと各記事のよくある質問(4言語。FAQ構造化データ付き)。', x: 790, y: 200 },
-  { id: 'account', title: 'マイページ', path: '/account/', note: 'ログイン/登録、保存一覧、分析3種、デフォルト設定、パスワード変更、削除。', x: 280, y: 240 },
-  { id: 'en', title: 'トップ(English)', path: '/en/', note: '多言語版。ko/zhも同構造。', x: 280, y: 330 },
-  { id: 'ko', title: 'トップ(한국어)', path: '/ko/', note: '多言語版。', x: 280, y: 385 },
-  { id: 'zh', title: 'トップ(简体中文)', path: '/zh/', note: '多言語版。', x: 280, y: 440 },
-  { id: 'privacy', title: 'プライバシーポリシー', path: '/privacy/', note: '個人情報・Cookie・計測・アカウントの扱い。', x: 540, y: 30 },
-  { id: 'terms', title: '利用規約', path: '/terms/', note: '免責・アカウント条項。', x: 540, y: 85 },
-  { id: 'about', title: '運営者情報', path: '/about/', note: '運営形態・連絡先。', x: 540, y: 140 },
-  { id: 'contact', title: 'お問い合わせ', path: '/contact/', note: 'GitHub Issuesへの案内。', x: 540, y: 195 },
-  { id: 'reset', title: 'パスワード再設定', path: '/account/reset/', note: 'メールのリンクから新パスワードを設定(noindex)。', x: 540, y: 265 },
-  { id: 'admin', title: '管理画面', path: '/admin/', note: '利用状況・利用者・ログ・クリック計測(管理者のみ・noindex)。', x: 540, y: 345 },
-  { id: 'admin-screens', title: '画面管理', path: '/admin/screens/', note: '本ページ。各画面のUIと遷移図(管理者のみ)。', x: 790, y: 345 },
-  { id: 'notfound', title: '404', path: '/404/', note: '存在しないURL。', x: 790, y: 440 },
+  { id: 'home', title: 'トップ(計算)', path: '/', note: '費用・人数・幹事の利益・割引を入れて計算。結果・計算履歴・(ログイン中は)記録。', group: 'start' },
+  { id: 'guide', title: '使い方', path: '/guide/', note: '実際の画面に番号付きの吹き出しで操作を説明。特長の紹介。', group: 'header' },
+  { id: 'calc', title: '計算方法', path: '/guide/calculation/', note: '金額が決まるまでの流れと計算例。', group: 'header' },
+  { id: 'account', title: 'マイページ', path: '/account/', note: 'ログイン・登録、記録した飲み会、集計、初期設定、アカウント。', group: 'header' },
+  { id: 'lang', title: 'ほかの言語のトップ', path: '/en/', note: '言語メニューから。英語など19言語(各言語に使い方・計算方法・記事・よくある質問)。', group: 'header' },
+  { id: 'column', title: '解説記事', path: '/column/', note: '解説記事21本(図・計算例・出典つき)。記事ページは /column/記事名/。', group: 'footer' },
+  { id: 'faq', title: 'よくある質問', path: '/faq/', note: 'ツールと記事のよくある質問。', group: 'footer' },
+  { id: 'tips', title: '飲み会代の決め方', path: '/guide/tips/', note: '飲み会代の決め方の解説(日本語のみ)。', group: 'footer' },
+  { id: 'about', title: '運営者情報', path: '/about/', note: '運営者と連絡先。', group: 'footer' },
+  { id: 'privacy', title: 'プライバシー', path: '/privacy/', note: '個人情報・Cookie・計測・アカウントの扱い。', group: 'footer' },
+  { id: 'terms', title: '利用規約', path: '/terms/', note: '免責・アカウントの決まり。', group: 'footer' },
+  { id: 'contact', title: 'お問い合わせ', path: '/contact/', note: '問い合わせ先の案内。', group: 'footer' },
+  { id: 'verify', title: 'メールアドレスの確認', path: '/account/verify/', note: '登録時のメールのリンクから開く。確認できたらマイページへ。', group: 'mail' },
+  { id: 'reset', title: 'パスワード再設定', path: '/account/reset/', note: '再設定メールのリンクから開き、新しいパスワードを決める。', group: 'mail' },
+  { id: 'admin', title: '管理画面', path: '/admin/', note: '利用状況・利用者・ログ・アクセス(管理者だけ)。', group: 'admin' },
+  { id: 'admin-screens', title: '画面管理', path: '/admin/screens/', note: 'このページ。画面一覧と遷移図(管理者だけ)。', group: 'admin' },
+  { id: 'notfound', title: 'ページが見つかりません', path: '/404/', note: 'どのリンクからも行かない。URLを打ち間違えたときに出る。', group: 'error' },
 ];
 
+/** 枠どうしの主なつながり(a から b へ移動できる) */
 export const EDGES: Edge[] = [
-  { a: 'home', b: 'guide', both: true, label: '使い方' },
-  { a: 'home', b: 'calc', both: true },
-  { a: 'home', b: 'tips' },
-  { a: 'home', b: 'account', both: true, label: 'マイページ/保存' },
-  { a: 'home', b: 'en', both: true, label: '言語' },
-  { a: 'home', b: 'ko', both: true },
-  { a: 'home', b: 'zh', both: true },
-  { a: 'guide', b: 'privacy', label: 'フッター' },
-  { a: 'guide', b: 'terms' },
-  { a: 'tips', b: 'about' },
-  { a: 'home', b: 'column', label: 'フッター' },
-  { a: 'column', b: 'home' },
-  { a: 'column', b: 'faq' },
-  { a: 'tips', b: 'contact' },
-  { a: 'account', b: 'reset', label: 'メール' },
-  { a: 'account', b: 'admin', label: '管理者のみ' },
-  { a: 'admin', b: 'admin-screens', both: true },
+  { a: 'start', b: 'header' },
+  { a: 'start', b: 'footer' },
+  { a: 'header', b: 'mail', label: '登録・再設定' },
+  { a: 'header', b: 'admin', label: 'マイページから' },
 ];
-export const NODE_W = 190;
+
+export const NODE_W = 200;
 export const NODE_H = 40;
+export const GAP = 10;
+export const PAD = 30;

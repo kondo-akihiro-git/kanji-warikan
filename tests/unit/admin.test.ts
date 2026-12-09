@@ -3,7 +3,9 @@ import { isAdminEmail } from '../../functions/_lib/admin';
 import { parseSettings } from '../../functions/_lib/settings';
 import { mailEnabled, mailFrom, resetMail, welcomeMail } from '../../functions/_lib/mail';
 import type { Env } from '../../functions/_lib/types';
-import { SCREENS, EDGES } from '../../src/features/admin/screens';
+import { readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { SCREENS, EDGES, GROUPS } from '../../src/features/admin/screens';
 
 describe('admin', () => {
   it('管理者メール判定(大文字小文字・空白無視、未設定は誰も管理者でない)', () => {
@@ -51,10 +53,20 @@ describe('screens', () => {
   it('遷移図の辺は存在する画面だけを指す・IDは一意', () => {
     const ids = new Set(SCREENS.map((s) => s.id));
     expect(ids.size).toBe(SCREENS.length);
+    const gs = new Set(GROUPS.map((g) => g.id));
+    for (const s of SCREENS) expect(gs.has(s.group)).toBe(true);
     for (const e of EDGES) {
-      expect(ids.has(e.a)).toBe(true);
-      expect(ids.has(e.b)).toBe(true);
+      expect(gs.has(e.a)).toBe(true);
+      expect(gs.has(e.b)).toBe(true);
     }
+  });
+  it('src/pages の日本語ページは、すべて画面一覧に載っている(遷移図と実際の画面を一致させる)', () => {
+    const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+    const paths = walk('src/pages').filter((f) => f.endsWith('.astro') && !f.includes('['))
+      .map((f) => '/' + f.replace(/^src\/pages\//, '').replace(/\.astro$/, '').replace(/(^|\/)index$/, '').replace(/\/?$/, '/').replace(/^\/+/, ''))
+      .map((p) => (p === '/' ? '/' : `/${p.replace(/^\//, '')}`));
+    const listed = new Set(SCREENS.map((s) => s.path));
+    for (const p of paths) expect(listed.has(p === '/404/' ? '/404/' : p), p).toBe(true);
   });
 });
 
