@@ -97,6 +97,15 @@ export const PACK: LangPack = {
           'Hãy nói với mọi người về mức giảm trước khi thu tiền, kèm lý do ngắn gọn; như vậy sẽ dễ được chấp nhận hơn.',
           'Nếu chênh lệch lớn, một số người sẽ thấy không công bằng. Sau khi giảm giá, hãy kiểm tra những người còn lại trả gấp bao nhiêu lần số tiền cơ sở. Kanji Warikan hiển thị tỷ lệ này trong kết quả.',
         ] },
+        { h: 'Chúng tôi tự tính: người khác trả thêm bao nhiêu khi người tổ chức trả một nửa hoặc miễn phí?', p: [
+          'Chúng tôi dùng máy tính của trang này để tính một buổi tiệc ¥4.000 mỗi người (tổng = ¥4.000 × số người) với 1 người tổ chức, làm tròn lên ¥100.',
+          'Khi người tổ chức trả một nửa, những người khác trả ¥4.600 với 4 người (1,15×), ¥4.400 với 6 (1,10×), ¥4.300 với 10 (1,07×) và ¥4.200 với 20 (1,05×). Khi người tổ chức miễn phí: ¥5.400 với 4 (1,35×), ¥4.800 với 6 (1,20×), ¥4.500 với 10 (1,13×) và ¥4.300 với 20 (1,07×).',
+          'Chênh lệch thật sự rõ ở nhóm nhỏ. Từ hơn 10 người trở lên, kể cả khi người tổ chức miễn phí, mỗi người cũng chỉ thêm khoảng ¥500.'
+        ] },
+        { h: 'Quy tắc của chúng tôi: vượt 1,2× thì đổi cách giảm', p: [
+          'Theo các con số trên, khi người tổ chức miễn phí, người khác lên tới 1,2 lần mức cơ bản nếu nhóm từ 6 người trở xuống. Lúc đó có người thấy hơi đắt cũng là chuyện dễ hiểu.',
+          'Hãy đổi từ miễn phí sang nửa giá, hoặc chia vai trò tổ chức cho 2 người. Nhìn vào chỉ số "gấp bao nhiêu lần mức cơ bản" trong kết quả để quyết định sẽ giúp việc bàn bạc dễ hơn nhiều.'
+        ] },
       ],
       tips: [
         { h: '«Warikan» là cách nói tắt của «warimae kanjo»', p: 'Từ điển cho biết «warikan» là viết tắt của «warimae kanjo». Các ví dụ đầu tiên được xác nhận trong Nihon Kokugo Daijiten được cho là năm 1737 với «warimae», 1867 với «warimae kanjo» và 1925 với «warikan». Như vậy từ này cổ hơn thời Showa.' },
@@ -106,6 +115,7 @@ export const PACK: LangPack = {
         { q: 'Từ bao nhiêu người thì chia theo bậc được?', a: 'Từ 2 người. Càng nhiều người thì phần giảm giá mỗi người gánh càng nhỏ.' },
         { q: 'Giảm giá cho người tổ chức bao nhiêu thì hợp lý?', a: 'Không có quy tắc. Một nửa hoặc miễn phí là các ví dụ thường gặp, nhưng hãy quyết định cùng người tham gia.' },
         { q: 'Làm gì với tiền dư do làm tròn lên?', a: 'Hãy quyết định trước khi thu tiền. Có thể chuyển sang sự kiện sau hoặc để người tổ chức giữ.' },
+        { q: 'Có thể tính chia tiền theo bậc bằng ứng dụng hay công cụ trực tuyến không?', a: 'Có. Trong Kanji Warikan, bạn nhập chi phí, số người và mức giảm cho người tổ chức, công cụ sẽ tính phần khách và người tổ chức phải trả, làm tròn đến ¥100 hoặc tương tự. Không cần đăng ký.' },
       ],
       sources: ['MoneyForward: nguồn gốc từ «warikan» (nêu năm xuất hiện đầu tiên theo Nihon Kokugo Daijiten; bằng tiếng Nhật)'],
     },
@@ -131,6 +141,14 @@ export const PACK: LangPack = {
         { h: '5. Giao việc tính và ghi chép cho công cụ', p: [
           'Chia theo bậc và giảm giá dễ sai nếu tính tay. Máy tính cho đáp án nhanh và đúng. Nếu lưu ai trả bao nhiêu trong Trang của tôi, lần sau bạn có thể xem lại.',
         ] },
+        { h: 'Chúng tôi tự tính: làm tròn càng lớn thì tiền dư tăng bao nhiêu?', p: [
+          'Với nhóm 10 người, chúng tôi tính mọi mức chi phí từ ¥20.000 đến ¥60.000, mỗi bước ¥10 (không giảm, làm tròn lên). Tiền dư trung bình là ¥45 với đơn vị ¥10, ¥495 với ¥100, ¥2.494 với ¥500 và ¥4.994 với ¥1.000.',
+          'Với 20 người, trung bình ¥995 với ¥100 và ¥9.994 với ¥1.000. Nói gọn, tiền dư trung bình bằng "số người × đơn vị ÷ 2". Làm tròn ¥1.000 giúp thối tiền dễ, nhưng tiền dư có thể gần ¥10.000, nên hãy quyết trước sẽ dùng vào việc gì.'
+        ] },
+        { h: 'Mẹo nhỏ: số tiền tận cùng là 500 chỉ cần thối một đồng xu', p: [
+          'Nếu ai cũng trả bằng tờ ¥1.000, mức ¥3.300 hay ¥4.300 cần thối ¥700: 3 đồng xu (một đồng ¥500 và hai đồng ¥100). Mức ¥3.400 cần 2. Mức ¥3.500 hay ¥4.500 chỉ cần một đồng ¥500.',
+          'Với 10 người, chỉ cần chuẩn bị 10 đồng ¥500. Nếu ngân sách còn dư một chút, làm tròn đến ¥500 rất đáng cân nhắc.'
+        ] },
       ],
       tips: [
         { h: 'Thu tiền không dùng tiền mặt vẫn là thói quen của số ít', p: 'Trong khảo sát của Ateam năm 2022 (người từ 15 tuổi trở lên, 645 phản hồi), 25,4% từng trả không dùng tiền mặt khi đưa tiền cho người thu — khoảng 1 trong 4 người. Cách phổ biến nhất là chuyển khoản cá nhân qua PayPay.' },
@@ -139,6 +157,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Thu trước hay thu vào ngày diễn ra thì tốt hơn?', a: 'Với nhóm đông, thu trước bằng chuyển khoản có thể dễ hơn. Với nhóm nhỏ, thu vào ngày đó cũng được. Hãy chọn theo không khí của buổi tiệc.' },
         { q: 'Nếu có người không trả thì sao?', a: 'Hãy bình tĩnh và liên lạc riêng với người đó. Cho xem bảng chi tiết số tiền sẽ có ích.' },
+        { q: 'Cách thu tiền tiện nhất là gì?', a: 'Báo trước số tiền rồi thu ở quầy lễ tân, hoặc nhờ mọi người chuyển trước qua ứng dụng thanh toán. Cách nào cũng vậy, làm tròn đến ¥100 hoặc tương tự sẽ giảm tiền thối.' },
       ],
       sources: ['Ateam: khảo sát chia tiền không dùng tiền mặt (tháng 6 năm 2022; bằng tiếng Nhật)', 'SoftBank News (29 tháng 1 năm 2024; bằng tiếng Nhật)', 'Forbes JAPAN: «Trên 80% việc chia tiền vẫn bằng tiền mặt» (bằng tiếng Nhật)', 'Curythm: cách xử lý số lẻ, so sánh 4 phương pháp (bằng tiếng Nhật)'],
     },
@@ -162,6 +181,14 @@ export const PACK: LangPack = {
         { h: 'Báo trước', p: [
           'Hãy giải thích lý do của số tiền cho cả cấp trên lẫn nhân viên trẻ từ trước. Đến lúc thanh toán mới biết thì khó mà vui vẻ trả.',
         ] },
+        { h: 'Chúng tôi tự tính: sếp trả 1,5× thì người khác chỉ đỡ được ¥200', p: [
+          'Với bữa tối ¥40.000 cho 10 người có 1 sếp, mức cơ bản là ¥4.000 mỗi người. Ở 1,5× sếp trả ¥5.800, người khác ¥3.800; ở 2× là ¥7.300 và ¥3.700; ở 3× là ¥10.000 và ¥3.400.',
+          'Sếp trả thêm ¥1.800 nhưng mỗi người còn lại chỉ đỡ được ¥200. Với 5 người là ¥300, với 20 người là ¥100. Ở nhóm đông, phần trả thêm của sếp mang ý nghĩa tấm lòng hơn là giảm giá, và cách nhờ cũng nên theo hướng đó.'
+        ] },
+        { h: 'Cảm ơn vì điều nó mang lại, chứ không phải vì số tiền', p: [
+          'Chỉ nói "cảm ơn anh/chị đã trả nhiều hơn" nghe hơi khách sáo. Câu như "nhờ anh/chị mà các bạn mới chỉ phải trả ¥3.800, các bạn năm hai cũng thoải mái tham gia" sẽ chạm hơn nhiều.',
+          'Làm trong 2 lần cũng hiệu quả: vài lời từ người tổ chức khi kết thúc buổi tiệc và một tin nhắn vào hôm sau.'
+        ] },
       ],
       tips: [
         { h: 'Cách phổ biến nhất để trả tiền tiệc công ty là chia đều', p: 'Trong khảo sát của Basement Ups, tiệc công ty được trả như sau: chia đều 37%, công ty chi trả 27%, người lớn tuổi hơn trả 21% (bài viết giới thiệu khảo sát không ghi ngày). «Sếp trả cho tất cả» không phải mô hình chính.' },
@@ -170,6 +197,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Cấp trên thường trả gấp bao nhiêu lần?', a: 'Không có con số tiêu chuẩn. Có các ví dụ như ×1,2–1,5, nhưng hãy theo thông lệ của công ty bạn.' },
         { q: 'Kanji Warikan có hỗ trợ hệ số không?', a: 'Kanji Warikan cho bạn đặt mức giảm cho người tổ chức và khoản dư. Công cụ cũng hiển thị những người còn lại trả gấp bao nhiêu lần số tiền cơ sở.' },
+        { q: 'Làm sao nhờ sếp trả nhiều hơn?', a: 'Thường người tổ chức hỏi trước: "Lần này anh/chị có thể góp thêm một chút được không ạ?" Đề xuất sẵn hệ số hoặc số tiền giúp sếp dễ quyết hơn.' },
       ],
       sources: ['Financial Field: «Cấp dưới của tôi trở thành sếp tôi…» (khảo sát của Basement Ups; bằng tiếng Nhật)', 'Mynavi News: «Bạn có muốn cấp trên mời không?» (2017; bằng tiếng Nhật)'],
     },
@@ -194,6 +222,14 @@ export const PACK: LangPack = {
           'Ở nhà hàng Mỹ, tiền boa được cộng vào giá món ăn. Nhiều nơi cho bạn chọn mức boa trên màn hình thanh toán. «Gratuity» hoặc «service charge» có thể đã nằm trong hóa đơn, nên hãy kiểm tra.',
           'Khi chia tiền, hãy quyết định trước là chia tiền boa đều hay theo phần mỗi người đã ăn.',
         ] },
+        { h: 'Chúng tôi tự tính: bữa tối ¥48.000 cho 8 người, trả theo cách của 4 nước', p: [
+          'Chia đều kiểu Nhật là ¥6.000 mỗi người. Thêm 18% tiền tip như ở nhà hàng Mỹ, tổng thành ¥56.640, tức ¥7.080 mỗi người; với 20% là ¥7.200 mỗi người.',
+          'Nếu 2 người lớn tuổi trả 1,5 phần như thường thấy ở Hàn Quốc, họ trả ¥8.000 và 6 người còn lại ¥5.400. Nếu ai gọi gì trả nấy như ở Đức thì tùy món đã gọi. Cùng một bữa ăn mà mỗi người có thể chênh hơn ¥1.000 tùy cách trả.'
+        ] },
+        { h: 'Với bạn bè nước ngoài, hãy thống nhất ngay câu đầu tiên', p: [
+          'Với người có văn hóa trả tiền khác, thống nhất ngay khi vừa ngồi xuống sẽ đơn giản hơn. "Shall we split it evenly?" hay "Separate checks?" là cách hỏi dễ dàng.',
+          'Ở nước có tip, nói ngay từ đầu "mình chia luôn cả tip nhé" để khỏi phải tính lại lúc cuối.'
+        ] },
       ],
       tips: [
         { h: 'Ở Trung Quốc, ứng dụng giúp chia tiền', p: 'Các ứng dụng thanh toán của Trung Quốc có tính năng chia tiền. Theo các giải thích, Alipay có chức năng «AA» và WeChat có chức năng chia tiền trong nhóm chat. Ứng dụng làm giảm rào cản tâm lý khi chia tiền.' },
@@ -202,6 +238,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Chia tiền ở nước ngoài có bất lịch sự không?', a: 'Tùy nước và hoàn cảnh. Ở Trung Quốc, có thể tránh chia tiền với người không thân. Nếu phân vân, hãy hỏi trước về thói quen ở đó.' },
         { q: 'Xử lý tiền boa khi chia tiền thế nào?', a: 'Có thể chia đều hoặc theo phần ăn. Quyết định trước sẽ giúp việc thanh toán trôi chảy hơn.' },
+        { q: 'Người Hàn chia hóa đơn thế nào?', a: 'Thói quen người lớn tuổi hoặc người mời trả tiền vẫn còn mạnh, nhưng nghe nói chia tiền đang phổ biến hơn ở giới trẻ. Tùy mối quan hệ, nên hỏi là chắc chắn nhất.' },
       ],
       sources: ['Korea JoongAng Daily: «I’ll get it. My treat!»', 'Korea Times: Gen Z chia đúng chi phí', 'eChineseLearning: khi nào trả «AA» (chia hóa đơn)', 'Berlin.de: tiền boa', 'JAL Card: tiền boa ở Mỹ (bằng tiếng Nhật)'],
     },
@@ -224,6 +261,14 @@ export const PACK: LangPack = {
         { h: 'Lưu ý khi sử dụng', p: [
           'Khi nói chuyện với người nước ngoài, bạn có thể nói «Let’s split the bill.» mà không cần lo về nguồn gốc cách nói.',
         ] },
+        { h: 'Mẫu tin nhắn thu tiền bằng tiếng Anh', p: [
+          '"It comes to 3,800 yen each. Please pay me by Friday. Cash or PayPay is fine." (Mỗi người từng này; gửi mình trước thứ Sáu, tiền mặt hay PayPay đều được.)',
+          'Nếu người tổ chức được giảm, hãy thêm lý do để tránh hiểu lầm: "The organizers pay a little less, so it is 4,300 yen for everyone else."'
+        ] },
+        { h: 'Chia tiền theo bậc nói thế nào bằng tiếng Anh?', p: [
+          'Không có một từ duy nhất cho kiểu chia mà mỗi người trả khác nhau. "Split it unevenly" hoặc "split it by ratio" là đủ ý.',
+          'Nói rõ một người trả mấy phần, như "The boss pays 1.5 shares.", vừa cụ thể vừa dễ hiểu.'
+        ] },
       ],
       tips: [
         { h: 'Còn có những cách nói khác trong tiếng Anh', p: '«Split the bill» và «Let’s split it» chỉ đơn giản là chia hóa đơn và ai cũng hiểu. Chúng không có «Dutch» nên bạn không cần lo về từ nguyên.' },
@@ -232,6 +277,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '«Going Dutch» có phải là lời lăng mạ không?', a: 'Một trong các giả thuyết nguồn gốc cho rằng cách nói này chế giễu người Hà Lan, nên một số người để ý. Nguồn gốc thực sự không rõ, vì vậy «split the bill» là lựa chọn an toàn.' },
         { q: 'Được dùng từ khi nào?', a: 'Ví dụ cổ nhất của «Dutch treat» được cho là từ một tờ báo Mỹ năm 1873, và «go Dutch» được ghi nhận năm 1914.' },
+        { q: 'Cụm tiếng Anh phổ biến nhất để chia hóa đơn là gì?', a: '"Split the bill" được dùng nhiều nhất. "Go Dutch" cũng hiểu được, nhưng có người thấy hơi cũ.' },
       ],
       sources: ['Dictionary.com: going Dutch', 'Atlas Obscura: The Warlike Origins of «Going Dutch»', 'World Wide Words: Going Dutch'],
     },
@@ -253,6 +299,14 @@ export const PACK: LangPack = {
         { h: '«Warikan» ngày nay có từ khoảng 100 năm trước', p: [
           'Từ «warikan» có thể lần theo các ghi chép khoảng 100 năm tuổi. Tuy nhiên, năm xuất hiện đầu tiên trong từ điển là «ví dụ cổ nhất được xác nhận», chưa chắc là năm từ bắt đầu được dùng. Nó có thể đã được dùng sớm hơn.',
         ] },
+        { h: 'Đếm năm: từ này mất bao lâu để ngắn lại', p: [
+          'Xếp các ví dụ sớm nhất trong từ điển cạnh nhau, từ "warimae" (1737) đến "warimae kanjo" (1867) mất 130 năm, rồi thêm 58 năm đến "warikan" (1925). Năm 2026, "warikan" tròn 101 năm có ghi chép.',
+          'Có thể thấy một từ dài ngắn dần vì được dùng nhiều. Ngày nay nó cũng thường được viết bằng katakana.'
+        ] },
+        { h: 'Những từ khác thay cho warikan và lúc nên dùng', p: [
+          'Chia đều thì "kinto-wari" hoặc "atama-wari"; ai ăn nấy trả thì "jippi seisan" hoặc "kakuji barai"; mức khác nhau theo vai trò thì "keisha warikan". Dùng đúng từ giúp tránh hiểu lầm.',
+          'Trong tin nhắn thu tiền, chỉ ghi "warikan" thường được hiểu là "chia đều". Nếu số tiền khác nhau, hãy ghi "chia theo bậc" ngay từ đầu.'
+        ] },
       ],
       tips: [
         { h: 'Giả thuyết cho rằng nó bắt nguồn từ «chia hóa đơn» chưa xác nhận được', p: 'Người ta hay đọc lời giải thích rằng «warikan bắt nguồn từ “chia hóa đơn”», nhưng trong phạm vi chúng tôi kiểm tra, không tìm thấy tuyên bố nào ủng hộ trực tiếp. Từ điển nói đây là viết tắt của «warimae kanjo».' },
@@ -261,6 +315,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Chia tiền có phải là tập quán chỉ có ở Nhật không?', a: 'Không. Tiếng Anh có «going Dutch» và «split the bill». Tuy nhiên ai trả tiền thì khác nhau tùy nước.' },
         { q: '«Kan» trong «warikan» nghĩa là gì?', a: 'Từ điển nói đây là dạng ngắn của «warimae kanjo», và «kan» được cho là của «kanjo» (hóa đơn).' },
+        { q: 'Những từ nào khác cũng có nghĩa là warikan?', a: '"Kinto-wari", "atama-wari", "kakuji barai", "jippi seisan" và "keisha warikan" là những từ phổ biến. Chọn từ hợp với cách chia giúp tránh nhầm lẫn khi thu tiền.' },
       ],
       sources: ['MoneyForward: nguồn gốc từ «warikan» (nêu năm xuất hiện đầu tiên theo Nihon Kokugo Daijiten; bằng tiếng Nhật)'],
     },
@@ -283,6 +338,14 @@ export const PACK: LangPack = {
         { h: 'Đừng ép ai uống', p: [
           'Có nhiều lý do để không uống: thể trạng, lái xe, sức khỏe. Dù không hỏi lý do, đưa ra lựa chọn «rẻ hơn» giúp người không uống tham dự thoải mái.',
         ] },
+        { h: 'Chúng tôi tự tính: người không uống được giảm 30% hay nửa giá', p: [
+          'Với bữa tối ¥50.000 cho 10 người, làm tròn ¥100: có 1 người không uống được giảm 30% thì người uống trả ¥5.200, người đó ¥3.600. Có 2 người là ¥5.400 và ¥3.700; có 3 người là ¥5.600 và ¥3.900.',
+          'Nếu nửa giá, 2 người không uống thì người uống trả ¥5.600, họ ¥2.800; 3 người thì ¥5.900 và ¥2.900. Khi có từ 3 người không uống trở lên, giảm 30% thay vì nửa giá giữ phần trả thêm của người uống ở khoảng ¥600 mỗi người.'
+        ] },
+        { h: 'Một dòng để ghi vào tin nhắn thông báo', p: [
+          '"Người không uống trả ¥3.600 (đã trừ phần đồ uống không giới hạn)." Ghi cả số tiền lẫn lý do thì không ai phải tự mở lời.',
+          'Mỗi người có lý do riêng để không uống. Chỉ ghi "người không uống" là đủ để chọn mà không cần giải thích.'
+        ] },
       ],
       tips: [
         { h: 'Trên 30% không hài lòng với cách trả tiền ở tiệc rượu', p: 'Trong khảo sát của pring năm 2018, trên 30% người không hài lòng với cách trả tiền ở tiệc công ty, và có báo cáo về các vấn đề như người bỏ về mà không trả tiền.' },
@@ -291,6 +354,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Đối xử thế nào với người chỉ uống đồ không cồn?', a: 'Với suất uống thỏa thích, có ví dụ giảm giá nhẹ cho người chỉ uống không cồn. Người tổ chức quyết định mức chênh lệch và ghi vào lời mời.' },
         { q: 'Nếu người tổ chức uống nhiều nhất thì sao?', a: 'Hãy xem mức giảm của người tổ chức riêng với khác biệt về lượng uống. Ghi cả hai vào lời mời sẽ dễ được chấp nhận hơn.' },
+        { q: 'Người không uống có trả như nhau khi gọi gói đồ uống không giới hạn?', a: 'Nhiều quán tính gói cho cả bàn nên thường là như nhau. Nếu thấy áy náy, những người khác có thể mỗi người gánh một ít phần của người không uống.' },
       ],
       sources: ['Mynavi News (7 tháng 11 năm 2026; bằng tiếng Nhật)', 'pring: khảo sát cách trả tiền tiệc công ty (2018; bằng tiếng Nhật)', 'eChineseLearning: khi nào trả «AA» (chia hóa đơn)'],
     },
@@ -316,6 +380,14 @@ export const PACK: LangPack = {
           'Kế hoạch cơ bản quốc gia của Nhật yêu cầu không thúc ép người vốn không uống rượu phải uống.',
           'Quấy rối liên quan đến rượu có thể xảy ra dù không cố ý, và việc ép uống đã gây ngộ độc rượu cấp, thậm chí tử vong. Hỏi trước về đồ uống không cồn giúp người không uống yên tâm, và đó là một phần việc của người tổ chức.',
         ] },
+        { h: 'Bảng nhanh: một ly có bao nhiêu gam?', p: [
+          'Với dung tích và nồng độ giả định cùng công thức "ml × nồng độ × 0,8": bia tươi cỡ vừa (350 ml, 5%) là 14,0 g, highball hoặc chanh sour (350 ml, 7%) là 19,6 g, một go sake (180 ml, 15%) là 21,6 g, một ly vang (120 ml, 12%) là 11,5 g.',
+          'Dung tích và nồng độ mỗi quán một khác, nên đây chỉ là con số tham khảo. Dù vậy đã thấy bia và sour chênh nhau 1,4 lần.'
+        ] },
+        { h: 'Đến ly thứ mấy thì chạm 20 g?', p: [
+          'Lấy 20 g làm mốc thì khoảng 1,4 ly bia vừa, gần như 1 highball hoặc sour, còn sake thì chỉ một go đã vượt.',
+          'Ba hoặc bốn ly trong gói uống không giới hạn 2 tiếng là khoảng 40 g, dù uống gì. Sẽ tốt nếu người tổ chức giúp mọi người dễ gọi đồ không cồn.'
+        ] },
       ],
       tips: [
         { h: '«Một ly» có thể chứa nhiều gấp 1,4 lần', p: 'Với cùng 500 ml, bia 5% là 20 g và chuhai 7% là 28 g. Vì 28 ÷ 20 = 1,4, lượng cồn gấp 1,4 lần. Ở tiệc uống thỏa thích, chú ý nồng độ cồn thay vì số ly sẽ giúp tránh uống quá nhiều.' },
@@ -325,6 +397,7 @@ export const PACK: LangPack = {
         { q: 'Tính cồn nguyên chất thế nào?', a: 'Thể tích (ml) × nồng độ (%) ÷ 100 × 0,8. Ví dụ, 500 ml bia 5% là 20 g.' },
         { q: '40 g với nam và 20 g với nữ có phải là lượng an toàn không?', a: 'Không. Đó là lượng trung bình mỗi ngày mà nếu đạt hoặc vượt thì nguy cơ bệnh liên quan đến lối sống được cho là tăng. Đó không phải lượng an toàn và cũng không phải mức chịu đựng cá nhân.' },
         { q: 'Làm gì nếu có người không uống ở buổi tiệc?', a: 'Đừng thúc ép uống và hãy chuẩn bị đồ uống không cồn. Tác động khác nhau theo thể trạng, nên đừng bao giờ ép ai.' },
+        { q: 'Một ly highball có bao nhiêu cồn nguyên chất?', a: 'Với 350 ml và 7% thì khoảng 19,6 g. Con số thay đổi theo cỡ ly và nồng độ, nên hãy xem là mức tham khảo.' },
       ],
       sources: ['Bộ Y tế, Lao động và Phúc lợi: hướng dẫn uống rượu có ý thức sức khỏe (bằng tiếng Nhật)'],
     },
@@ -350,6 +423,14 @@ export const PACK: LangPack = {
           'Phương pháp phần dư lớn nhất nổi tiếng với một hiệu ứng lạ: tăng tổng số có thể làm phần của một nhóm giảm («nghịch lý Alabama»).',
           'Hãy quyết định và công bố phương pháp trước khi chia, như vậy sẽ không có tranh cãi sau đó.',
         ] },
+        { h: 'Chúng tôi tự tính: 5 phần quà cho các đội 6, 3 và 1 người', p: [
+          'Theo phương pháp D’Hondt, đội 6 người được 4, đội 3 người được 1, đội 1 người được 0. Theo phương pháp số dư lớn nhất là 3, 2 và 0. Cùng số người mà phần của đội ở giữa thay đổi theo phương pháp.',
+          'D’Hondt hơi có lợi cho đội đông. Thống nhất phương pháp trước sẽ bớt phàn nàn về kết quả.'
+        ] },
+        { h: 'Chúng tôi tự tính: chia ¥900 tiền dư cho 3 phòng ban', p: [
+          'Với các phòng 12, 7 và 3 người, chúng tôi chia chín đồng ¥100 theo số người. Cả D’Hondt lẫn số dư lớn nhất đều cho ¥500, ¥300 và ¥100.',
+          'Chia theo tỷ lệ như vậy thuyết phục phòng nhỏ hơn nhiều so với câu mơ hồ "tiền dư dành cho tăng hai của đội đông".'
+        ] },
       ],
       tips: [
         { h: 'D’Hondt được đặt theo tên một học giả người Bỉ', p: 'Phương pháp này được đặt theo tên luật gia người Bỉ Victor D’Hondt. Ông được cho là đã đề xuất năm 1899 và năm sau nó được dùng trong cuộc bầu cử hạ viện Bỉ.' },
@@ -358,6 +439,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Phương pháp D’Hondt là gì?', a: 'Chia số của mỗi nhóm cho 1, 2, 3… rồi trao cho các kết quả lớn nhất. Nó được dùng trong bầu cử đại diện tỷ lệ ở Nhật.' },
         { q: 'Khác gì phương pháp phần dư lớn nhất?', a: 'Phần dư lớn nhất chia cho một hạn ngạch chuẩn, phát phần nguyên rồi trao phần còn lại cho các phần dư lớn nhất. Kết quả có thể trùng hoặc khác.' },
+        { q: 'Hóa đơn không chia đều được thì làm sao?', a: 'Thường làm tròn đến ¥100 hoặc tương tự rồi quyết định tiền dư dùng vào đâu. Nếu cần chia cho nhiều nhóm, có thể dùng D’Hondt và các phương pháp tương tự.' },
       ],
       sources: ['Ủy ban bầu cử tỉnh Shimane: chia ghế theo phương pháp D’Hondt (bằng tiếng Nhật)', 'Seijiyama: phương pháp D’Hondt cho ghế đại diện tỷ lệ (bằng tiếng Nhật)', 'All About: cách chia ghế đại diện tỷ lệ (bằng tiếng Nhật)'],
     },
@@ -383,6 +465,14 @@ export const PACK: LangPack = {
           'Nếu chỉ nghe số tiền, người ta thấy đắt. Thêm một dòng về mức giảm của người tổ chức hoặc khoản dư dùng vào việc gì sẽ giúp dễ được chấp nhận hơn.',
           '«Thông báo cho người tham dự» trong Kanji Warikan (bản tiếng Nhật) tự động ghi mức giảm của người tổ chức, đơn vị làm tròn và số tiền thu dư so với chi phí.',
         ] },
+        { h: 'Chúng tôi tự tính: khoản lời lớn nhất mà không vượt 1,2×', p: [
+          'Với 1 người tổ chức và không giảm, chúng tôi tìm khoản lời lớn nhất mà người khác trả tối đa 1,2 lần mức cơ bản: ¥6.000 với ¥30.000 và 10 người, ¥4.000 với ¥20.000 và 5, ¥10.000 với ¥50.000 và 10, ¥20.000 với ¥100.000 và 20.',
+          'Lần nào cũng đúng 20% chi phí. "Phần lời của người tổ chức tối đa 20% chi phí" là quy tắc tiện dụng khi định mức phí.'
+        ] },
+        { h: 'Cách ghi để không ai nói "lấy nhiều quá"', p: [
+          'Ghi rõ chi tiết trong ngoặc: "Phí ¥3.300 (quán ¥30.000 + ¥3.000 công sức người tổ chức, chia cho 10)".',
+          'Nói ngay từ đầu dễ chịu cho mọi người hơn nhiều so với để lộ tiền dư sau đó.'
+        ] },
       ],
       tips: [
         { h: 'Cùng khoản dư nhưng ít người thì nặng hơn', p: 'Chia khoản dư ¥3.000 cho 9 khách là khoảng ¥333 mỗi người, nhưng cho 4 người là ¥750. Ở tiệc nhỏ, cùng khoản dư cho bội số lớn hơn; vì vậy hãy xem bội số trước.' },
@@ -392,6 +482,7 @@ export const PACK: LangPack = {
         { q: 'Bội số bao nhiêu thì còn chấp nhận được?', a: 'Không có tiêu chuẩn cố định. Kanji Warikan hiện lưu ý từ 1,2, nhưng đó chỉ là mức tham khảo. Điều quan trọng là giải thích lý do trước.' },
         { q: 'Giá cơ sở là gì?', a: 'Là tổng chi phí chia cho tổng số người. Kanji Warikan làm tròn lên đến đơn vị như ¥100 và dùng nó để tính bội số.' },
         { q: 'Khoản dư bao nhiêu là bình thường?', a: 'Không có giá trị cố định. Hãy tính trước với khoản dư ¥0, rồi xem phần phụ thêm là gấp bao nhiêu lần giá cơ sở.' },
+        { q: 'Người tổ chức được lấy bao nhiêu cho công sức của mình?', a: 'Không có quy định. Theo tính toán của trang này, để người khác trả tối đa 1,2 lần mức cơ bản thì phần lời tối đa là 20% chi phí.' },
       ],
       sources: ['Báo cáo khảo sát về tiệc rượu công ty (pring, 2018, qua @Press; bằng tiếng Nhật)'],
     },

@@ -98,6 +98,15 @@ export const PACK: LangPack = {
           'Prévenez tout le monde de la remise avant de collecter, avec une courte raison, et ce sera plus facile à accepter.',
           'Si l’écart est grand, certains trouveront cela injuste. Après la remise, vérifiez combien de fois le montant de base paient les autres. Kanji Warikan affiche ce rapport dans le résultat.',
         ] },
+        { h: 'Nos calculs : combien les autres paient-ils en plus si l’organisateur paie moitié ou rien ?', p: [
+          'Nous avons simulé avec la calculatrice du site une soirée à ¥4 000 par personne (total = ¥4 000 × personnes) avec 1 organisateur, arrondie au ¥100 supérieur.',
+          'Organisateur à moitié prix : les autres paient ¥4 600 à 4 (1,15×), ¥4 400 à 6 (1,10×), ¥4 300 à 10 (1,07×) et ¥4 200 à 20 (1,05×). Organisateur gratuit : ¥5 400 à 4 (1,35×), ¥4 800 à 6 (1,20×), ¥4 500 à 10 (1,13×) et ¥4 300 à 20 (1,07×).',
+          'C’est dans les petits groupes que l’écart se voit vraiment. Au-delà de 10 personnes, même un organisateur gratuit n’ajoute qu’environ ¥500 par tête.'
+        ] },
+        { h: 'Notre repère : au-delà de 1,2×, on change de remise', p: [
+          'Dans ces chiffres, un organisateur gratuit fait monter les autres à 1,2 fois le montant de base dès que le groupe compte 6 personnes ou moins. À ce stade, il est normal que quelqu’un trouve ça un peu cher.',
+          'Passez de gratuit à moitié prix, ou partagez le rôle d’organisateur entre 2 personnes. Décider en regardant le « nombre de fois le montant de base » affiché dans le résultat facilite beaucoup la discussion.'
+        ] },
       ],
       tips: [
         { h: '« Warikan » est la forme courte de « warimae kanjo »', p: 'Les dictionnaires disent que « warikan » est une abréviation de « warimae kanjo ». On dit que les premiers exemples confirmés dans le Nihon Kokugo Daijiten datent de 1737 pour « warimae », de 1867 pour « warimae kanjo » et de 1925 pour « warikan ». Le mot est donc antérieur à l’ère Showa.' },
@@ -107,6 +116,7 @@ export const PACK: LangPack = {
         { q: 'À partir de combien de personnes peut-on faire un partage échelonné ?', a: 'À partir de 2 personnes. Plus il y a de monde, plus la part de remise qui revient à chacun est petite.' },
         { q: 'Quelle doit être la remise de l’organisateur ?', a: 'Il n’y a pas de règle. La moitié ou la gratuité sont des exemples courants, mais décidez avec les participants.' },
         { q: 'Que faire de l’argent restant après l’arrondi au supérieur ?', a: 'Décidez-le avant de collecter. On peut le reporter à l’événement suivant ou le laisser à l’organisateur.' },
+        { q: 'Peut-on calculer un partage modulé avec une appli ou un outil en ligne ?', a: 'Oui. Dans Kanji Warikan, vous saisissez le coût, le nombre de personnes et la remise de l’organisateur, et il calcule ce que paient invités et organisateurs, arrondi au ¥100 ou autre. Sans inscription.' },
       ],
       sources: ['MoneyForward : origine de « warikan » (présente les années de première apparition du Nihon Kokugo Daijiten ; en japonais)'],
     },
@@ -132,6 +142,14 @@ export const PACK: LangPack = {
         { h: '5. Laisser le calcul et le suivi à un outil', p: [
           'Les partages échelonnés et les remises sont faciles à rater à la main. Un calculateur donne les réponses vite et juste. Si vous enregistrez dans Ma page qui a payé combien, vous pourrez le consulter la fois suivante.',
         ] },
+        { h: 'Nos calculs : de combien le reste augmente-t-il avec un arrondi plus grossier ?', p: [
+          'Pour un groupe de 10, nous avons calculé tous les coûts de ¥20 000 à ¥60 000 par pas de ¥10 (sans remise, arrondi supérieur). Le reste moyen était de ¥45 avec une unité de ¥10, ¥495 avec ¥100, ¥2 494 avec ¥500 et ¥4 994 avec ¥1 000.',
+          'À 20 personnes, ¥995 en moyenne avec ¥100 et ¥9 994 avec ¥1 000. En gros, le reste moyen vaut « personnes × unité ÷ 2 ». Arrondir à ¥1 000 simplifie la monnaie, mais le reste peut approcher ¥10 000 : décidez d’avance à quoi il servira.'
+        ] },
+        { h: 'Une astuce : un montant qui finit par 500 se rend avec une seule pièce', p: [
+          'Si chacun paie avec des billets de ¥1 000, ¥3 300 ou ¥4 300 demandent ¥700 de monnaie : 3 pièces (une de ¥500 et deux de ¥100). ¥3 400 en demande 2. ¥3 500 ou ¥4 500, une seule pièce de ¥500.',
+          'Pour 10 personnes, il suffit de prévoir 10 pièces de ¥500. Si le budget a un peu de marge, arrondir à ¥500 vaut le coup.'
+        ] },
       ],
       tips: [
         { h: 'Collecter sans espèces reste une habitude minoritaire', p: 'Dans une enquête d’Ateam de 2022 (personnes de 15 ans et plus, 645 réponses), 25,4 % avaient utilisé un paiement sans espèces pour remettre l’argent au responsable, soit environ 1 sur 4. La méthode la plus courante était le virement individuel par PayPay.' },
@@ -140,6 +158,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Vaut-il mieux collecter avant ou le jour même ?', a: 'Pour un grand groupe, collecter à l’avance par virement peut être plus simple. Pour un petit groupe, le jour même convient. Choisissez selon l’ambiance de l’événement.' },
         { q: 'Et si quelqu’un ne paie pas ?', a: 'Restez calme et contactez la personne individuellement. Montrer le détail du montant aide.' },
+        { q: 'Quelle est la façon la plus simple de récolter l’argent ?', a: 'Annoncer le montant à l’avance et encaisser à l’accueil, ou demander un envoi préalable par une appli de paiement. Dans les deux cas, arrondir au ¥100 ou autre réduit la monnaie à rendre.' },
       ],
       sources: ['Ateam : enquête sur le partage sans espèces (juin 2022 ; en japonais)', 'SoftBank News (29 janvier 2024 ; en japonais)', 'Forbes JAPAN : « Plus de 80 % des partages d’addition se font encore en espèces » (en japonais)', 'Curythm : comment traiter les fractions, comparaison de 4 méthodes (en japonais)'],
     },
@@ -163,6 +182,14 @@ export const PACK: LangPack = {
         { h: 'Prévenez à l’avance', p: [
           'Expliquez à l’avance la raison des montants aux supérieurs comme aux juniors. L’apprendre seulement au moment de l’addition rend difficile de payer de bon cœur.',
         ] },
+        { h: 'Nos calculs : un chef à 1,5× ne fait économiser que ¥200 aux autres', p: [
+          'Pour un dîner à ¥40 000 pour 10 avec 1 chef, la base est de ¥4 000 par personne. À 1,5×, le chef paie ¥5 800 et les autres ¥3 800 ; à 2×, ¥7 300 et ¥3 700 ; à 3×, ¥10 000 et ¥3 400.',
+          'Le chef paie ¥1 800 de plus, mais chacun des autres n’économise que ¥200. À 5, l’économie est de ¥300 ; à 20, de ¥100. Dans un grand groupe, le supplément du chef tient plus du geste que de la baisse de prix, et cela change la manière de le lui demander.'
+        ] },
+        { h: 'Remercier pour ce que ça a permis, pas pour le montant', p: [
+          '« Merci d’avoir payé plus » tout court sonne un peu formel. Quelque chose comme « grâce à vous, les nouveaux n’ont payé que ¥3 800 et les deuxièmes années ont pu venir sans hésiter » passe beaucoup mieux.',
+          'Le faire en 2 temps marche bien : un mot de l’organisateur à la fin du repas, puis un message le lendemain.'
+        ] },
       ],
       tips: [
         { h: 'La façon la plus courante de payer les dîners d’entreprise est le partage à parts égales', p: 'Dans une enquête de Basement Ups, les façons de payer les dîners d’entreprise étaient : à parts égales 37 %, aux frais de l’entreprise 27 %, la personne la plus âgée paie 21 % (l’article qui la présente ne donne pas la date). « Le chef paie pour tout le monde » n’est pas le schéma principal.' },
@@ -171,6 +198,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'De combien un supérieur paie-t-il généralement plus ?', a: 'Il n’y a pas de chiffre standard. Il existe des exemples comme ×1,2–1,5, mais suivez les usages de votre entreprise.' },
         { q: 'Kanji Warikan gère-t-il les coefficients ?', a: 'Kanji Warikan permet de fixer la remise de l’organisateur et l’excédent. Il indique aussi combien de fois le montant de base paient les autres.' },
+        { q: 'Comment demander au chef de payer plus ?', a: 'En général, l’organisateur lui en parle avant : « Seriez-vous d’accord pour participer un peu plus cette fois ? » Proposer un ratio ou un montant l’aide à décider.' },
       ],
       sources: ['Financial Field : « Mon subordonné est devenu mon chef… » (enquête de Basement Ups ; en japonais)', 'Mynavi News : « Voulez-vous que votre supérieur vous invite ? » (2017 ; en japonais)'],
     },
@@ -195,6 +223,14 @@ export const PACK: LangPack = {
           'Dans les restaurants américains, le pourboire s’ajoute au prix du repas. Beaucoup d’endroits vous laissent choisir le pourcentage du pourboire sur l’écran de paiement. La « gratuity » ou le « service charge » peuvent déjà figurer sur la note ; vérifiez donc.',
           'Pour le partage, décidez à l’avance si le pourboire est réparti à parts égales ou proportionnellement à ce que chacun a mangé.',
         ] },
+        { h: 'Nos calculs : un dîner à ¥48 000 pour 8, payé à la manière de 4 pays', p: [
+          'À parts égales, à la japonaise, cela fait ¥6 000 chacun. Avec 18 % de pourboire comme dans un restaurant américain, le total passe à ¥56 640, soit ¥7 080 chacun ; à 20 %, ¥7 200 chacun.',
+          'Si 2 aînés paient 1,5 part, comme souvent en Corée, ils paient ¥8 000 et les 6 autres ¥5 400. Si chacun paie sa commande, comme c’est courant en Allemagne, tout dépend de ce qui a été commandé. Le même repas peut varier de plus de ¥1 000 par personne selon la façon de payer.'
+        ] },
+        { h: 'Avec des amis étrangers, régler la question dès la première phrase', p: [
+          'Avec des gens d’une autre culture du paiement, se mettre d’accord en s’asseyant simplifie tout. « Shall we split it evenly? » ou « Separate checks? » sont des façons simples de demander.',
+          'Dans les pays à pourboire, dire d’emblée « on partage pourboire compris » évite de tout recalculer à la fin.'
+        ] },
       ],
       tips: [
         { h: 'En Chine, les applications aident à partager', p: 'Les applications de paiement chinoises ont des fonctions de partage. Selon les explications, Alipay a une fonction « AA » et WeChat une fonction de partage dans les discussions de groupe. Ces applications abaissent la barrière psychologique du partage.' },
@@ -203,6 +239,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Est-il impoli de partager l’addition à l’étranger ?', a: 'Cela dépend du pays et de l’occasion. En Chine, on peut éviter de partager avec quelqu’un dont on n’est pas proche. Dans le doute, demandez d’abord quelle est leur habitude.' },
         { q: 'Comment traiter le pourboire en partageant ?', a: 'Vous pouvez le répartir à parts égales ou selon ce que chacun a mangé. En décider à l’avance facilite le paiement.' },
+        { q: 'Comment partage-t-on l’addition en Corée ?', a: 'L’habitude que paie la personne la plus âgée ou celle qui invite reste forte, mais le partage se répandrait chez les plus jeunes. Cela dépend de la relation : demander est le plus sûr.' },
       ],
       sources: ['Korea JoongAng Daily : « I’ll get it. My treat! »', 'Korea Times : la génération Z partage le coût exact', 'eChineseLearning : quand partager l’addition (AA)', 'Berlin.de : le pourboire', 'JAL Card : le pourboire aux États-Unis (en japonais)'],
     },
@@ -225,6 +262,14 @@ export const PACK: LangPack = {
         { h: 'Une remarque sur l’emploi', p: [
           'Dans une conversation avec des étrangers, dire « Let’s split the bill. » permet de ne pas se soucier de l’origine de l’expression.',
         ] },
+        { h: 'Messages types pour récolter l’argent en anglais', p: [
+          '« It comes to 3,800 yen each. Please pay me by Friday. Cash or PayPay is fine. » (Cela fait tant par personne ; payez-moi d’ici vendredi, en espèces ou par PayPay.)',
+          'Si les organisateurs ont une remise, ajoutez la raison pour éviter tout malentendu : « The organizers pay a little less, so it is 4,300 yen for everyone else. »'
+        ] },
+        { h: 'Comment dit-on « partage modulé » en anglais ?', p: [
+          'Il n’existe pas de mot unique pour un partage où chacun paie un montant différent. « Split it unevenly » ou « split it by ratio » font passer l’idée.',
+          'Dire combien de parts paie quelqu’un, comme « The boss pays 1.5 shares. », est concret et facile à suivre.'
+        ] },
       ],
       tips: [
         { h: 'Il existe d’autres expressions anglaises pour cela', p: '« Split the bill » et « Let’s split it » veulent simplement dire partager l’addition et sont comprises de tous. Elles n’emploient pas « Dutch », vous n’avez donc pas à vous soucier de l’étymologie.' },
@@ -233,6 +278,7 @@ export const PACK: LangPack = {
       faq: [
         { q: '« Going Dutch » est-il une insulte ?', a: 'L’une des théories sur l’origine est qu’il se moquait des Néerlandais ; certaines personnes y sont donc attentives. L’origine réelle est inconnue, et « split the bill » est donc une alternative sûre.' },
         { q: 'Depuis quand l’emploie-t-on ?', a: 'On dit que le plus ancien exemple de « Dutch treat » provient d’un journal américain de 1873, et « go Dutch » est attesté en 1914.' },
+        { q: 'Quelle est l’expression anglaise la plus courante pour partager l’addition ?', a: '« Split the bill » est la plus utilisée. « Go Dutch » se comprend aussi, mais certains la trouvent un peu vieillotte.' },
       ],
       sources: ['Dictionary.com : going Dutch', 'Atlas Obscura : The Warlike Origins of « Going Dutch »', 'World Wide Words : Going Dutch'],
     },
@@ -254,6 +300,14 @@ export const PACK: LangPack = {
         { h: 'Le « warikan » actuel remonte à environ 100 ans', p: [
           'Le mot « warikan » peut être retracé jusqu’à des documents vieux d’environ 100 ans. Cependant, l’année de première apparition dans le dictionnaire est « le plus ancien exemple confirmé », pas forcément l’année où le mot a commencé à être employé. Il a pu être utilisé plus tôt.',
         ] },
+        { h: 'En comptant les années : le temps qu’il a fallu au mot pour raccourcir', p: [
+          'En alignant les premières attestations des dictionnaires, il s’écoule 130 ans entre « warimae » (1737) et « warimae kanjo » (1867), puis 58 jusqu’à « warikan » (1925). En 2026, « warikan » a 101 ans d’attestation.',
+          'On voit un mot long raccourcir à force d’être utilisé. Aujourd’hui, on l’écrit aussi souvent en katakana.'
+        ] },
+        { h: 'Autres mots pour warikan, et quand les employer', p: [
+          'Pour un partage égal, « kinto-wari » ou « atama-wari » ; pour ne payer que ce qu’on a pris, « jippi seisan » ou « kakuji barai » ; pour des montants différents selon le rôle, « keisha warikan ». Le bon mot évite les malentendus.',
+          'Dans un message d’appel à payer, « warikan » tout seul est souvent compris comme « à parts égales ». Si les montants diffèrent, annoncez « partage modulé » dès le début.'
+        ] },
       ],
       tips: [
         { h: 'La théorie selon laquelle il vient de « diviser l’addition » n’a pu être confirmée', p: 'On voit souvent l’explication selon laquelle « warikan vient de “partager l’addition” », mais dans ce que nous avons vérifié, nous n’avons trouvé aucune affirmation qui l’appuie directement. Les dictionnaires disent qu’il s’agit d’une abréviation de « warimae kanjo ».' },
@@ -262,6 +316,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Partager l’addition est-il une coutume propre au Japon ?', a: 'Non. L’anglais a « going Dutch » et « split the bill ». Mais qui paie diffère selon les pays.' },
         { q: 'Que signifie « kan » dans « warikan » ?', a: 'Les dictionnaires disent que c’est la forme courte de « warimae kanjo », et que le « kan » est celui de « kanjo » (compte, addition).' },
+        { q: 'Quels autres mots signifient warikan ?', a: '« Kinto-wari », « atama-wari », « kakuji barai », « jippi seisan » et « keisha warikan » sont courants. Choisir celui qui correspond à la méthode évite la confusion au moment de payer.' },
       ],
       sources: ['MoneyForward : origine de « warikan » (présente les années de première apparition du Nihon Kokugo Daijiten ; en japonais)'],
     },
@@ -284,6 +339,14 @@ export const PACK: LangPack = {
         { h: 'Ne poussez pas à boire', p: [
           'On ne boit pas pour de nombreuses raisons : constitution, conduite, santé. Même sans demander la raison, proposer une option « moins chère » permet à ceux qui ne boivent pas de participer à l’aise.',
         ] },
+        { h: 'Nos calculs : ceux qui ne boivent pas à −30 % ou à moitié prix', p: [
+          'Pour un dîner à ¥50 000 pour 10, arrondi au ¥100 : avec 1 non-buveur à 30 % de remise, les buveurs paient ¥5 200 et lui ¥3 600. À 2, ¥5 400 et ¥3 700 ; à 3, ¥5 600 et ¥3 900.',
+          'À moitié prix, 2 non-buveurs donnent ¥5 600 pour les buveurs et ¥2 800 pour eux ; 3 donnent ¥5 900 et ¥2 900. S’il y a 3 non-buveurs ou plus, une remise de 30 % plutôt que la moitié limite le supplément des buveurs à environ ¥600 chacun.'
+        ] },
+        { h: 'Une ligne à mettre dans le message', p: [
+          '« Ceux qui ne boivent pas paient ¥3 600 (la part des boissons à volonté est déduite). » Donner le montant et la raison ensemble évite à quiconque d’aborder le sujet.',
+          'Chacun a ses raisons de ne pas boire. Écrire simplement « ceux qui ne boivent pas » permet de choisir sans se justifier.'
+        ] },
       ],
       tips: [
         { h: 'Plus de 30 % étaient mécontents du paiement lors des dîners arrosés', p: 'Dans une enquête de pring de 2018, plus de 30 % des personnes étaient mécontentes du paiement lors des dîners d’entreprise, et des problèmes comme des gens partant sans payer ont été signalés.' },
@@ -292,6 +355,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Comment traiter ceux qui ne prennent que des boissons sans alcool ?', a: 'Dans une formule à boissons à volonté, il existe des exemples où l’on rend un peu moins cher ceux qui ne prennent que des boissons sans alcool. L’organisateur décide de la différence et l’écrit dans l’invitation.' },
         { q: 'Et si l’organisateur est celui qui boit le plus ?', a: 'Pensez à la remise de l’organisateur séparément des différences de consommation. Écrire les deux dans l’invitation facilite l’acceptation.' },
+        { q: 'Les non-buveurs paient-ils autant avec une formule boissons à volonté ?', a: 'Beaucoup de restaurants facturent la formule à tout le groupe, donc c’est souvent pareil. Si cela vous gêne, les autres peuvent prendre chacun un peu de la part des non-buveurs.' },
       ],
       sources: ['Mynavi News (7 novembre 2026 ; en japonais)', 'pring : enquête sur le paiement lors des dîners d’entreprise (2018 ; en japonais)', 'eChineseLearning : quand partager l’addition (AA)'],
     },
@@ -317,6 +381,14 @@ export const PACK: LangPack = {
           'Le plan de base national du Japon demande de ne pas inciter à boire ceux qui ne boivent pas d’ordinaire.',
           'Le harcèlement lié à l’alcool peut survenir même sans intention, et forcer à boire a causé des intoxications éthyliques aiguës et même des décès. Demander d’abord les boissons sans alcool met à l’aise ceux qui ne boivent pas, et cela fait partie du rôle de l’organisateur.',
         ] },
+        { h: 'Tableau rapide : combien de grammes dans un verre ?', p: [
+          'Avec des volumes et degrés supposés et la formule « ml × degré × 0,8 » : une bière pression moyenne (350 ml, 5 %) fait 14,0 g ; un highball ou un sour au citron (350 ml, 7 %), 19,6 g ; un go de saké (180 ml, 15 %), 21,6 g ; un verre de vin (120 ml, 12 %), 11,5 g.',
+          'Volumes et degrés varient selon les bars : ce sont des ordres de grandeur. Mais on voit déjà 1,4 fois d’écart entre une bière et un sour.'
+        ] },
+        { h: 'À quel verre atteint-on 20 g ?', p: [
+          'Avec 20 g comme repère, c’est environ 1,4 bière moyenne, à peu près 1 highball ou sour, et le saké le dépasse en un seul go.',
+          'Trois ou quatre verres pendant une formule à volonté de 2 heures font environ 40 g, quelle que soit la boisson. Ça aide si l’organisateur rend les boissons sans alcool faciles à commander.'
+        ] },
       ],
       tips: [
         { h: '« Un verre » peut contenir 1,4 fois plus', p: 'À volume égal de 500 ml, la bière à 5 % fait 20 g et le chuhai à 7 % fait 28 g. Comme 28 ÷ 20 = 1,4, c’est 1,4 fois plus d’alcool. Lors d’un dîner à boissons à volonté, regarder le degré plutôt que le nombre de verres aide à ne pas exagérer.' },
@@ -326,6 +398,7 @@ export const PACK: LangPack = {
         { q: 'Comment calcule-t-on l’alcool pur ?', a: 'Volume (ml) × degré (%) ÷ 100 × 0,8. Par exemple, 500 ml de bière à 5 % font 20 g.' },
         { q: '40 g pour les hommes et 20 g pour les femmes sont-ils des quantités sans danger ?', a: 'Non. Ce sont les moyennes quotidiennes à partir desquelles le risque de maladies liées au mode de vie augmenterait. Ce n’est ni une quantité sans danger ni une tolérance personnelle.' },
         { q: 'Que faire quand quelqu’un ne boit pas à la soirée ?', a: 'Ne l’incitez pas à boire et assurez-vous qu’il y ait des boissons sans alcool. Les effets varient selon la constitution ; ne forcez donc jamais personne.' },
+        { q: 'Combien d’alcool pur dans un highball ?', a: 'À 350 ml et 7 %, environ 19,6 g. Cela varie avec la taille du verre et le degré : prenez-le comme repère.' },
       ],
       sources: ['Ministère de la Santé, du Travail et des Affaires sociales : guide pour boire dans le respect de la santé (en japonais)'],
     },
@@ -351,6 +424,14 @@ export const PACK: LangPack = {
           'La méthode du plus fort reste est connue pour un effet étrange : augmenter le total peut faire baisser la part d’un groupe (le « paradoxe de l’Alabama »).',
           'Décidez et annoncez la méthode avant de distribuer, et il n’y aura pas de dispute ensuite.',
         ] },
+        { h: 'Nos calculs : 5 lots pour des équipes de 6, 3 et 1', p: [
+          'Avec la méthode d’Hondt, l’équipe de 6 en reçoit 4, celle de 3 en reçoit 1 et celle de 1 en reçoit 0. Avec la méthode du plus fort reste, c’est 3, 2 et 0. Pour les mêmes effectifs, la part de l’équipe du milieu change selon la méthode.',
+          'La méthode d’Hondt avantage un peu les grandes équipes. Fixer la méthode à l’avance évite les réclamations sur le résultat.'
+        ] },
+        { h: 'Nos calculs : partager un reste de ¥900 entre 3 services', p: [
+          'Pour des services de 12, 7 et 3 personnes, nous avons réparti neuf pièces de ¥100 selon l’effectif. D’Hondt comme plus fort reste donnent ¥500, ¥300 et ¥100.',
+          'Partager ainsi au prorata convainc davantage les petits services qu’un vague « le reste ira au deuxième verre de la grande équipe ».'
+        ] },
       ],
       tips: [
         { h: 'D’Hondt porte le nom d’un érudit belge', p: 'La méthode porte le nom du juriste belge Victor D’Hondt. On dit qu’il l’a proposée en 1899 et qu’elle a été utilisée l’année suivante aux élections à la chambre basse belge.' },
@@ -359,6 +440,7 @@ export const PACK: LangPack = {
       faq: [
         { q: 'Qu’est-ce que la méthode D’Hondt ?', a: 'On divise le nombre de chaque groupe par 1, 2, 3… et on attribue aux plus grands résultats. Elle est utilisée dans les élections à la représentation proportionnelle au Japon.' },
         { q: 'En quoi diffère-t-elle de la méthode du plus fort reste ?', a: 'Celle du plus fort reste divise par un quotient standard, distribue les parties entières, puis donne le reste aux plus forts restes. Les résultats peuvent concorder ou non.' },
+        { q: 'Que faire quand le partage ne tombe pas juste ?', a: 'En général, on arrondit au ¥100 ou autre et on décide à quoi sert le reste. S’il faut le répartir entre plusieurs groupes, la méthode d’Hondt et ses cousines fonctionnent.' },
       ],
       sources: ['Commission électorale de la préfecture de Shimane : répartition des sièges par la méthode D’Hondt (en japonais)', 'Seijiyama : la méthode D’Hondt pour les sièges proportionnels (en japonais)', 'All About : comment les sièges proportionnels sont répartis (en japonais)'],
     },
@@ -384,6 +466,14 @@ export const PACK: LangPack = {
           'Si l’on n’entend que le montant, cela paraît cher. Ajouter une ligne sur la remise de l’organisateur ou sur l’usage de l’excédent le fait mieux accepter.',
           'Le « message pour les participants » de Kanji Warikan (version japonaise) indique automatiquement la remise de l’organisateur, l’unité d’arrondi et la somme collectée en plus du coût.',
         ] },
+        { h: 'Nos calculs : le bénéfice maximal sans dépasser 1,2×', p: [
+          'Avec 1 organisateur et sans remise, nous avons cherché le plus grand bénéfice qui garde les autres à 1,2 fois le montant de base ou moins : ¥6 000 pour ¥30 000 et 10 personnes, ¥4 000 pour ¥20 000 et 5, ¥10 000 pour ¥50 000 et 10, et ¥20 000 pour ¥100 000 et 20.',
+          'À chaque fois, c’était exactement 20 % du coût. « Bénéfice de l’organisateur jusqu’à 20 % du coût » est un repère pratique pour fixer la participation.'
+        ] },
+        { h: 'La formulation qui évite « tu nous as fait payer trop »', p: [
+          'Ajoutez le détail entre parenthèses : « Participation ¥3 300 (restaurant ¥30 000 + ¥3 000 pour la peine de l’organisateur, divisés par 10). »',
+          'Le dire d’emblée est bien plus confortable pour tout le monde qu’un reste découvert après coup.'
+        ] },
       ],
       tips: [
         { h: 'Le même excédent pèse plus avec moins de monde', p: 'Répartir un excédent de 3 000 ¥ entre 9 invités fait environ 333 ¥ chacun, mais entre 4 cela fait 750 ¥. Dans les petites fêtes, le même excédent donne un multiple plus grand ; regardez donc d’abord le multiple.' },
@@ -393,6 +483,7 @@ export const PACK: LangPack = {
         { q: 'Jusqu’à quel multiple est-ce acceptable ?', a: 'Il n’y a pas de norme fixe. Kanji Warikan affiche un avertissement à partir de 1,2, mais ce n’est qu’un repère. L’essentiel est d’expliquer la raison à l’avance.' },
         { q: 'Qu’est-ce que le prix de base ?', a: 'Le coût total divisé par le nombre total de personnes. Kanji Warikan l’arrondit au supérieur à une unité comme 100 ¥ et s’en sert pour calculer le multiple.' },
         { q: 'Quel excédent est normal ?', a: 'Il n’y a pas de chiffre établi. Calculez d’abord avec un excédent de 0 ¥, puis regardez combien de fois le prix de base représente la majoration.' },
+        { q: 'Combien l’organisateur peut-il prendre pour sa peine ?', a: 'Il n’y a pas de règle. Dans les calculs de ce site, pour garder les autres à 1,2 fois le montant de base au plus, le bénéfice plafonne à 20 % du coût.' },
       ],
       sources: ['Rapport d’enquête sur les dîners d’entreprise (pring, 2018, via @Press ; en japonais)'],
     },
