@@ -1,6 +1,9 @@
 import type { Lang } from '../../../i18n';
 import type { LangPack } from '../types';
 import { PACK as es } from './es';
+import { PACK as pt } from './pt';
+import { PACK as fr } from './fr';
+import { PACK as de } from './de';
 
 /** 追加言語の記事パック(言語を足すときはここに登録し、src/i18n/index.ts の ARTICLE_LANGS にも足す) */
-export const PACKS: Partial<Record<Lang, LangPack>> = { es };
+export const PACKS: Partial<Record<Lang, LangPack>> = { es, pt, fr, de };
