@@ -318,7 +318,6 @@ b,strong,h1,h2,h3{font-weight:600}
 .crumb{font-size:.78rem;color:var(--sub);margin:4px 0}
 .col-links{margin-top:10px}
 
-.w-more{font-size:.78rem;display:inline-block;padding:3px 0;margin-left:6px}
 .feat h2{font-size:1rem;margin:0 0 8px}
 .feat ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .feat li b{display:block;font-size:.88rem}
@@ -351,3 +350,55 @@ b,strong,h1,h2,h3{font-weight:600}
   .copyrow{margin-top:4px}
   .savebox{padding:6px}
 }
+/* タッチ端末: 入力欄が16px未満だと、iPhone(Safari・Chrome等)がフォーカス時に画面を勝手に拡大する。全入力欄を16px以上に */
+@media (pointer:coarse),(max-width:559px){
+  .ctl,.opts.c5 .ctl,.opts.c6 .ctl,input,select,textarea{font-size:max(16px,1em)}
+  .opts.c5 .ctl,.opts.c6 .ctl{padding:0 2px}
+}
+/* 背の低いスマホ(iPhone SE・ブラウザのバーが出ている状態など): 文字は小さくせず、余白と入力欄の高さだけ少し詰める */
+@media (max-width:559px) and (max-height:760px){
+  :root{--h:34px}
+  #f.card{padding:6px 8px 4px}
+  .card{margin:3px 0}
+  .grp{padding:0 8px 5px;margin-bottom:5px}
+  .sub,.opts{gap:5px}
+  .msg{line-height:1.2;min-height:1.2em;margin:0}
+  .btn{height:40px}
+  .warns{min-height:1.4em;margin:0}
+  dl.sum{line-height:1.35}
+  .copyrow{margin-top:2px}
+  .after{margin-top:0}
+  .savebox{padding:0;border:0;background:none;margin:0 0 4px}
+  .btn2{height:40px}
+  .res.card{padding:6px 8px 3px}
+  .copybtn{padding:1px 10px}
+}
+/* 連絡文コピーは注意表示と同じ行の右側に置く(行を増やさない) */
+.warns .copyrow{margin:0;flex:none;flex-direction:row-reverse}
+/* 入力エラーは結果欄の注意表示の行に出す(計算ボタンの上に空き行を作らない) */
+.wl .msg{display:inline;min-height:0;margin:0 6px 0 0;font-size:.76rem}
+.wl .msg:empty{display:none}
+/* 幅の狭いスマホ(360px前後): ヘッダーを1行に、導入文を2行に収める */
+@media (max-width:374px){
+  header.site .wrap{flex-wrap:nowrap}
+  .brand{font-size:.92rem}
+  header.site nav{gap:7px;font-size:.72rem}
+  h1.lead{font-size:.76rem}
+}
+@media (max-width:340px){
+  .brand{font-size:.84rem}
+  header.site nav{gap:5px;font-size:.66rem}
+  header.site nav .uico{width:12px;height:12px;margin-right:1px}
+  header.site .wrap{column-gap:6px}
+  h1.lead{font-size:.72rem}
+}
+/* さらに背の低い画面(高さ660px以下): 入力欄・ボタンの高さだけもう一段詰める(文字は小さくしない) */
+@media (max-width:559px) and (max-height:660px){
+  :root{--h:32px}
+  header.site .wrap{min-height:34px}
+  h1.lead{margin:2px 0 1px}
+  .btn,.btn2{height:38px}
+  .grp{padding:0 8px 4px;margin-bottom:4px}
+  .r-top,.row.pr{margin-bottom:4px}
+}
+.warns .w{white-space:nowrap}

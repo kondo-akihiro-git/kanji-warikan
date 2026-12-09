@@ -3,7 +3,7 @@ import { calculate } from '../features/calculator/calc';
 import { CUR, LANG_CUR } from '../features/calculator/currency';
 import { priceWarning } from '../features/calculator/warnings';
 import { DICTS } from '../i18n/dicts';
-import { ARTICLE_LANGS, fmt, localePath, type Lang } from '../i18n';
+import { fmt, type Lang } from '../i18n';
 
 interface Props { lang: Lang; demo?: boolean }
 const { lang, demo = false } = Astro.props;
@@ -59,7 +59,6 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
       <div class="pct"><input class="ctl" id="dpct" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder={t.dPh} aria-label={t.dAria} value={demo ? String(d.discount) : ''} /><span aria-hidden="true">%</span></div>
     </div>
   </fieldset>
-  <p class="msg" id="err" role="alert"></p>
   <button class="btn pr" id="go" type="submit" data-gstep={demo ? '5' : undefined}><span class="lbl-t" id="gotxt">{t.calc}</span><span class="spin" aria-hidden="true"></span></button>
 </form>
 <section class="card res pr" id="res" aria-live="polite" data-gstep={demo ? '6' : undefined}>
@@ -67,14 +66,12 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
     <div><span class="who">{t.guest}</span><span class="n" id="r-guest">{res ? f(res.guestPrice) : '…'}</span></div>
     <div><span class="who">{t.organizer}</span><span class="n org" id="r-org">{res ? f(res.organizerPrice) : '…'}</span></div>
   </div>
-  <div class="warns" id="warns"><div class="wl"><span class="w" id="w-price">{w && w.level > 0 ? t.w[w.level - 1]!.replace('{r}', w.ratio) : ''}</span><span class="w" id="w-profit"></span>{ARTICLE_LANGS.includes(lang as never) && <a class="w-more" id="w-more" href={localePath(lang, '/column/kaihi-takasugi/')} hidden={!(w && w.level > 0)}>{t.warnMore}</a>}</div></div>
+  <div class="warns" id="warns"><div class="wl"><span class="msg" id="err" role="alert"></span><span class="w" id="w-price">{w && w.level > 0 ? t.w[w.level - 1]!.replace('{r}', w.ratio) : ''}</span><span class="w" id="w-profit"></span></div>{lang === 'ja' && !demo && <div class="copyrow"><button type="button" id="copy-msg" class="copybtn" title="LINEなどに貼れる連絡用の文章をコピーします" hidden>連絡文をコピー</button><span id="copy-done" role="status"></span></div>}</div>
   <dl class="sum">
     <dt>{t.base}</dt><dd id="r-base">{res ? f(res.basePrice) : '…'}</dd>
     <dt>{t.collected}</dt><dd id="r-col">{res ? f(res.collected) : '…'}</dd>
-    <dt>{t.cost}</dt><dd id="r-exp">{res ? f(d.expense) : '…'}</dd>
     <dt>{t.profitAll}</dt><dd><span id="r-ap">{res ? f(res.actualProfit) : '…'}</span> <small id="r-apt">{res ? t.target.replace('{v}', f(res.targetProfitTotal)) : ''}</small></dd>
-    <dt>{t.profitEach}</dt><dd><span id="r-pp">{res ? f(res.actualProfitPerOrganizer) : '…'}</span> <small id="r-ppt">{res ? t.target.replace('{v}', f(res.targetProfitPerOrganizer)) : ''}</small></dd>
-  </dl>{lang === 'ja' && !demo && <div class="copyrow"><button type="button" id="copy-msg" class="copybtn" hidden>連絡用の文章をコピー(LINEなどに貼れます)</button><span id="copy-done" role="status"></span></div>}
+  </dl>
 </section>
 {!demo && (
 <div class="after">
