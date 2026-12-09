@@ -60,3 +60,8 @@ function addPwToggles() {
   });
 }
 addPwToggles();
+
+/** 読み込み中のくるくるを消して、ページの中身をいっぺんに見せる(マイページ・管理画面) */
+export function ready() {
+  document.querySelectorAll('[data-loading]').forEach((e) => e.removeAttribute('data-loading'));
+}

@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 ---
 <Base title="管理画面｜幹事ワリカン" description="管理画面" path="/admin/" noindex wide onlyJa>
-<article class="doc acct">
+<article class="doc acct" data-loading>
+  <div class="page-spin" role="status" aria-label="読み込み中"><span></span></div>
   <h1>管理画面</h1>
   <section id="ad-login" hidden>
     <p class="note">ここは管理者専用です。管理者のメールアドレスとパスワードでログインしてください(管理者以外は中身を見られません)。はじめての方は、先に<a href="/account/">マイページ</a>で同じメールアドレスを新規登録してください。</p>
@@ -14,6 +15,7 @@ import Base from '../../layouts/Base.astro';
     </form>
   </section>
   <section id="ad-main" hidden>
+    <p class="who-line"><span class="who-id">ログイン中: <b id="ad-who"></b></span><span class="who-act"><a href="/account/">マイページ</a> <button type="button" id="ad-logout" class="linkbtn">ログアウト</button></span></p>
     <nav class="tabs" role="tablist" aria-label="管理メニュー">
       <button type="button" class="chip" data-tab="overview" aria-pressed="true">概要</button>
       <button type="button" class="chip" data-tab="users" aria-pressed="false">利用者</button>
@@ -23,21 +25,23 @@ import Base from '../../layouts/Base.astro';
     </nav>
     <div id="tab-overview">
       <div class="stats" id="ov-stats"></div>
-      <h2>直近7日のまとめ(毎週メールでも届きます)</h2>
-      <pre class="report" id="ov-report">読み込み中…</pre>
-      <h2>この端末</h2>
-      <p class="note">自分のスマホやPCは、集計に含めないようにできます。下のボタンを押すか、各端末で <code>https://kanji-warikan.pages.dev/?notrack=1</code> を1回開いてください。</p>
-      <p><button type="button" id="nt-toggle" class="chip"></button></p>
-      <h2>メール(登録完了・パスワード再設定)</h2>
-      <p class="note" id="mail-st">確認中…</p>
+      <h2 id="rp-h2">直近7日のまとめ</h2>
+      <p class="note nw">毎週メールでも届きます。( )は前の週との差</p>
+      <div class="stats rp-key" id="rp-key"></div>
+      <div class="an" id="rp-hints"></div>
+      <div class="cards" id="rp-lists"></div>
+      <h2>テストメール</h2>
+      <p class="note nw">自分あてにメールを送って、届くか確認できます。</p>
       <p class="msg" id="mail-alert" role="alert" hidden></p>
-      <p><button type="button" id="mail-test" class="chip" hidden>自分にテストメールを送る</button> <span id="mail-msg" role="status" class="note"></span></p>
+      <p class="note" id="mail-st" hidden></p>
+      <p><button type="button" id="mail-test" class="chip" hidden>テストメールを送る</button> <span id="mail-msg" role="status" class="note"></span></p>
       <h2>直近30日の推移(日別)</h2><div id="ov-daily" class="an"></div>
       <h2>広告・アフィリエイトのクリック</h2><div id="ov-clicks" class="an"></div>
       <p class="note">※ Google AdSense の広告そのもののクリック・収益は、規約上サイト側では計測できません。<a href="https://www.google.com/adsense/" rel="noopener" target="_blank">AdSenseの管理画面</a>で確認してください。ここに出るのは、サイト内リンクに <code>data-ad="名前"</code> を付けたアフィリエイト等のクリックです。</p>
     </div>
     <div id="tab-users" hidden>
       <div class="an" style="overflow:auto"><table id="users-table" class="tbl"></table></div>
+      <div class="pager" id="users-pager"></div>
       <div id="user-detail" hidden>
         <h2 id="ud-title"></h2>
         <div class="seg an-cur" id="ud-cur" hidden></div>
@@ -51,16 +55,17 @@ import Base from '../../layouts/Base.astro';
     <div id="tab-logs" hidden>
       <div class="sel" style="max-width:240px;margin:6px 0"><select id="log-type" aria-label="ログの種類"><option value="">すべて</option></select></div>
       <div class="an" style="overflow:auto"><table id="logs-table" class="tbl"></table></div>
+      <div class="pager" id="logs-pager"></div>
     </div>
     <div id="tab-access" hidden>
-      <p class="note">APIへのアクセス(計算の記録・ログイン・保存など)の状態です。200番台は正常、400番台は入力ミスや未ログイン、500番台はサイト側のエラーです。ページを見ただけの人数や国は、Cloudflare の Web Analytics で確認できます。IPアドレスなど個人を特定する情報は記録していません(30日で削除)。</p>
+      <p class="note">APIへのアクセス(計算の記録・ログイン・保存など)の状態です。200番台は正常、400番台は入力ミスや未ログイン、500番台はサイト側のエラーです。IPアドレスなど個人を特定する情報は記録していません(30日で削除)。</p>
       <div class="stats" id="ac-stats"></div>
       <h2>サイト側のエラー(500番台・直近7日)</h2><div id="ac-errors" class="an" style="overflow:auto"></div>
       <h2>国・地域別(直近7日)</h2><div id="ac-countries" class="an"></div>
       <h2>よく使われたAPI(直近7日)</h2><div class="an" style="overflow:auto"><table id="ac-paths" class="tbl"></table></div>
-      <h2>最近のアクセス(50件)</h2><div class="an" style="overflow:auto"><table id="ac-recent" class="tbl"></table></div>
+      <h2>最近のアクセス</h2><div class="an" style="overflow:auto"><table id="ac-recent" class="tbl"></table></div>
+      <div class="pager" id="ac-pager"></div>
     </div>
-    <p class="who-line"><span id="ad-who"></span><button type="button" id="ad-logout" class="linkbtn">ログアウト</button></p>
   </section>
 </article>
 <script>import '../../scripts/admin.ts';</script>

@@ -12,7 +12,14 @@ async function count(env: Env, type: string, from: number, to: number): Promise<
 }
 const diff = (a: number, b: number) => (b === 0 ? (a === 0 ? '±0' : `+${a}`) : `${a >= b ? '+' : ''}${a - b}`);
 
-export interface Report { text: string; views: number; calcs: number }
+export interface Report {
+  text: string; views: number; calcs: number;
+  /** 管理画面で見せる形(まず見る数字・気づき・内訳) */
+  key: Array<{ label: string; value: string; diff: string }>;
+  hints: string[];
+  lists: Array<{ label: string; items: Array<{ k: string; n: number }> }>;
+  range: string;
+}
 
 export async function weeklyReport(env: Env, now = Math.floor(Date.now() / 1000)): Promise<Report> {
   const w0 = now - 7 * DAY, w1 = now - 14 * DAY;
@@ -31,12 +38,12 @@ export async function weeklyReport(env: Env, now = Math.floor(Date.now() / 1000)
   // 数字から言える気づき(簡単なルール)。くわしい分析は Claude に「週次レポートを分析して」と頼む
   const hints: string[] = [];
   const fromSearch = refs.filter((r) => /google|bing|yahoo|duckduckgo/.test(r.k)).reduce((a, r) => a + r.n, 0);
-  if (v.d < 10) hints.push('外部からの閲覧はまだ少ないです。検索にのるまで数週間かかるため、今はSNSや知人への紹介で最初の利用者を作るのが近道です。');
-  if (v.n > 0 && fromSearch === 0) hints.push('検索からの流入がまだありません。Search Console で「ページのインデックス登録」を確認してください。');
-  if (v.d >= 10 && c.d / v.d < 0.3) hints.push('閲覧した人のうち計算まで進んだ人が3割未満です。トップの説明や入力欄の分かりやすさを見直す余地があります。');
-  if (c.d >= 10 && reg.n === 0) hints.push('計算した人はいますが、登録はまだありません。記録・集計の便利さを結果の近くで伝えると増える可能性があります。');
-  if (e5 > 0) hints.push(`サイト側のエラーが${e5}回ありました。管理画面「アクセス」で確認してください。`);
-  if (!hints.length) hints.push('大きな問題は見つかりませんでした。');
+  if (v.d < 10) hints.push('閲覧はまだ少なめ。SNSや知人への紹介が近道');
+  if (v.n > 0 && fromSearch === 0) hints.push('検索からの流入なし。Search Consoleを確認');
+  if (v.d >= 10 && c.d / v.d < 0.3) hints.push('計算まで進む人が3割未満。入力欄を見直す');
+  if (c.d >= 10 && reg.n === 0) hints.push('登録がまだ0人。記録の便利さを伝える');
+  if (e5 > 0) hints.push(`サイトのエラー${e5}回。「アクセス」タブを確認`);
+  if (!hints.length) hints.push('大きな問題はありません');
 
   const text = [
     `幹事ワリカン 週次レポート(${jst(now - 7 * DAY)}〜${jst(now)})`,
@@ -57,5 +64,18 @@ export async function weeklyReport(env: Env, now = Math.floor(Date.now() / 1000)
     '広告(AdSense)の収益は Google AdSense の管理画面で確認してください(規約上サイト側では計測しません)。',
     '管理画面: https://kanji-warikan.pages.dev/admin/',
   ].join('\n');
-  return { text, views: v.n, calcs: c.n };
+  return {
+    text, views: v.n, calcs: c.n, hints, range: `${jst(now - 7 * DAY)}〜${jst(now)}`,
+    key: [
+      { label: '見に来た人(端末)', value: `${v.d}台`, diff: diff(v.d, vp.d) },
+      { label: '計算した人(端末)', value: `${c.d}台`, diff: diff(c.d, cp.d) },
+      { label: '新規登録', value: `${reg.n}人`, diff: diff(reg.n, regp.n) },
+      { label: 'サイトのエラー', value: `${e5}回`, diff: '' },
+    ],
+    lists: [
+      { label: 'よく見られたページ', items: pages }, { label: 'どこから来たか', items: refs },
+      { label: 'スマホ・PC', items: devs }, { label: '国・地域', items: ctry },
+      { label: 'そのほか', items: [{ k: '計算の回数', n: c.n }, { k: '記録された飲み会', n: sv.n }, { k: 'リンクのクリック', n: cl.n }, { k: 'ページの表示回数', n: v.n }] },
+    ],
+  };
 }

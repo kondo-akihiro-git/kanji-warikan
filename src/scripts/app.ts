@@ -305,6 +305,9 @@ function applyDefaults(d: Defaults) {
 }
 
 let last: (CalcInput & { unit: number }) | null = null;
+// 入力を始めたあとに初期設定が届いても、入力を上書きしない
+let touched = false;
+for (const ev of ['input', 'click', 'change']) $('f').addEventListener(ev, () => { touched = true; }, { once: true });
 let lastCur: Cur = cur;
 
 $('f').addEventListener('submit', (e) => {
@@ -389,7 +392,7 @@ if (saveBtn) {
       document.getElementById('save-note')?.remove();
       void syncHistory(me.email).catch(() => undefined);
       if (me.settings?.warnFrom !== undefined) state.warnFrom = me.settings.warnFrom;
-      if (me.hasSettings && me.settings && !expense.value && !last) applyDefaults(me.settings);
+      if (me.hasSettings && me.settings && !touched && !last) applyDefaults(me.settings);
     })
     .catch(() => undefined);
   saveBtn.addEventListener('click', () => {

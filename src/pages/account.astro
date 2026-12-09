@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
 ---
 <Base title="マイページ(記録・集計)｜幹事ワリカン" description="幹事ワリカンのマイページ。計算結果を記録して、実際に集金した飲み会だけを集計できます。" path="/account/" wide onlyJa>
-<article class="doc acct">
+<article class="doc acct" data-loading>
+  <div class="page-spin" role="status" aria-label="読み込み中"><span></span></div>
   <h1>マイページ</h1>
   <section id="auth" hidden>
     <p class="note ok" id="pending-note" hidden>登録(またはログイン)すると、さっきの計算結果が自動で記録されます。</p>
@@ -40,7 +41,7 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
     </div>
   </section>
   <section id="dash" hidden>
-    <p class="who-line"><span>ログイン中のアカウント: <b id="d-email"></b></span> <span class="who-act"><a id="admin-link" href="/admin/" hidden>管理画面</a> <button type="button" id="d-logout" class="linkbtn">ログアウト</button></span></p>
+    <p class="who-line"><span class="who-id">ログイン中: <b id="d-email"></b></span> <span class="who-act"><a id="admin-link" href="/admin/" hidden>管理画面</a> <button type="button" id="d-logout" class="linkbtn">ログアウト</button></span></p>
     <nav class="tabs" role="tablist" aria-label="マイページのメニュー">
       <button type="button" class="chip" data-p="saved" aria-pressed="true">記録した飲み会</button>
       <button type="button" class="chip" data-p="analysis" aria-pressed="false">集計</button>
@@ -48,14 +49,14 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
       <button type="button" class="chip" data-p="account" aria-pressed="false">アカウント</button>
     </nav>
     <div id="p-saved" class="panel">
-      <p class="note">名前を押すと、計算に使った設定を確認でき、同じ設定で計算し直せます。計算ページの「この結果をマイページに記録」で追加できます。計算し直して何度記録してもかまいません。<b class="mk">実際に集金した記録</b>に「集金した」のチェックを入れると、「集計」に反映されます。記録は5年で自動削除されます。</p>
+      <p class="note nw step-note"><b class="mk">☑集金した</b> にチェックした分が「集計」に入ります</p>
       <p class="note ok" id="pending-msg" role="status"></p>
-      <p class="ev-tools"><button type="button" id="csv-dl" class="chip" hidden>記録をCSVファイルで保存(Excelなどで開けます)</button></p>
+      <p class="ev-tools"><button type="button" id="csv-dl" class="chip" hidden>CSVで保存<small>Excelで開けます</small></button></p>
       <ul id="ev-list" class="evl"></ul>
       <p class="note" id="ev-empty" hidden>まだ記録がありません。<a href="/">計算ページ</a>で計算して記録してください。</p>
     </div>
     <div id="p-analysis" class="panel" hidden>
-      <p class="note">「集金した」にチェックを入れた記録だけを集計しています。</p>
+      <p class="note nw">集金が済んだ飲み会だけを数えています。</p>
       <div class="seg an-cur" id="an-cur" hidden></div>
       <div class="stats" id="stats"></div>
       <div class="cards">
@@ -67,7 +68,7 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
     <div id="p-settings" class="panel" hidden>
     <form id="settings-form" class="sec" novalidate>
       <h2>計算ページの初期設定</h2>
-      <p class="note" style="margin-top:0">計算ページを開いたときの最初の値です。ログイン中だけ使われます。通貨・費用の合計・金額のきざみ・総人数・幹事の人数・利益・幹事1人の割引を決められます。</p>
+      <p class="note nw" style="margin-top:0">計算ページを開いたときに、最初から入っている値を決められます。</p>
       <div class="fgrid">
         <div><label for="s-cur">通貨</label><div class="sel"><select id="s-cur">{CURRENCIES.map((c) => <option value={c}>{sym(c)} {c}</option>)}</select></div></div>
         <div><label for="s-expense">費用の合計(<span class="s-sym">¥</span>)</label><input id="s-expense" type="text" inputmode="numeric" maxlength="10" placeholder="未設定" /></div>

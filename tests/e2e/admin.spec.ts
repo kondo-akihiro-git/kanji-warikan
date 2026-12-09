@@ -137,17 +137,18 @@ test('設定・パスワード変更・再設定・登録メール・管理画�
   await expect(page.locator('#ad-main')).toBeVisible();
   await expect(page.locator('#ov-stats')).toContainText('登録者数');
   // メールの状態とテスト送信(開発用の console 送信)
-  await expect(page.locator('#mail-st')).toContainText('送信できます');
+  await expect(page.locator('#mail-test')).toBeVisible();
   await page.click('#mail-test');
   await expect(page.locator('#mail-msg')).toContainText('送信しました');
   await page.click('[data-tab="access"]');
   await expect(page.locator('#ac-stats')).toContainText('アクセス(24時間)');
-  await expect(page.locator('#ac-recent')).toContainText('/api/admin/mail-test');
+  await expect(page.locator('#ac-recent')).toContainText('/api/');
   await page.click('[data-tab="users"]');
   await expect(page.locator('#users-table')).toContainText(user);
   await page.locator('#users-table tr', { hasText: user }).getByText('詳細').click();
   await expect(page.locator('#user-detail')).toBeVisible();
   await page.click('[data-tab="logs"]');
+  await page.selectOption('#log-type', 'pw_change');
   await expect(page.locator('#logs-table')).toContainText('パスワード変更');
   // 画面管理
   await page.goto('/admin/screens/');
@@ -189,8 +190,16 @@ test('計測: 計算実行とクリックが記録される(個人情報なし)'
   // ページ閲覧(流入元はドメインだけ)が記録され、まとめに出る
   expect(txt).toContain('"type":"view"');
   await pa.goto('/admin/');
-  await expect(pa.locator('#ov-report')).toContainText('■ 閲覧:');
-  await expect(pa.locator('#ov-report')).toContainText('■ 気づき');
+  await expect(pa.locator('#rp-key')).toContainText('見に来た人');
+  await expect(pa.locator('#rp-hints')).toContainText('まず確認すること');
+  await expect(pa.locator('#rp-lists')).toContainText('よく見られたページ');
+  // 一覧APIはページ送りできる
+  const p1 = await (await pa.request.get('/api/admin/logs?page=1&size=1')).json();
+  expect(p1.logs.length).toBe(1);
+  expect(p1.hasMore).toBe(true);
+  const p2 = await (await pa.request.get('/api/admin/logs?page=2&size=1')).json();
+  expect(p2.page).toBe(2);
+  expect(p2.logs[0].id).not.toBe(p1.logs[0].id);
 });
 
 test('計測: ?notrack=1 を開いた端末は数えない(?notrack=0 で戻る)', async ({ page, browser, baseURL }, info) => {
