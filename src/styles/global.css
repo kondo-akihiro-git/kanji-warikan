@@ -317,3 +317,10 @@ b,strong,h1,h2,h3{font-weight:600}
 .column .src p{color:var(--sub);margin:6px 0 0}
 .crumb{font-size:.78rem;color:var(--sub);margin:4px 0}
 .col-links{margin-top:10px}
+
+.w-more{font-size:.78rem;display:inline-block;padding:3px 0;margin-left:6px}
+.feat h2{font-size:1rem;margin:0 0 8px}
+.feat ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feat li b{display:block;font-size:.88rem}
+.feat li span{display:block;font-size:.8rem;color:var(--sub)}
+.feat-sample{margin-top:10px}

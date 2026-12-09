@@ -23,6 +23,8 @@ export interface Dict {
   history: string; last: string; histTitle: string; histEmpty: string; histClear: string; close: string; histLine: string;
   w: [string, string, string, string, string];
   w3x: string;
+  warnMore: string;
+  feat: { h: string; items: Array<[string, string]>; sampleH?: string };
   err: Record<string, string>;
   nav: { guide: string; calc: string; tips: string; about: string; privacy: string; terms: string; contact: string; jaOnly: string };
   intro: { h: string; p: string };
@@ -42,6 +44,9 @@ export interface CalcPageText {
   exH: string; exIntro: string; barCaption: string; exRows: string[];
   noteH: string; notes: string[];
 }
+
+/** 解説記事がある言語 */
+export const ARTICLE_LANGS: readonly Lang[] = ['ja', 'en', 'ko', 'zh'];
 
 export const localePath = (lang: Lang, path: string) => (lang === 'ja' ? path : `/${lang}${path}`);
 

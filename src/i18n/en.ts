@@ -18,6 +18,8 @@ export const en: Dict = {
   histLine: 'Cost {e}, {p} people ({o} org.) → guest {g}',
   w: ['{r}x the base price', '{r}x the base price: a little high', '{r}x the base price: higher than usual', '{r}x the base price: quite high', '{r}x the base price: please double-check'],
   w3x: 'Profit is 3x the cost or more. Please check your input.',
+  warnMore: "How to check if the fee is too high",
+  feat: { h: "What makes Kanji Warikan different", items: [["Work backwards from profit and discount", "Set the extra amount you want to collect and the organizer discount, and each guest’s amount is worked out for you."], ["See overcharging as a multiple", "It shows how many times the base price (cost ÷ people) each guest pays, and warns when it is too high."]] },
   err: {
     expense: 'Enter a total cost of 1 or more', expenseMax: 'Cost must be {n} or less',
     people: 'Need at least 2 people', peopleMax: 'Up to {n} people',
