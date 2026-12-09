@@ -15,6 +15,7 @@ import { PACK as pl } from './pl';
 import { PACK as ms } from './ms';
 import { PACK as fil } from './fil';
 import { PACK as zhTw } from './zh-tw';
+import { PACK as ar } from './ar';
 
 /** 追加言語の記事パック(言語を足すときはここに登録し、src/i18n/index.ts の ARTICLE_LANGS にも足す) */
-export const PACKS: Partial<Record<Lang, LangPack>> = { es, pt, fr, de, id, vi, th, hi, ru, tr, it, pl, ms, fil, 'zh-tw': zhTw };
+export const PACKS: Partial<Record<Lang, LangPack>> = { es, pt, fr, de, id, vi, th, hi, ru, tr, it, pl, ms, fil, 'zh-tw': zhTw, ar };

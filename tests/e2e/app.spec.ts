@@ -286,7 +286,7 @@ test('解説記事・FAQ: 英韓中でも記事と構造化データがあり、
   expect(sm).toContain('/faq/');
 });
 
-test('追加言語: 20言語の切替・通貨が使え、記事のない言語は記事ページを出さない', async ({ page, request }) => {
+test('追加言語: 20言語の切替・通貨が使え、アラビア語は右から左で記事も出る', async ({ page, request }) => {
   await page.goto('/th/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'th');
   await page.fill('#expense', '3000'); await page.fill('#people', '10'); await page.click('#go');
@@ -301,8 +301,11 @@ test('追加言語: 20言語の切替・通貨が使え、記事のない言語�
   const sm = await (await request.get('/sitemap.xml')).text();
   expect(sm).toContain('/th/</loc>');
   expect(sm).toContain('/ar/</loc>');
-  expect(sm).not.toContain('/ar/column/');
-  expect((await request.get('/ar/column/')).status()).toBe(404);
+  expect(sm).toContain('/ar/column/');
+  expect((await request.get('/ar/column/')).status()).toBe(200);
+  await page.goto('/ar/column/keisha-warikan/');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('main svg').first()).toBeVisible();
   await page.goto('/zh-tw/');
   await expect(page.locator('link[rel="alternate"][hreflang="zh-Hant"]')).toHaveCount(1);
   await expect(page.locator('link[rel="alternate"][hreflang="th"]')).toHaveCount(1);
