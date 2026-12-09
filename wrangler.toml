@@ -11,3 +11,5 @@ migrations_dir = "migrations"
 [vars]
 # Brevo の APIキーの有効期限(キーを作り直したらこの日付も更新する。docs/private/OPERATIONS.md(非公開・ローカルのみ))
 MAIL_KEY_EXPIRES = "2027-12-08"
+# Googleログインのクライアント ID(公開される識別子で秘密ではない)。秘密の値 GOOGLE_CLIENT_SECRET は Cloudflare のシークレット
+GOOGLE_CLIENT_ID = "319882509675-kdvma2k9dj3d69s4vrkn0ek05aj99lu4.apps.googleusercontent.com"
