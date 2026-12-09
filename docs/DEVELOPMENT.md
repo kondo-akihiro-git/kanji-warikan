@@ -19,4 +19,4 @@ feature ブランチ → PR → CI(verify)成功 → main へマージで本番�
 - 記事の書き方: [CONTENT_GUIDE.md](CONTENT_GUIDE.md) / SEO: [SEO.md](SEO.md) / テスト: [TESTING.md](TESTING.md)
 - 競合分析と方針: [analysis/COMPETITOR_ANALYSIS_2026-12-09.md](analysis/COMPETITOR_ANALYSIS_2026-12-09.md)
 - 環境変数(名前のみ): [ENVIRONMENT_VARIABLES.md](ENVIRONMENT_VARIABLES.md) / 技術判断: [DECISIONS.md](DECISIONS.md)
-- README の画面画像は `docs/images/`(ローカルの `npm run preview` で撮影。テスト用アカウントは撮影後に削除)
+- README の画面画像は `docs/images/`。画面を変えたら、`npm run preview` を起動した状態で `npm run shots` を実行して撮り直す(撮影用の仮アカウントは自動で削除)

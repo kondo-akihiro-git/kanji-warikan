@@ -439,3 +439,5 @@ body:has(.acct[data-loading]) footer.site{visibility:hidden}
 .who-id b{overflow-wrap:anywhere}
 .step-note{font-size:.76rem}
 .stat b.mk{width:fit-content}
+.bar>.seg-profit,.bar>.seg-org{flex:none;min-width:max-content;padding:0 6px}
+.flowsvg{min-width:900px}

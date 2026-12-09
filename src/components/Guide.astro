@@ -23,7 +23,8 @@ const g = t.guidePage;
     {t.feat.sampleH && (
     <div class="feat-sample" role="img" aria-label={t.feat.sampleH}>
       <p class="note">{t.feat.sampleH}</p>
-      {[['2026年4月', 3000, 100], ['2026年8月', 3000, 100], ['2026年12月', 4500, 100]].map(([l, v]) => <div class="an-row"><span class="an-l">{l}</span><div class="bar-o"><div class="bar-i" style={`width:${Math.round((v as number) / 4500 * 100)}%;background:var(--c-profit)`}></div></div><span class="an-v">{'¥' + (v as number).toLocaleString('en-US')}</span></div>)}
+      <div class="stats"><div class="stat"><span>2026年の幹事の利益</span><b class="mk">¥10,500</b></div><div class="stat"><span>記録した飲み会</span><b>3回</b></div></div>
+      {[['4月 歓迎会', 3000], ['8月 BBQ', 3000], ['12月 忘年会', 4500]].map(([l, v]) => <div class="an-row"><span class="an-l">{l}</span><div class="bar-o"><div class="bar-i" style={`width:${Math.round((v as number) / 4500 * 100)}%;background:var(--c-profit)`}></div></div><span class="an-v">{'¥' + (v as number).toLocaleString('en-US')}</span></div>)}
     </div>)}
   </section>
   <ColumnLinks lang={lang} />
