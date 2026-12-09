@@ -13,17 +13,16 @@ if (!r.ok) throw new Error('demo calc failed');
 const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(2)}%`;
 const guestSum = r.guests * r.guestPrice;
 const orgSum = d.organizers * r.organizerPrice;
+const rl = c.resultLabels ?? [c.legend.guest, c.legend.org, c.legend.profit];
 const f = (n: number) => t.cur + n.toLocaleString('en-US');
 ---
 <Base title={c.title} description={c.description} path="/guide/calculation/" lang={lang} wide>
 <article class="doc">
   <h1>{c.h1}</h1>
   <p class="sub-lead">{c.lead}</p>
-  <section class="sec"><h2>{c.stepsH}</h2>
-  <ol class="flow">{c.steps.map((s, i) => <li><b class="num">{i + 1}</b><span>{s.replace(/\n/g, ' ')}</span></li>)}</ol></section>
   <div class="exp-grid">
   <section class="sec"><h2>{c.exH}</h2>
-  <p>{c.exIntro}</p>
+  <p class="ex-if"><b>{c.exIntro}</b></p>
   <div class="bars" role="img" aria-label={c.barCaption}>
     <div class="bar"><div class="seg-cost" style="flex:1">{c.legend.cost} {f(d.expense)}</div><div class="seg-profit" style={`width:${pct(r.actualProfit, r.collected)}`}>{f(r.actualProfit)}</div></div>
     <p class="cap">{c.barCaption} = {f(r.collected)}</p>
@@ -31,7 +30,12 @@ const f = (n: number) => t.cur + n.toLocaleString('en-US');
     <p class="cap">{c.legend.org}: {f(r.organizerPrice)}</p>
   </div>
   <ul class="keys"><li class="k-cost">{c.legend.cost}</li><li class="k-profit">{c.legend.profit}</li><li class="k-guest">{c.legend.guest}</li><li class="k-org">{c.legend.org}</li></ul>
-  <ol class="ex">{c.exRows.map((x) => <li>{x}</li>)}</ol>
+  {c.resultH && <h3 class="ex-res-h">{c.resultH}</h3>}
+  <div class="stats ex-res">
+    <div class="stat"><span>{rl[0]}</span><b>{f(r.guestPrice)}</b></div>
+    <div class="stat"><span>{rl[1]}</span><b>{f(r.organizerPrice)}</b></div>
+    <div class="stat"><span>{rl[2]}</span><b>{f(r.actualProfit)}</b></div>
+  </div>
   </section>
   <section class="sec"><h2>{c.noteH}</h2><ul class="notes">{c.notes.map((x, i) => <li>{i === 0 ? <b class="mk">{x}</b> : x}</li>)}</ul></section>
   </div>

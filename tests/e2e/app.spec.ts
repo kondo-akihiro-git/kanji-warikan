@@ -139,7 +139,8 @@ test('使い方・計算方法ページと静的ページ', async ({ page, reque
   await expect(page.locator('[data-gstep]')).toHaveCount(6);
   await expect(page.locator('#r-guest')).toHaveText('¥3,700');
   await page.goto('/guide/calculation/');
-  await expect(page.locator('ol.flow li')).toHaveCount(4);
+  await expect(page.locator('.ex-res .stat')).toHaveCount(3);
+  await expect(page.locator('.ex-res')).toContainText('¥3,700');
   for (const p of ['/en/guide/', '/ko/guide/calculation/', '/zh/guide/', '/guide/tips/', '/privacy/', '/terms/', '/about/', '/contact/', '/sitemap.xml', '/robots.txt', '/ads.txt'])
     expect((await request.get(p)).status(), p).toBe(200);
   expect((await request.get('/nope/')).status()).toBe(404);
