@@ -1,6 +1,6 @@
 ---
 import { UI } from '../features/column';
-import { localePath, type Lang } from '../i18n';
+import { localePath, type ArtLang as Lang } from '../i18n';
 const { lang = 'ja' } = Astro.props as { lang?: Lang };
 const u = UI[lang];
 const L: Record<Lang, [string, string][]> = {

@@ -67,7 +67,7 @@ const discChips = [[0, t.d0], [30, t.d30], [50, t.d50], [70, t.d70], [100, t.d10
     <div><span class="who">{t.guest}</span><span class="n" id="r-guest">{res ? f(res.guestPrice) : '…'}</span></div>
     <div><span class="who">{t.organizer}</span><span class="n org" id="r-org">{res ? f(res.organizerPrice) : '…'}</span></div>
   </div>
-  <div class="warns" id="warns"><div class="wl"><span class="w" id="w-price">{w && w.level > 0 ? t.w[w.level - 1]!.replace('{r}', w.ratio) : ''}</span><span class="w" id="w-profit"></span>{ARTICLE_LANGS.includes(lang) && <a class="w-more" id="w-more" href={localePath(lang, '/column/kaihi-takasugi/')} hidden={!(w && w.level > 0)}>{t.warnMore}</a>}</div></div>
+  <div class="warns" id="warns"><div class="wl"><span class="w" id="w-price">{w && w.level > 0 ? t.w[w.level - 1]!.replace('{r}', w.ratio) : ''}</span><span class="w" id="w-profit"></span>{ARTICLE_LANGS.includes(lang as never) && <a class="w-more" id="w-more" href={localePath(lang, '/column/kaihi-takasugi/')} hidden={!(w && w.level > 0)}>{t.warnMore}</a>}</div></div>
   <dl class="sum">
     <dt>{t.base}</dt><dd id="r-base">{res ? f(res.basePrice) : '…'}</dd>
     <dt>{t.collected}</dt><dd id="r-col">{res ? f(res.collected) : '…'}</dd>

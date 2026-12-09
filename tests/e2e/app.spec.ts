@@ -285,3 +285,24 @@ test('解説記事・FAQ: 英韓中でも記事と構造化データがあり、
   await expect(page.locator('h1')).toContainText('よくある質問');
   expect(sm).toContain('/faq/');
 });
+
+test('追加言語: 20言語の切替・通貨が使え、記事のない言語は記事ページを出さない', async ({ page, request }) => {
+  await page.goto('/th/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'th');
+  await page.fill('#expense', '3000'); await page.fill('#people', '10'); await page.click('#go');
+  await expect(page.locator('#r-guest')).toContainText('฿');
+  await page.click('#lang-menu summary');
+  await expect(page.locator('#lang-menu .lall a')).toHaveCount(20);
+  await page.click('#lang-menu details.more:last-of-type summary');
+  await page.click('#lang-menu [data-cur="VND"]');
+  await expect(page.locator('#cur-now')).toHaveText('₫');
+  await page.fill('#expense', '3000000'); await page.fill('#people', '10'); await page.click('#go');
+  await expect(page.locator('#r-guest')).toContainText('₫');
+  const sm = await (await request.get('/sitemap.xml')).text();
+  expect(sm).toContain('/th/</loc>');
+  expect(sm).not.toContain('/th/column/');
+  expect((await request.get('/th/column/')).status()).toBe(404);
+  await page.goto('/zh-tw/');
+  await expect(page.locator('link[rel="alternate"][hreflang="zh-Hant"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="alternate"][hreflang="th"]')).toHaveCount(1);
+});

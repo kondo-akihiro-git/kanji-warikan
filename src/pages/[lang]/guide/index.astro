@@ -1,8 +1,9 @@
 ---
+import { ARTICLE_LANGS, type Lang } from '../../../i18n';
 import Guide from '../../../components/Guide.astro';
 export function getStaticPaths() {
-  return ['en', 'ko', 'zh'].map((lang) => ({ params: { lang } }));
+  return ARTICLE_LANGS.filter((l) => l !== 'ja').map((lang) => ({ params: { lang } }));
 }
 const { lang } = Astro.params;
 ---
-<Guide lang={lang as 'en' | 'ko' | 'zh'} />
+<Guide lang={lang as Lang} />

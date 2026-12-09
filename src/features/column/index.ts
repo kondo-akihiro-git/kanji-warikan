@@ -1,4 +1,4 @@
-import type { Lang } from '../../i18n';
+import type { ArtLang as Lang } from '../../i18n';
 import { ARTICLES_JA } from './articles.ja';
 import { ARTICLES_EN } from './articles.en';
 import { ARTICLES_KO } from './articles.ko';

@@ -1,8 +1,21 @@
-export const LANGS = ['ja', 'en', 'ko', 'zh'] as const;
+/** 解説記事(と図)がある言語 */
+export const ARTICLE_LANGS = ['ja', 'en', 'ko', 'zh'] as const;
+export type ArtLang = (typeof ARTICLE_LANGS)[number];
+/** 画面(計算・使い方・計算方法)がある言語。URLは ja が `/`、ほかは `/<lang>/` */
+export const LANGS = [...ARTICLE_LANGS, 'zh-tw', 'id', 'vi', 'th', 'ms', 'fil', 'hi', 'bn', 'my', 'km', 'es', 'pt', 'fr', 'de', 'ru', 'tr'] as const;
 export type Lang = (typeof LANGS)[number];
+export const NEW_LANGS = LANGS.filter((l) => !(ARTICLE_LANGS as readonly string[]).includes(l));
 
-export const HTML_LANG: Record<Lang, string> = { ja: 'ja', en: 'en', ko: 'ko', zh: 'zh-Hans' };
-export const LANG_NAME: Record<Lang, string> = { ja: '日本語', en: 'English', ko: '한국어', zh: '简体中文' };
+export const HTML_LANG: Record<Lang, string> = {
+  ja: 'ja', en: 'en', ko: 'ko', zh: 'zh-Hans', 'zh-tw': 'zh-Hant', id: 'id', vi: 'vi', th: 'th', ms: 'ms', fil: 'fil', hi: 'hi', bn: 'bn', my: 'my', km: 'km', es: 'es', pt: 'pt', fr: 'fr', de: 'de', ru: 'ru', tr: 'tr',
+};
+export const LANG_NAME: Record<Lang, string> = {
+  ja: '日本語', en: 'English', ko: '한국어', zh: '简体中文', 'zh-tw': '繁體中文', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', th: 'ไทย', ms: 'Bahasa Melayu', fil: 'Filipino', hi: 'हिन्दी', bn: 'বাংলা', my: 'မြန်မာ', km: 'ខ្មែរ', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', tr: 'Türkçe',
+};
+/** 切替の先頭に常に出す言語(固定) */
+export const CORE_LANGS: readonly Lang[] = ['en', 'ja', 'zh', 'ko'];
+/** そのパスのページがある言語(解説記事・FAQは記事のある言語だけ) */
+export const langsFor = (path: string): readonly Lang[] => (/^\/(column|faq|guide)\//.test(path) ? ARTICLE_LANGS : LANGS);
 
 export interface Dict {
   brand: string;
@@ -28,6 +41,7 @@ export interface Dict {
   err: Record<string, string>;
   nav: { guide: string; calc: string; tips: string; about: string; privacy: string; terms: string; contact: string; jaOnly: string };
   intro: { h: string; p: string };
+  menu: { lang: string; cur: string; nearby: string; all: string; moreCur: string };
   guidePage: GuideText;
   calcPage: CalcPageText;
 }
@@ -44,9 +58,6 @@ export interface CalcPageText {
   exH: string; exIntro: string; barCaption: string; exRows: string[];
   noteH: string; notes: string[];
 }
-
-/** 解説記事がある言語 */
-export const ARTICLE_LANGS: readonly Lang[] = ['ja', 'en', 'ko', 'zh'];
 
 export const localePath = (lang: Lang, path: string) => (lang === 'ja' ? path : `/${lang}${path}`);
 
