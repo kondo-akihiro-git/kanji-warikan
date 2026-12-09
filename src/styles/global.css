@@ -441,7 +441,16 @@ body:has(.acct[data-loading]) footer.site{visibility:hidden}
 .stat b.mk{width:fit-content}
 .bar>.seg-profit,.bar>.seg-org{flex:none;min-width:max-content;padding:0 6px}
 .flowsvg{min-width:900px}
-/* ロゴ: 「幹事ワリカン」の下にジョッキと同じ黄色のマーカー。ジョッキの底はマーカーの下端にそろえる */
-.brand{display:inline-flex;align-items:flex-end;gap:3px}
-.brand span{line-height:1.02;padding:0 2px;background:linear-gradient(transparent 66%,#fde68a 66%)}
-.brand .logo{height:1.3em;width:auto;display:block}
+/* ロゴ: ジョッキ + 「幹事ワリ÷カン」。ジョッキは「幹」に寄せ、底を文字の下端より気持ち下にそろえる(目で見て合う位置) */
+.brand{display:inline-flex;align-items:baseline;gap:1px}
+.brand .logo{height:1.25em;width:auto;transform:translateY(.13em)}
+.brand .div{color:#fde68a;font-weight:800;margin:0 -.12em;display:inline-block}
+/* 結果のコピー: 合計の右下に小さなアイコン */
+.sumrow{display:flex;align-items:flex-end;gap:8px}
+.sumrow dl.sum{flex:1;min-width:0}
+.sumrow .copyrow{position:relative;flex:none;margin:0}
+.copyicon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--pri-d);cursor:pointer;padding:0}
+.copyicon[hidden]{display:none}
+.sumrow #copy-done{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.copyicon.done{background:var(--pri-d);color:#fff;border-color:var(--pri-d)}
+.copyicon .ok{display:none}.copyicon.done .ok{display:block}.copyicon.done .cp{display:none}
