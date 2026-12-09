@@ -2,7 +2,7 @@ import { LIMITS } from '../../src/features/calculator/calc';
 import { CUR, isCur, type Cur } from '../../src/features/calculator/currency';
 
 export interface Settings { people: number; organizers: number; discount: number; profitMode: 'perOrganizer' | 'total'; profit: number; unit: number; warnFrom: number; expense: number; currency: Cur }
-export const DEFAULT_SETTINGS: Settings = { currency: 'JPY', people: 10, organizers: 1, discount: 0, profitMode: 'perOrganizer', profit: 0, unit: 100, warnFrom: 12, expense: 0 };
+export const DEFAULT_SETTINGS: Settings = { currency: 'JPY', people: 5, organizers: 1, discount: 0, profitMode: 'perOrganizer', profit: 0, unit: 100, warnFrom: 12, expense: 0 };
 export const WARN_FROM = [0, 11, 12, 13, 15, 17, 20] as const;
 
 const int = (v: unknown, a: number, b: number): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= a && v <= b;

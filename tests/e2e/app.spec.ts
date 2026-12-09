@@ -5,6 +5,7 @@ const top = (page: import('@playwright/test').Page, id: string) =>
 
 test('例: 一般3,700円・集金33,300円・基本料金表示', async ({ page }) => {
   await page.goto('/');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '30000');
   await page.click('#mode [data-v="total"]');
   await page.fill('#profit', '3000');
@@ -67,6 +68,7 @@ test('人数変更とエラー表示でレイアウト不動', async ({ page }) 
 
 test('丸め単位を変更できる', async ({ page }) => {
   await page.goto('/');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '10000');
   await page.selectOption('#unit', '1000');
   await page.click('#go');
@@ -78,6 +80,7 @@ test('丸め単位を変更できる', async ({ page }) => {
 
 test('スピナーはボタン中央に重なる', async ({ page }) => {
   await page.goto('/');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '10000');
   await page.click('#go');
   const [b, s] = await Promise.all([page.locator('#go').boundingBox(), page.locator('#go .spin').boundingBox()]);
@@ -87,9 +90,11 @@ test('スピナーはボタン中央に重なる', async ({ page }) => {
 
 test('履歴: 複数件保存・一覧から復元・全削除', async ({ page }) => {
   await page.goto('/');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '30000');
   await page.click('#go');
   await expect(page.locator('#r-guest')).not.toHaveText('…');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '12000');
   await page.click('#go');
   await expect(page.locator('#hist-n')).toHaveText(' (2)');
@@ -106,6 +111,7 @@ test('履歴: 複数件保存・一覧から復元・全削除', async ({ page }
 test('破損したlocalStorageでも動く', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('kanji-warikan:history:v2', '{bad'));
   await page.goto('/');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '12000');
   await page.click('#go');
   await expect(page.locator('#r-guest')).not.toHaveText('…');
@@ -119,6 +125,7 @@ test('多言語: en/ko/zh が表示され hreflang がある', async ({ page }) 
     await expect(page.locator('link[hreflang="ja"]')).toHaveCount(1);
   }
   await page.goto('/en/');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '300');
   await page.click('#mode [data-v="total"]');
   await page.fill('#profit', '30');
@@ -184,6 +191,7 @@ test('連絡用の文章をコピーできる', async ({ page, context }, info) 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
   await expect(page.locator('#copy-msg')).toBeHidden();
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '30000');
   await page.click('#go');
   await expect(page.locator('#copy-msg')).toBeVisible();
@@ -235,6 +243,7 @@ test('通貨の切替: ウォンにすると、きざみ・利益のボタン・
   await expect(page.locator('#unit option')).toHaveText(['₩100', '₩500', '₩1,000', '₩5,000', '₩10,000']);
   await expect(page.locator('#unit')).toHaveValue('1000');
   await expect(page.locator('#pchips .chip')).toHaveText(['0', '5,000', '10,000', '20,000']);
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '300000');
   await page.click('#go');
   await expect(page.locator('#r-guest')).toHaveText('₩30,000');
@@ -289,6 +298,7 @@ test('解説記事・FAQ: 英韓中でも記事と構造化データがあり、
 test('追加言語: 20言語の切替・通貨が使え、アラビア語は右から左で記事も出る', async ({ page, request }) => {
   await page.goto('/th/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'th');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '3000'); await page.fill('#people', '10'); await page.click('#go');
   await expect(page.locator('#r-guest')).toContainText('฿');
   await page.click('#lang-menu summary');
@@ -296,6 +306,7 @@ test('追加言語: 20言語の切替・通貨が使え、アラビア語は右�
   await page.click('#lang-menu details.more:last-of-type summary');
   await page.click('#lang-menu [data-cur="VND"]');
   await expect(page.locator('#cur-now')).toHaveText('₫');
+  await page.fill('#people', '10'); // 既定は5人。例の数字は10人で計算
   await page.fill('#expense', '3000000'); await page.fill('#people', '10'); await page.click('#go');
   await expect(page.locator('#r-guest')).toContainText('₫');
   const sm = await (await request.get('/sitemap.xml')).text();

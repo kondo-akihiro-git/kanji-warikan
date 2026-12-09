@@ -5,7 +5,8 @@ import Calculator from './Calculator.astro';
 import { DICTS } from '../i18n/dicts';
 import { localePath, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
-const g = DICTS[lang].guidePage;
+const t = DICTS[lang];
+const g = t.guidePage;
 ---
 <Base title={g.title} description={g.description} path="/guide/" lang={lang} wide>
 <article class="doc">
@@ -16,6 +17,15 @@ const g = DICTS[lang].guidePage;
   </div>
   <noscript><ol class="legend">{g.pins.map((p) => <li><span>{p}</span></li>)}</ol></noscript>
   <p><a class="cta" href={localePath(lang, '/')}>{g.tryIt}</a></p>
+  <section class="card feat" aria-labelledby="feat-h">
+    <h2 id="feat-h">{t.feat.h}</h2>
+    <ul>{t.feat.items.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+    {t.feat.sampleH && (
+    <div class="feat-sample" role="img" aria-label={t.feat.sampleH}>
+      <p class="note">{t.feat.sampleH}</p>
+      {[['2026年4月', 3000, 100], ['2026年8月', 3000, 100], ['2026年12月', 4500, 100]].map(([l, v]) => <div class="an-row"><span class="an-l">{l}</span><div class="bar-o"><div class="bar-i" style={`width:${Math.round((v as number) / 4500 * 100)}%;background:var(--c-profit)`}></div></div><span class="an-v">{'¥' + (v as number).toLocaleString('en-US')}</span></div>)}
+    </div>)}
+  </section>
   <ColumnLinks lang={lang} />
 </article>
 <script>import '../scripts/guide.ts';</script>

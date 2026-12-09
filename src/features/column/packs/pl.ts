@@ -1,4 +1,3 @@
-/* eslint-disable no-irregular-whitespace -- polska typografia: twarda spacja w liczbach i przed jednostkami */
 import type { LangPack } from '../types';
 import { demoNums } from './util';
 

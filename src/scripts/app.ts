@@ -13,7 +13,7 @@ const cfg: Cfg = JSON.parse($('cfg').textContent || '{}');
 // 通貨: ヘッダーで選んだもの(未選択なら言語の通貨)。計算は1つの通貨だけで行う
 let cur: Cur = LANG_CUR[cfg.lang] ?? 'JPY';
 const yen = (n: number, c: Cur = cur) => money(c, n, cfg.lang);
-const state = { warnFrom: 12, people: 10, org: 1, discount: 0, mode: 'perOrganizer' as ProfitMode };
+const state = { warnFrom: 12, people: 5, org: 1, discount: 0, mode: 'perOrganizer' as ProfitMode };
 
 const expense = $<HTMLInputElement>('expense');
 const profit = $<HTMLInputElement>('profit');
