@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { anyFigure, getArticles, RELATED, UPDATED, uiOf, shortTitle } from '../features/column';
+import { anyFigure, getArticles, RELATED, UPDATED, uiOf, shortTitle, seoTitle } from '../features/column';
 import { HTML_LANG, localePath, type Lang } from '../i18n';
 const { lang, slug } = Astro.props as { lang: Lang; slug: string };
 const list = getArticles(lang);
@@ -17,7 +17,7 @@ const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, inLanguage: HTML_LANG[lang], dateModified: UPDATED, datePublished: UPDATED, author: { '@type': 'Organization', name: u.brand } },
 ];
 ---
-<Base title={`${a.title}｜${u.brand}`} description={a.description} path={path} lang={lang} wide jsonLd={jsonLd} ogImage={`/og/${a.slug}.png`}>
+<Base title={`${seoTitle(a.title)}｜${u.brand}`} description={a.description} path={path} lang={lang} wide jsonLd={jsonLd} ogImage={`/og/${a.slug}.png`}>
 <article class="doc column">
 <nav class="crumb" aria-label={u.crumbLabel}><a href={localePath(lang, '/')}>{u.crumbHome}</a> › <a href={localePath(lang, '/column/')}>{u.crumbCol}</a></nav>
 <h1>{a.title}</h1>
