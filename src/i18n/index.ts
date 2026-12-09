@@ -2,15 +2,15 @@
 export const ARTICLE_LANGS = ['ja', 'en', 'ko', 'zh'] as const;
 export type ArtLang = (typeof ARTICLE_LANGS)[number];
 /** 画面(計算・使い方・計算方法)がある言語。URLは ja が `/`、ほかは `/<lang>/` */
-export const LANGS = [...ARTICLE_LANGS, 'zh-tw', 'id', 'vi', 'th', 'ms', 'fil', 'hi', 'bn', 'my', 'km', 'es', 'pt', 'fr', 'de', 'ru', 'tr'] as const;
+export const LANGS = [...ARTICLE_LANGS, 'zh-tw', 'id', 'vi', 'th', 'ms', 'fil', 'hi', 'es', 'pt', 'fr', 'de', 'ru', 'tr'] as const;
 export type Lang = (typeof LANGS)[number];
 export const NEW_LANGS = LANGS.filter((l) => !(ARTICLE_LANGS as readonly string[]).includes(l));
 
 export const HTML_LANG: Record<Lang, string> = {
-  ja: 'ja', en: 'en', ko: 'ko', zh: 'zh-Hans', 'zh-tw': 'zh-Hant', id: 'id', vi: 'vi', th: 'th', ms: 'ms', fil: 'fil', hi: 'hi', bn: 'bn', my: 'my', km: 'km', es: 'es', pt: 'pt', fr: 'fr', de: 'de', ru: 'ru', tr: 'tr',
+  ja: 'ja', en: 'en', ko: 'ko', zh: 'zh-Hans', 'zh-tw': 'zh-Hant', id: 'id', vi: 'vi', th: 'th', ms: 'ms', fil: 'fil', hi: 'hi', es: 'es', pt: 'pt', fr: 'fr', de: 'de', ru: 'ru', tr: 'tr',
 };
 export const LANG_NAME: Record<Lang, string> = {
-  ja: '日本語', en: 'English', ko: '한국어', zh: '简体中文', 'zh-tw': '繁體中文', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', th: 'ไทย', ms: 'Bahasa Melayu', fil: 'Filipino', hi: 'हिन्दी', bn: 'বাংলা', my: 'မြန်မာ', km: 'ខ្មែរ', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', tr: 'Türkçe',
+  ja: '日本語', en: 'English', ko: '한국어', zh: '简体中文', 'zh-tw': '繁體中文', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', th: 'ไทย', ms: 'Bahasa Melayu', fil: 'Filipino', hi: 'हिन्दी', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', tr: 'Türkçe',
 };
 /** 切替の先頭に常に出す言語(固定) */
 export const CORE_LANGS: readonly Lang[] = ['en', 'ja', 'zh', 'ko'];
