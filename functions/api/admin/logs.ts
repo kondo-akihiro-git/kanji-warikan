@@ -12,7 +12,11 @@ export const onRequestGet: Handler = async (c) => {
                FROM logs l LEFT JOIN users u ON u.id = l.user_id ${ok ? 'WHERE l.type = ?' : ''} ORDER BY l.id DESC LIMIT ? OFFSET ?`;
   const pg = pageOf(c.request.url);
   const st = c.env.DB.prepare(sql);
-  const r = await (ok ? st.bind(type, pg.size + 1, pg.offset) : st.bind(pg.size + 1, pg.offset)).all();
-  const pr = paged(r.results ?? [], pg);
-  return json({ logs: pr.items, page: pr.page, hasMore: pr.hasMore });
+  const cnt = c.env.DB.prepare(`SELECT COUNT(*) AS n FROM logs ${ok ? 'WHERE type = ?' : ''}`);
+  const [r, n] = await Promise.all([
+    (ok ? st.bind(type, pg.size + 1, pg.offset) : st.bind(pg.size + 1, pg.offset)).all(),
+    (ok ? cnt.bind(type) : cnt).first<{ n: number }>(),
+  ]);
+  const pr = paged(r.results ?? [], pg, n?.n ?? 0);
+  return json({ logs: pr.items, page: pr.page, hasMore: pr.hasMore, pages: pr.pages });
 };

@@ -42,7 +42,7 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
   </section>
   <section id="dash" hidden>
     <p class="who-line"><span class="who-id">ログイン中: <b id="d-email"></b></span> <span class="who-act"><a id="admin-link" href="/admin/" hidden>管理画面</a> <button type="button" id="d-logout" class="linkbtn">ログアウト</button></span></p>
-    <nav class="tabs" role="tablist" aria-label="マイページのメニュー">
+    <nav class="tabs one" role="tablist" aria-label="マイページのメニュー">
       <button type="button" class="chip" data-p="saved" aria-pressed="true">記録した飲み会</button>
       <button type="button" class="chip" data-p="analysis" aria-pressed="false">集計</button>
       <button type="button" class="chip" data-p="settings" aria-pressed="false">初期設定</button>
@@ -52,8 +52,12 @@ import { CUR, CURRENCIES, sym } from '../features/calculator/currency';
       <p class="note nw step-note"><b class="mk">☑集金した</b> にチェックした分が「集計」に入ります</p>
       <p class="note ok" id="pending-msg" role="status"></p>
       <ul id="ev-list" class="evl"></ul>
+      <div class="pager" id="ev-pager"></div>
       <p class="ev-tools"><button type="button" id="csv-dl" class="chip" hidden>CSVで保存<small>Excelで開けます</small></button></p>
       <p class="note" id="ev-empty" hidden>まだ記録がありません。<a href="/">計算ページ</a>で計算して記録してください。</p>
+      <section class="sec" id="usual" hidden><h2>いつもの条件ですぐ計算</h2>
+        <p class="note nw">よく使う条件で、すぐ計算できます。</p>
+        <ul class="usual" id="usual-list"></ul></section>
     </div>
     <div id="p-analysis" class="panel" hidden>
       <p class="note nw">集金が済んだ飲み会だけを数えています。</p>

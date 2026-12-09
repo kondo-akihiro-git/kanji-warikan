@@ -90,10 +90,64 @@ $('csv-dl').addEventListener('click', () => {
 });
 const els = () => ({ stats: $('stats'), month: $('an-month'), rate: $('an-rate'), price: $('an-price'), cur: document.getElementById('an-cur') });
 let evs: Ev[] = [];
+// 記録の一覧は10件ずつ表示する
+const PER = 10;
+let evPage = 1;
+function evPager() {
+  const el = $('ev-pager');
+  el.textContent = '';
+  const pages = Math.max(1, Math.ceil(evs.length / PER));
+  if (pages === 1) return;
+  const b = (t: string, p: number, on: boolean) => {
+    const x = h('button', 'chip', t) as HTMLButtonElement;
+    x.type = 'button';
+    x.disabled = !on;
+    x.addEventListener('click', () => { evPage = p; renderList(); $('ev-list').scrollIntoView({ block: 'start' }); });
+    return x;
+  };
+  el.append(b('← 前へ', evPage - 1, evPage > 1), h('span', 'note nw', `${evPage} / ${pages}ページ`), b('次へ →', evPage + 1, evPage < pages));
+}
+/** 記録した条件で計算ページを開き、その場で計算し直す */
+function openWith(e: Ev) {
+  try {
+    localStorage.setItem('kw_restore', JSON.stringify({
+      input: { expense: e.expense, people: e.people, organizers: e.organizers, discount: e.discount, profitMode: e.profitMode ?? 'perOrganizer', profit: e.profitTarget ?? 0, unit: e.unit },
+      cur: curOf(e), guestPrice: e.guestPrice, organizerPrice: e.organizerPrice, collected: e.collected, at: new Date().toISOString(),
+    }));
+  } catch { /* 保存できなくても移動はする */ }
+  location.href = '/';
+}
+// ---- いつもの条件: よく使う人数・割引・利益の組み合わせから、すぐ計算できる ----
+const discText = (d: number) => (d === 0 ? '割引なし' : d === 100 ? '幹事は無料' : d === 50 ? '幹事は半額' : `幹事${d}%割引`);
+function renderUsual() {
+  const box = $('usual');
+  const list = $('usual-list');
+  list.textContent = '';
+  const groups = new Map<string, { e: Ev; n: number }>();
+  for (const e of evs) {
+    const k = [e.people, e.organizers, e.discount, e.profitMode ?? 'perOrganizer', e.profitTarget ?? 0, e.unit, curOf(e)].join('|');
+    const g = groups.get(k);
+    if (g) g.n++;
+    else groups.set(k, { e, n: 1 });
+  }
+  const top = [...groups.values()].sort((a, b) => b.n - a.n).slice(0, 3);
+  box.hidden = top.length === 0;
+  for (const { e, n } of top) {
+    const yen = (v: number) => money(curOf(e), v);
+    const go = h('button', 'chip', 'この条件で計算') as HTMLButtonElement;
+    go.type = 'button';
+    go.addEventListener('click', () => openWith(e));
+    const prof = (e.profitTarget ?? 0) > 0 ? `利益${yen(e.profitTarget ?? 0)}(${e.profitMode === 'total' ? '合計' : '1人あたり'})` : '利益なし';
+    list.append(h('li', 'usual-i', h('div', '', h('b', '', `${e.people}人(幹事${e.organizers}人)`), h('span', 'note', ` ${n}回`),
+      h('div', 'ev-s', `${discText(e.discount)}・${prof}・${yen(e.unit)}単位`)), go));
+  }
+}
 function renderList() {
   const ul = $('ev-list');
   ul.textContent = '';
-  for (const e of evs) {
+  const pages = Math.max(1, Math.ceil(evs.length / PER));
+  if (evPage > pages) evPage = pages;
+  for (const e of evs.slice((evPage - 1) * PER, evPage * PER)) {
     const yen = (n: number) => money(curOf(e), n);
     const del = h('button', 'linkbtn', '削除') as HTMLButtonElement;
     del.type = 'button';
@@ -117,15 +171,7 @@ function renderList() {
     const paid = h('label', 'paidbox', cb, '集金した');
     const reuse = h('button', 'chip', '同じ条件で計算し直す') as HTMLButtonElement;
     reuse.type = 'button';
-    reuse.addEventListener('click', () => {
-      try {
-        localStorage.setItem('kw_restore', JSON.stringify({
-          input: { expense: e.expense, people: e.people, organizers: e.organizers, discount: e.discount, profitMode: e.profitMode ?? 'perOrganizer', profit: e.profitTarget ?? 0, unit: e.unit },
-          cur: curOf(e), guestPrice: e.guestPrice, organizerPrice: e.organizerPrice, collected: e.collected, at: new Date().toISOString(),
-        }));
-      } catch { /* 保存できなくても移動はする */ }
-      location.href = '/';
-    });
+    reuse.addEventListener('click', () => openWith(e));
     const close = h('button', 'linkbtn', '閉じる ▲') as HTMLButtonElement;
     close.type = 'button';
     close.addEventListener('click', () => { (det as HTMLDetailsElement).open = false; });
@@ -140,6 +186,8 @@ function renderList() {
     const li = h('li', e.paid === 1 ? 'ev paid' : 'ev', h('div', 'ev-m', det), h('div', 'ev-a', paid, del));
     ul.append(li);
   }
+  evPager();
+  renderUsual();
   $('ev-empty').hidden = evs.length > 0;
   $<HTMLButtonElement>('csv-dl').hidden = evs.length === 0;
 }
