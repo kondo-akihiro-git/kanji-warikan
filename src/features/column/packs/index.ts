@@ -7,6 +7,9 @@ import { PACK as de } from './de';
 import { PACK as id } from './id';
 import { PACK as vi } from './vi';
 import { PACK as th } from './th';
+import { PACK as hi } from './hi';
+import { PACK as ru } from './ru';
+import { PACK as tr } from './tr';
 
 /** 追加言語の記事パック(言語を足すときはここに登録し、src/i18n/index.ts の ARTICLE_LANGS にも足す) */
-export const PACKS: Partial<Record<Lang, LangPack>> = { es, pt, fr, de, id, vi, th };
+export const PACKS: Partial<Record<Lang, LangPack>> = { es, pt, fr, de, id, vi, th, hi, ru, tr };
