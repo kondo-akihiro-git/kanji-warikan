@@ -157,7 +157,7 @@ async function loadMail() {
   }
   const al = $('mail-alert');
   al.hidden = !m.alert;
-  al.textContent = m.alert ? `⚠ ${m.alert}。手順は docs/OPERATIONS.md の「メールのAPIキー」を見てください。` : '';
+  al.textContent = m.alert ? `⚠ ${m.alert}。手順は docs/private/OPERATIONS.md の「メールのAPIキー」を見てください。` : '';
   $('mail-test').hidden = !m.enabled;
 }
 $('mail-test').addEventListener('click', async () => {

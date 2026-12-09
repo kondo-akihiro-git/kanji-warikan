@@ -8,3 +8,6 @@ playwright-report/
 test-results/
 .DS_Store
 .wrangler/
+
+# 公開しない内部資料(点検・運用・手作業・集計)
+docs/private/

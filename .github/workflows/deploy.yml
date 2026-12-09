@@ -1,5 +1,5 @@
 name: Deploy
-# CI成功後のmainのみ本番へ。Cloudflare のシークレット未設定ならスキップ（docs/MANUAL_ACTIONS.md）
+# CI成功後のmainのみ本番へ。Cloudflare のシークレット未設定ならスキップ（docs/private/MANUAL_ACTIONS.md）
 on:
   workflow_run:
     workflows: [CI]

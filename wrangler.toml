@@ -9,5 +9,5 @@ database_id = "68453cd6-c070-434d-b0b9-e2a40ca40059"
 migrations_dir = "migrations"
 
 [vars]
-# Brevo の APIキーの有効期限(キーを作り直したらこの日付も更新する。docs/OPERATIONS.md)
+# Brevo の APIキーの有効期限(キーを作り直したらこの日付も更新する。docs/private/OPERATIONS.md(非公開・ローカルのみ))
 MAIL_KEY_EXPIRES = "2027-12-08"
