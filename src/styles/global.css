@@ -477,3 +477,15 @@ body:has(.acct[data-loading]) footer.site{visibility:hidden}
 #f input[type=text],#f .sel select{font-size:1.05rem}
 #f .stepper input,#f .stepper output{font-size:1.1rem}
 #f .opts .chip,#f .opts .ctl,#f .opts.c5 .chip,#f .opts.c5 .ctl,#f .opts.c6 .chip,#f .opts.c6 .ctl{font-size:1rem}
+/* ヘッダーの各リンクを枠つきのひとまとまりに(言語ボタンと同じ白い細線)。マイページは「人のアイコン・文字・ログイン済み」を1つの枠に */
+header.site nav{gap:6px}
+header.site nav>a{display:inline-flex;align-items:center;gap:3px;border:1px solid #fff8;border-radius:6px;padding:0 8px;line-height:22px;font-size:.75rem}
+header.site nav>a:hover{background:#ffffff22}
+#nav-me .uico{margin-right:0;vertical-align:baseline;flex:none}
+#nav-me .badge{margin-left:2px}
+#nav-me.in{background:#ffffff26;border-color:#fffc}
+.lang summary{white-space:nowrap}
+@media (max-width:480px){header.site nav{gap:4px;flex-wrap:nowrap}header.site nav>a{padding:0 5px;font-size:.7rem}.lang summary{padding:0 5px;font-size:.7rem}#nav-me{gap:2px}}
+@media (max-width:399px){header.site nav{gap:3px}header.site nav>a{padding:0 4px;font-size:.66rem;line-height:20px}.lang summary{padding:0 4px;font-size:.66rem;line-height:20px}}
+@media (max-width:399px){.brand{font-size:.88rem}}
+@media (max-width:340px){header.site nav>a{padding:0 3px;font-size:.6rem}.lang summary{font-size:.6rem}#nav-me .uico{width:10px;height:10px}.brand{font-size:.78rem}}
