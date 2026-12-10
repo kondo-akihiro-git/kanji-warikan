@@ -24,7 +24,7 @@ test('登録→計算→保存→分析表示→ログアウト→ログイン�
   await page.click('#disc [data-v="100"]');
   await page.click('#go');
   await expect(page.locator('#r-guest')).toHaveText('¥3,700');
-  await expect(page.locator('#nav-me .badge')).toHaveText('ログイン中');
+  await expect(page.locator('html')).toHaveClass(/kw-in/);
   await page.click('#save-open');
   await expect(page.locator('#save-name')).toHaveValue(/^\d{4}年\d{1,2}月\d{1,2}日 飲み会$/);
   await page.fill('#save-name', '忘年会<b>x</b>');
@@ -122,7 +122,7 @@ test('未ログインでは記録ボタンの代わりに無料登録の案内�
   await page.goto('/');
   await expect(page.locator('#save-open')).toBeHidden();
   await expect(page.locator('#save-signup')).toBeVisible();
-  await expect(page.locator('#nav-me .badge')).toHaveText('');
+  await expect(page.locator('html')).not.toHaveClass(/kw-in/);
 });
 
 test('PATCHは他人の記録を変更できない・不正値は400', async ({ page }) => {

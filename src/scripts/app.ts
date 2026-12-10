@@ -386,12 +386,8 @@ if (saveBtn) {
   };
   (maybeIn() ? fetch('/api/me', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)) : Promise.resolve(null))
     .then((me: { email?: string | null; hasSettings?: boolean; settings?: Defaults } | null) => {
-      if (!me?.email) {
-        $('save-signup').hidden = false;
-        return;
-      }
-      saveBtn.hidden = false;
-      document.getElementById('save-note')?.remove();
+      document.documentElement.classList.toggle('kw-in', !!me?.email);
+      if (!me?.email) return;
       void syncHistory(me.email).catch(() => undefined);
       if (me.settings?.warnFrom !== undefined) state.warnFrom = me.settings.warnFrom;
       if (me.hasSettings && me.settings && !touched && !last) applyDefaults(me.settings);
