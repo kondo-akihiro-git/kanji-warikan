@@ -245,12 +245,12 @@ dialog input[type=text]{margin-top:2px}
 .ev.paid .paidbox{border-color:var(--pri);background:#e6f2f0}
 .note.ok{color:var(--pri-d);font-weight:600}.note.ok:empty{display:none}
 .uico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-2px;margin-right:3px}
-#nav-me.in .uico{fill:#fff}
+html.kw-in #nav-me .uico{fill:#fff}
 .badge{display:none;margin-left:5px;padding:0 7px;border-radius:999px;background:#fff;color:var(--pri-d);font-size:.66rem;font-weight:600;line-height:18px;vertical-align:1px}
-#nav-me.in .badge{display:inline-block}
+html.kw-in #nav-me .badge{display:inline-block}
 header.site nav a,.brand{white-space:nowrap}
 header.site nav a{padding:3px 0}
-@media (max-width:559px){#nav-me.in .badge{width:9px;height:9px;padding:0;font-size:0;line-height:0;background:#86efac;border:1.5px solid #fff;margin-left:3px;vertical-align:6px}}
+@media (max-width:559px){html.kw-in #nav-me .badge{width:9px;height:9px;padding:0;font-size:0;line-height:0;background:#86efac;border:1.5px solid #fff;margin-left:3px;vertical-align:6px}}
 /* 計算方法: 手順は色分けせず、例の図(費用・利益・参加者・幹事)だけ色を使う */
 .sec ol.flow{grid-template-columns:1fr;gap:6px}
 .sec ol.flow li{background:#fff;color:var(--ink);border:1px solid var(--line);gap:10px;align-items:flex-start;padding:8px 10px;flex-direction:row;text-align:left}
@@ -271,7 +271,7 @@ h1.lead strong{display:block;width:fit-content;max-width:100%;white-space:nowrap
 #nav-me{display:inline-flex;align-items:center}
 #nav-me .uico{vertical-align:baseline;margin-right:3px}
 .badge{vertical-align:baseline}
-@media (max-width:559px){#nav-me.in .badge{vertical-align:baseline;margin-left:4px}}
+@media (max-width:559px){html.kw-in #nav-me .badge{vertical-align:baseline;margin-left:4px}}
 header.site .wrap{flex-wrap:wrap;column-gap:10px}
 @media (max-width:480px){header.site nav{gap:9px;font-size:.78rem;flex-wrap:wrap;justify-content:flex-end}}
 footer.site p{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
@@ -483,9 +483,15 @@ header.site nav>a{display:inline-flex;align-items:center;gap:3px;border:1px soli
 header.site nav>a:hover{background:#ffffff22}
 #nav-me .uico{margin-right:0;vertical-align:baseline;flex:none}
 #nav-me .badge{margin-left:2px}
-#nav-me.in{background:#ffffff26;border-color:#fffc}
+html.kw-in #nav-me{background:#ffffff26;border-color:#fffc}
 .lang summary{white-space:nowrap}
 @media (max-width:480px){header.site nav{gap:4px;flex-wrap:nowrap}header.site nav>a{padding:0 5px;font-size:.7rem}.lang summary{padding:0 5px;font-size:.7rem}#nav-me{gap:2px}}
 @media (max-width:399px){header.site nav{gap:3px}header.site nav>a{padding:0 4px;font-size:.66rem;line-height:20px}.lang summary{padding:0 4px;font-size:.66rem;line-height:20px}}
 @media (max-width:399px){.brand{font-size:.88rem}}
 @media (max-width:340px){header.site nav>a{padding:0 3px;font-size:.6rem}.lang summary{font-size:.6rem}#nav-me .uico{width:10px;height:10px}.brand{font-size:.78rem}}
+/* ログイン状態の表示は、描画の前に読み込む early.js がつける html.kw-in で切り替える(読み込み後のちらつき防止) */
+html.kw-in #nav-me .badge::after{content:"ログイン中"}
+#save-open,#save-signup{display:none}
+html.kw-in #save-open{display:flex}
+html:not(.kw-in) #save-signup{display:flex}
+html.kw-in #save-note{display:none}

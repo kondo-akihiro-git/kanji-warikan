@@ -16,9 +16,8 @@ async function refresh(known?: boolean) {
     }
   }
   link.classList.toggle('in', on);
+  document.documentElement.classList.toggle('kw-in', on);
   link.setAttribute('aria-label', on ? 'マイページ(ログイン中)' : 'マイページ(ログインしていません)');
-  const b = link.querySelector('.badge');
-  if (b) b.textContent = on ? 'ログイン中' : '';
 }
 void refresh();
 window.addEventListener('kw-auth', (e) => void refresh((e as CustomEvent<boolean>).detail));
