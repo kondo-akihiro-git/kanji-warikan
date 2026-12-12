@@ -1,7 +1,7 @@
 name: Healthcheck
 # 失敗するとGitHubからメール通知される（Actions失敗通知）。URL変数 SITE_URL 未設定なら何もしない
 on:
-  schedule: [{ cron: '17 */6 * * *' }]
+  schedule: [{ cron: '17 */12 * * *' }]
   workflow_dispatch:
 jobs:
   ping:
