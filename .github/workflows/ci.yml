@@ -1,8 +1,11 @@
 name: CI
+# 分数節約: 文書だけの変更(docs・*.md・画像)では実行しない
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', '**/*.md', '.claude/**']
   pull_request:
+    paths-ignore: ['docs/**', '**/*.md', '.claude/**']
 permissions:
   contents: read
 concurrency:
@@ -22,7 +25,16 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - id: pw
+        run: echo "v=$(npx playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: pwcache
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.v }}
+      # キャッシュがあればブラウザの再取得を省く(OS依存パッケージだけ入れる)
+      - if: steps.pwcache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.pwcache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
-        with: { name: dist, path: dist, retention-days: 3 }

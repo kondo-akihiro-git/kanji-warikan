@@ -12,6 +12,8 @@ npm run verify     # lint・型・単体テスト・ビルド・E2E
 ## ブランチ運用
 feature ブランチ → PR → CI(verify)成功 → main へマージで本番に自動デプロイ。
 
+CIの分数節約: 文書だけの変更ではCIが走らない。push前にローカルで `npm run verify` を通し、1PRにつきpushは原則1回。
+
 ## 資料
 - 引き継ぎ(現状・日付ごとの記録・方針・次にやること): [HANDOFF.md](HANDOFF.md) ← AI エージェントは最初に読む
 - 作業ルール: [../AGENTS.md](../AGENTS.md)
